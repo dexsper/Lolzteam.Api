@@ -381,10 +381,22 @@ public static class ListApiTypes
 						var __lst = new List<ItemModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ItemModel.ReadFromReader(ref reader);
+							ItemModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ItemModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -460,11 +472,22 @@ public static class ListApiTypes
 						}
 						v13 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("user"u8))
 				{
 					reader.Read();
-					v14 = reader.TokenType == JsonTokenType.Null ? null! : ListUserResponseUser.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v14 = ListUserResponseUser.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("publishedPeriodLabelPhrase"u8))
 				{
@@ -549,7 +572,14 @@ public static class ListApiTypes
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v31 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v31 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -846,10 +876,22 @@ public sealed record ListUserResponseUser(
 						var __lst = new List<ItemFromListModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ItemFromListModel.ReadFromReader(ref reader);
+							ItemFromListModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ItemFromListModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -890,16 +932,35 @@ public sealed record ListUserResponseUser(
 						var __lst = new List<ItemFromListModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ItemFromListModel.ReadFromReader(ref reader);
+							ItemFromListModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ItemFromListModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v7 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v8 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v8 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -957,12 +1018,26 @@ public sealed record ListUserResponseUser(
 				if (reader.ValueTextEquals("userItemStates"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStates.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = ListStatesResponseUserItemStates.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1665,67 +1740,158 @@ public sealed record ListStatesResponseUserItemStates(
 			if (reader.ValueTextEquals("stickied"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesStickied.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = ListStatesResponseUserItemStatesStickied.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("discount_request"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesDiscountRequest.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = ListStatesResponseUserItemStatesDiscountRequest.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("in_buyers_favorites"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesInBuyersFavorites.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = ListStatesResponseUserItemStatesInBuyersFavorites.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("active"u8))
 			{
 				reader.Read();
-				v3 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesActive.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v3 = ListStatesResponseUserItemStatesActive.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("paid"u8))
 			{
 				reader.Read();
-				v4 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesPaid.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v4 = ListStatesResponseUserItemStatesPaid.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("closed"u8))
 			{
 				reader.Read();
-				v5 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesClosed.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v5 = ListStatesResponseUserItemStatesClosed.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("deleted"u8))
 			{
 				reader.Read();
-				v6 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesDeleted.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v6 = ListStatesResponseUserItemStatesDeleted.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("awaiting"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesAwaiting.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = ListStatesResponseUserItemStatesAwaiting.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("pre_active"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesPreActive.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = ListStatesResponseUserItemStatesPreActive.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("pre_upload"u8))
 			{
 				reader.Read();
-				v9 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesPreUpload.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v9 = ListStatesResponseUserItemStatesPreUpload.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("pending_deletion"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesPendingDeletion.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = ListStatesResponseUserItemStatesPendingDeletion.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("closed_inactive"u8))
 			{
 				reader.Read();
-				v11 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesClosedInactive.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v11 = ListStatesResponseUserItemStatesClosedInactive.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("auto_bump"u8))
 			{
 				reader.Read();
-				v12 = reader.TokenType == JsonTokenType.Null ? null! : ListStatesResponseUserItemStatesAutoBump.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v12 = ListStatesResponseUserItemStatesAutoBump.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -2205,10 +2371,22 @@ public sealed record ListStatesResponseUserItemStates(
 						var __lst = new List<ItemFromListModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ItemFromListModel.ReadFromReader(ref reader);
+							ItemFromListModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ItemFromListModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -2249,16 +2427,35 @@ public sealed record ListStatesResponseUserItemStates(
 						var __lst = new List<ItemFromListModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ItemFromListModel.ReadFromReader(ref reader);
+							ItemFromListModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ItemFromListModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v7 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v8 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v8 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2465,10 +2662,22 @@ public sealed record ListStatesResponseUserItemStates(
 						var __lst = new List<ItemModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ItemModel.ReadFromReader(ref reader);
+							ItemModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ItemModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -2539,11 +2748,22 @@ public sealed record ListStatesResponseUserItemStates(
 						}
 						v12 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v13 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v13 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

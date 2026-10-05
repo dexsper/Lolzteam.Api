@@ -92,7 +92,14 @@ public static class ImapApiTypes
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -159,7 +166,14 @@ public static class ImapApiTypes
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

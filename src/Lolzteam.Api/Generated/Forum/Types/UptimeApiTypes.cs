@@ -39,7 +39,14 @@ public static class UptimeApiTypes
 				if (reader.ValueTextEquals("config"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : UptimeInfoResponseConfig.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = UptimeInfoResponseConfig.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("incidents"u8))
 				{
@@ -54,6 +61,10 @@ public static class UptimeApiTypes
 						}
 						v1 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("publicGroupList"u8))
 				{
@@ -63,10 +74,22 @@ public static class UptimeApiTypes
 						var __lst = new List<UptimeInfoResponsePublicGroupList>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UptimeInfoResponsePublicGroupList.ReadFromReader(ref reader);
+							UptimeInfoResponsePublicGroupList __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UptimeInfoResponsePublicGroupList.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v2 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("maintenanceList"u8))
@@ -81,6 +104,10 @@ public static class UptimeApiTypes
 							__lst.Add(__item);
 						}
 						v3 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else
@@ -345,10 +372,22 @@ public sealed record UptimeInfoResponsePublicGroupList(
 					var __lst = new List<UptimeInfoResponsePublicGroupListMonitorList>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = UptimeInfoResponsePublicGroupListMonitorList.ReadFromReader(ref reader);
+						UptimeInfoResponsePublicGroupListMonitorList __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = UptimeInfoResponsePublicGroupListMonitorList.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v3 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -399,13 +438,29 @@ public sealed record UptimeInfoResponsePublicGroupList(
 							{
 								while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 								{
-									var __item1 = UptimeHeartbeatResponseHeartbeatList.ReadFromReader(ref reader);
+									UptimeHeartbeatResponseHeartbeatList __item1 = null!;
+									if (reader.TokenType == JsonTokenType.StartObject)
+									{
+										__item1 = UptimeHeartbeatResponseHeartbeatList.ReadFromReader(ref reader);
+									}
+									else
+									{
+										reader.Skip();
+									}
 									__val.Add(__item1);
 								}
+							}
+							else
+							{
+								reader.Skip();
 							}
 							__dict[__key] = __val;
 						}
 						v0 = __dict;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("uptimeList"u8))
@@ -423,6 +478,10 @@ public sealed record UptimeInfoResponsePublicGroupList(
 							__dict[__key] = __val;
 						}
 						v1 = __dict;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else

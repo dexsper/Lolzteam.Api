@@ -315,10 +315,22 @@ public static class CategoryApiTypes
 						var __lst = new List<ItemFromListModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ItemFromListModel.ReadFromReader(ref reader);
+							ItemFromListModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ItemFromListModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -359,16 +371,35 @@ public static class CategoryApiTypes
 						var __lst = new List<ItemFromListModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ItemFromListModel.ReadFromReader(ref reader);
+							ItemFromListModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ItemFromListModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v7 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v8 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v8 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1877,10 +1908,22 @@ public static class CategoryApiTypes
 						var __lst = new List<CategorySteamResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategorySteamResponseItems.ReadFromReader(ref reader);
+							CategorySteamResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategorySteamResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -1946,11 +1989,22 @@ public static class CategoryApiTypes
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2062,7 +2116,14 @@ public sealed record CategorySteamResponseItemsSteamFullGamesList(
 			if (reader.ValueTextEquals("730"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategorySteamResponseItemsSteamFullGamesList730.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategorySteamResponseItemsSteamFullGamesList730.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -2099,7 +2160,14 @@ public sealed record CategorySteamResponseItemsSteamFullGames(
 			if (reader.ValueTextEquals("list"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategorySteamResponseItemsSteamFullGamesList.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategorySteamResponseItemsSteamFullGamesList.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("total"u8))
 			{
@@ -2281,6 +2349,10 @@ public sealed record CategorySteamResponseItemsSteamData(
 						__lst.Add(__item);
 					}
 					v0 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -2987,7 +3059,14 @@ public sealed record CategorySteamResponseItems(
 			else if (reader.ValueTextEquals("steam_full_games"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : CategorySteamResponseItemsSteamFullGames.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = CategorySteamResponseItemsSteamFullGames.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("steam_community_ban"u8))
 			{
@@ -3009,6 +3088,10 @@ public sealed record CategorySteamResponseItems(
 						__dict[__key] = __val;
 					}
 					v28 = __dict;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("steam_cs2_profile_rank"u8))
@@ -3359,7 +3442,14 @@ public sealed record CategorySteamResponseItems(
 			else if (reader.ValueTextEquals("guarantee"u8))
 			{
 				reader.Read();
-				v84 = reader.TokenType == JsonTokenType.Null ? null! : CategorySteamResponseItemsGuarantee.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v84 = CategorySteamResponseItemsGuarantee.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewLoginData"u8))
 			{
@@ -3419,7 +3509,14 @@ public sealed record CategorySteamResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v96 = reader.TokenType == JsonTokenType.Null ? null! : CategorySteamResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v96 = CategorySteamResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -3454,7 +3551,14 @@ public sealed record CategorySteamResponseItems(
 			else if (reader.ValueTextEquals("steamData"u8))
 			{
 				reader.Read();
-				v103 = reader.TokenType == JsonTokenType.Null ? null! : CategorySteamResponseItemsSteamData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v103 = CategorySteamResponseItemsSteamData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("steamRelevantGameCount"u8))
 			{
@@ -3524,6 +3628,10 @@ public sealed record CategorySteamResponseItems(
 					}
 					v115 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("steamCs2Medals"u8))
 			{
@@ -3537,6 +3645,10 @@ public sealed record CategorySteamResponseItems(
 						__lst.Add(__item);
 					}
 					v116 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("cs2RankExpired"u8))
@@ -3557,10 +3669,22 @@ public sealed record CategorySteamResponseItems(
 					var __lst = new List<CategorySteamResponseItemsSteamGifts>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategorySteamResponseItemsSteamGifts.ReadFromReader(ref reader);
+						CategorySteamResponseItemsSteamGifts __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategorySteamResponseItemsSteamGifts.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v119 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("steamTransactions"u8))
@@ -3571,10 +3695,22 @@ public sealed record CategorySteamResponseItems(
 					var __lst = new List<CategorySteamResponseItemsSteamTransactions>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategorySteamResponseItemsSteamTransactions.ReadFromReader(ref reader);
+						CategorySteamResponseItemsSteamTransactions __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategorySteamResponseItemsSteamTransactions.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v120 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("hasPossibleBanInDota2"u8))
@@ -3600,6 +3736,10 @@ public sealed record CategorySteamResponseItems(
 					}
 					v123 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("cs2PremierElo"u8))
 			{
@@ -3624,10 +3764,22 @@ public sealed record CategorySteamResponseItems(
 					var __lst = new List<CategorySteamResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategorySteamResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategorySteamResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategorySteamResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v127 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -3673,6 +3825,10 @@ public sealed record CategorySteamResponseItems(
 					}
 					v134 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -3707,7 +3863,14 @@ public sealed record CategorySteamResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v141 = reader.TokenType == JsonTokenType.Null ? null! : CategorySteamResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v141 = CategorySteamResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -4662,10 +4825,22 @@ public sealed record CategorySteamResponseItems(
 						var __lst = new List<CategoryFortniteResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryFortniteResponseItems.ReadFromReader(ref reader);
+							CategoryFortniteResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryFortniteResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -4731,11 +4906,22 @@ public sealed record CategorySteamResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -5867,7 +6053,14 @@ public sealed record CategoryFortniteResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v58 = reader.TokenType == JsonTokenType.Null ? null! : CategoryFortniteResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v58 = CategoryFortniteResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -5907,10 +6100,22 @@ public sealed record CategoryFortniteResponseItems(
 					var __lst = new List<CategoryFortniteResponseItemsFortniteSkins>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryFortniteResponseItemsFortniteSkins.ReadFromReader(ref reader);
+						CategoryFortniteResponseItemsFortniteSkins __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryFortniteResponseItemsFortniteSkins.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v65 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("fortnitePickaxe"u8))
@@ -5921,10 +6126,22 @@ public sealed record CategoryFortniteResponseItems(
 					var __lst = new List<CategoryFortniteResponseItemsFortnitePickaxe>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryFortniteResponseItemsFortnitePickaxe.ReadFromReader(ref reader);
+						CategoryFortniteResponseItemsFortnitePickaxe __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryFortniteResponseItemsFortnitePickaxe.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v66 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("fortniteDance"u8))
@@ -5935,10 +6152,22 @@ public sealed record CategoryFortniteResponseItems(
 					var __lst = new List<CategoryFortniteResponseItemsFortniteDance>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryFortniteResponseItemsFortniteDance.ReadFromReader(ref reader);
+						CategoryFortniteResponseItemsFortniteDance __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryFortniteResponseItemsFortniteDance.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v67 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("fortniteGliders"u8))
@@ -5949,10 +6178,22 @@ public sealed record CategoryFortniteResponseItems(
 					var __lst = new List<CategoryFortniteResponseItemsFortniteGliders>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryFortniteResponseItemsFortniteGliders.ReadFromReader(ref reader);
+						CategoryFortniteResponseItemsFortniteGliders __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryFortniteResponseItemsFortniteGliders.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v68 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("fortnite_pickaxe_count"u8))
@@ -5978,10 +6219,22 @@ public sealed record CategoryFortniteResponseItems(
 					var __lst = new List<CategoryFortniteResponseItemsFortnitePastSeasons>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryFortniteResponseItemsFortnitePastSeasons.ReadFromReader(ref reader);
+						CategoryFortniteResponseItemsFortnitePastSeasons __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryFortniteResponseItemsFortnitePastSeasons.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v72 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("isSmallExf"u8))
@@ -6002,10 +6255,22 @@ public sealed record CategoryFortniteResponseItems(
 					var __lst = new List<CategoryFortniteResponseItemsFortniteTransactions>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryFortniteResponseItemsFortniteTransactions.ReadFromReader(ref reader);
+						CategoryFortniteResponseItemsFortniteTransactions __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryFortniteResponseItemsFortniteTransactions.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v75 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("domain"u8))
@@ -6016,7 +6281,14 @@ public sealed record CategoryFortniteResponseItems(
 			else if (reader.ValueTextEquals("shopCounts"u8))
 			{
 				reader.Read();
-				v77 = reader.TokenType == JsonTokenType.Null ? null! : CategoryFortniteResponseItemsShopCounts.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v77 = CategoryFortniteResponseItemsShopCounts.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
 			{
@@ -6035,6 +6307,10 @@ public sealed record CategoryFortniteResponseItems(
 						__lst.Add(__item);
 					}
 					v79 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("emailLoginUrl"u8))
@@ -6075,6 +6351,10 @@ public sealed record CategoryFortniteResponseItems(
 					}
 					v85 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -6109,7 +6389,14 @@ public sealed record CategoryFortniteResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v92 = reader.TokenType == JsonTokenType.Null ? null! : CategoryFortniteResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v92 = CategoryFortniteResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -7140,10 +7427,22 @@ public sealed record CategoryFortniteResponseItems(
 						var __lst = new List<CategoryMihoyoResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryMihoyoResponseItems.ReadFromReader(ref reader);
+							CategoryMihoyoResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryMihoyoResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -7209,11 +7508,22 @@ public sealed record CategoryFortniteResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -7315,6 +7625,10 @@ public sealed record CategoryMihoyoResponseItemsMihoyoLinkedAccounts(
 						__lst.Add(__item);
 					}
 					v0 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("legacy"u8))
@@ -7581,7 +7895,14 @@ public sealed record CategoryMihoyoResponseItemsHonkaiCharactersRelics(
 			else if (reader.ValueTextEquals("main_property"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMihoyoResponseItemsHonkaiCharactersRelicsMainProperty.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = CategoryMihoyoResponseItemsHonkaiCharactersRelicsMainProperty.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("properties"u8))
 			{
@@ -7591,10 +7912,22 @@ public sealed record CategoryMihoyoResponseItemsHonkaiCharactersRelics(
 					var __lst = new List<CategoryMihoyoResponseItemsHonkaiCharactersRelicsProperties>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsHonkaiCharactersRelicsProperties.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsHonkaiCharactersRelicsProperties __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsHonkaiCharactersRelicsProperties.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v8 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -7779,7 +8112,14 @@ public sealed record CategoryMihoyoResponseItemsHonkaiCharactersOrnaments(
 			else if (reader.ValueTextEquals("main_property"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMihoyoResponseItemsHonkaiCharactersOrnamentsMainProperty.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = CategoryMihoyoResponseItemsHonkaiCharactersOrnamentsMainProperty.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("properties"u8))
 			{
@@ -7789,10 +8129,22 @@ public sealed record CategoryMihoyoResponseItemsHonkaiCharactersOrnaments(
 					var __lst = new List<CategoryMihoyoResponseItemsHonkaiCharactersOrnamentsProperties>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsHonkaiCharactersOrnamentsProperties.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsHonkaiCharactersOrnamentsProperties __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsHonkaiCharactersOrnamentsProperties.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v8 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -7894,7 +8246,14 @@ public sealed record CategoryMihoyoResponseItemsHonkaiCharacters(
 			else if (reader.ValueTextEquals("equip"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMihoyoResponseItemsHonkaiCharactersEquip.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = CategoryMihoyoResponseItemsHonkaiCharactersEquip.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("relics"u8))
 			{
@@ -7904,10 +8263,22 @@ public sealed record CategoryMihoyoResponseItemsHonkaiCharacters(
 					var __lst = new List<CategoryMihoyoResponseItemsHonkaiCharactersRelics>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsHonkaiCharactersRelics.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsHonkaiCharactersRelics __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsHonkaiCharactersRelics.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v9 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("ornaments"u8))
@@ -7918,10 +8289,22 @@ public sealed record CategoryMihoyoResponseItemsHonkaiCharacters(
 					var __lst = new List<CategoryMihoyoResponseItemsHonkaiCharactersOrnaments>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsHonkaiCharactersOrnaments.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsHonkaiCharactersOrnaments __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsHonkaiCharactersOrnaments.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v10 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("base_type"u8))
@@ -8213,7 +8596,14 @@ public sealed record CategoryMihoyoResponseItemsGenshinCharacters(
 			else if (reader.ValueTextEquals("weapon"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMihoyoResponseItemsGenshinCharactersWeapon.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = CategoryMihoyoResponseItemsGenshinCharactersWeapon.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("reliquaries"u8))
 			{
@@ -8223,10 +8613,22 @@ public sealed record CategoryMihoyoResponseItemsGenshinCharacters(
 					var __lst = new List<CategoryMihoyoResponseItemsGenshinCharactersReliquaries>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsGenshinCharactersReliquaries.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsGenshinCharactersReliquaries __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsGenshinCharactersReliquaries.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v9 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("actived_constellation_num"u8))
@@ -8246,6 +8648,10 @@ public sealed record CategoryMihoyoResponseItemsGenshinCharacters(
 						__lst.Add(__item);
 					}
 					v11 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("external"u8))
@@ -8448,10 +8854,22 @@ public sealed record CategoryMihoyoResponseItemsZenlessCharactersWeapon(
 					var __lst = new List<CategoryMihoyoResponseItemsZenlessCharactersWeaponProperties>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsZenlessCharactersWeaponProperties.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsZenlessCharactersWeaponProperties __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsZenlessCharactersWeaponProperties.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v6 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("main_properties"u8))
@@ -8462,10 +8880,22 @@ public sealed record CategoryMihoyoResponseItemsZenlessCharactersWeapon(
 					var __lst = new List<CategoryMihoyoResponseItemsZenlessCharactersWeaponMainProperties>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsZenlessCharactersWeaponMainProperties.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsZenlessCharactersWeaponMainProperties __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsZenlessCharactersWeaponMainProperties.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v7 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("talent_title"u8))
@@ -8592,7 +9022,14 @@ public sealed record CategoryMihoyoResponseItemsZenlessCharacters(
 			else if (reader.ValueTextEquals("weapon"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMihoyoResponseItemsZenlessCharactersWeapon.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = CategoryMihoyoResponseItemsZenlessCharactersWeapon.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("rank"u8))
 			{
@@ -9345,7 +9782,14 @@ public sealed record CategoryMihoyoResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v70 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMihoyoResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v70 = CategoryMihoyoResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -9385,7 +9829,14 @@ public sealed record CategoryMihoyoResponseItems(
 			else if (reader.ValueTextEquals("mihoyoLinkedAccounts"u8))
 			{
 				reader.Read();
-				v78 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMihoyoResponseItemsMihoyoLinkedAccounts.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v78 = CategoryMihoyoResponseItemsMihoyoLinkedAccounts.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("mihoyoLinkedAccountsString"u8))
 			{
@@ -9400,10 +9851,22 @@ public sealed record CategoryMihoyoResponseItems(
 					var __lst = new List<CategoryMihoyoResponseItemsHonkaiCharacters>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsHonkaiCharacters.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsHonkaiCharacters __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsHonkaiCharacters.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v80 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("genshinCharacters"u8))
@@ -9414,10 +9877,22 @@ public sealed record CategoryMihoyoResponseItems(
 					var __lst = new List<CategoryMihoyoResponseItemsGenshinCharacters>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsGenshinCharacters.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsGenshinCharacters __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsGenshinCharacters.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v81 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("zenlessCharacters"u8))
@@ -9428,10 +9903,22 @@ public sealed record CategoryMihoyoResponseItems(
 					var __lst = new List<CategoryMihoyoResponseItemsZenlessCharacters>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsZenlessCharacters.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsZenlessCharacters __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsZenlessCharacters.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v82 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
@@ -9447,10 +9934,22 @@ public sealed record CategoryMihoyoResponseItems(
 					var __lst = new List<CategoryMihoyoResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMihoyoResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategoryMihoyoResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMihoyoResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v84 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -9496,6 +9995,10 @@ public sealed record CategoryMihoyoResponseItems(
 					}
 					v91 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -9530,7 +10033,14 @@ public sealed record CategoryMihoyoResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v98 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMihoyoResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v98 = CategoryMihoyoResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -10510,10 +11020,22 @@ public sealed record CategoryMihoyoResponseItems(
 						var __lst = new List<CategoryRiotResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryRiotResponseItems.ReadFromReader(ref reader);
+							CategoryRiotResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryRiotResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -10579,11 +11101,22 @@ public sealed record CategoryMihoyoResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -10688,6 +11221,10 @@ public sealed record CategoryRiotResponseItemsValorantInventory(
 					}
 					v0 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("Agent"u8))
 			{
@@ -10702,6 +11239,10 @@ public sealed record CategoryRiotResponseItemsValorantInventory(
 					}
 					v1 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("Buddy"u8))
 			{
@@ -10715,6 +11256,10 @@ public sealed record CategoryRiotResponseItemsValorantInventory(
 						__lst.Add(__item);
 					}
 					v2 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -10762,6 +11307,10 @@ public sealed record CategoryRiotResponseItemsLolInventory(
 					}
 					v0 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("Skin"u8))
 			{
@@ -10775,6 +11324,10 @@ public sealed record CategoryRiotResponseItemsLolInventory(
 						__lst.Add(__item);
 					}
 					v1 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -11504,7 +12057,14 @@ public sealed record CategoryRiotResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v69 = reader.TokenType == JsonTokenType.Null ? null! : CategoryRiotResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v69 = CategoryRiotResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -11579,12 +12139,26 @@ public sealed record CategoryRiotResponseItems(
 			else if (reader.ValueTextEquals("valorantInventory"u8))
 			{
 				reader.Read();
-				v84 = reader.TokenType == JsonTokenType.Null ? null! : CategoryRiotResponseItemsValorantInventory.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v84 = CategoryRiotResponseItemsValorantInventory.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("lolInventory"u8))
 			{
 				reader.Read();
-				v85 = reader.TokenType == JsonTokenType.Null ? null! : CategoryRiotResponseItemsLolInventory.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v85 = CategoryRiotResponseItemsLolInventory.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
 			{
@@ -11599,10 +12173,22 @@ public sealed record CategoryRiotResponseItems(
 					var __lst = new List<CategoryRiotResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryRiotResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategoryRiotResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryRiotResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v87 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -11648,6 +12234,10 @@ public sealed record CategoryRiotResponseItems(
 					}
 					v94 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -11682,7 +12272,14 @@ public sealed record CategoryRiotResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v101 = reader.TokenType == JsonTokenType.Null ? null! : CategoryRiotResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v101 = CategoryRiotResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -12587,10 +13184,22 @@ public sealed record CategoryRiotResponseItems(
 						var __lst = new List<CategoryTelegramResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryTelegramResponseItems.ReadFromReader(ref reader);
+							CategoryTelegramResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryTelegramResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -12656,11 +13265,22 @@ public sealed record CategoryRiotResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -13314,7 +13934,14 @@ public sealed record CategoryTelegramResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v53 = reader.TokenType == JsonTokenType.Null ? null! : CategoryTelegramResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v53 = CategoryTelegramResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -13349,7 +13976,14 @@ public sealed record CategoryTelegramResponseItems(
 			else if (reader.ValueTextEquals("telegram_group_counters"u8))
 			{
 				reader.Read();
-				v60 = reader.TokenType == JsonTokenType.Null ? null! : CategoryTelegramResponseItemsTelegramGroupCounters.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v60 = CategoryTelegramResponseItemsTelegramGroupCounters.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
 			{
@@ -13368,6 +14002,10 @@ public sealed record CategoryTelegramResponseItems(
 						__lst.Add(__item);
 					}
 					v62 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canChangePassword"u8))
@@ -13392,6 +14030,10 @@ public sealed record CategoryTelegramResponseItems(
 						__lst.Add(__item);
 					}
 					v65 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
@@ -13427,7 +14069,14 @@ public sealed record CategoryTelegramResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v72 = reader.TokenType == JsonTokenType.Null ? null! : CategoryTelegramResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v72 = CategoryTelegramResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -14618,10 +15267,22 @@ public sealed record CategoryTelegramResponseItems(
 						var __lst = new List<CategorySupercellResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategorySupercellResponseItems.ReadFromReader(ref reader);
+							CategorySupercellResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategorySupercellResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -14687,11 +15348,22 @@ public sealed record CategoryTelegramResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -15435,7 +16107,14 @@ public sealed record CategorySupercellResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v66 = reader.TokenType == JsonTokenType.Null ? null! : CategorySupercellResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v66 = CategorySupercellResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -15485,6 +16164,10 @@ public sealed record CategorySupercellResponseItems(
 					}
 					v74 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
 			{
@@ -15499,10 +16182,22 @@ public sealed record CategorySupercellResponseItems(
 					var __lst = new List<CategorySupercellResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategorySupercellResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategorySupercellResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategorySupercellResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v76 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -15538,6 +16233,10 @@ public sealed record CategorySupercellResponseItems(
 					}
 					v81 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -15572,7 +16271,14 @@ public sealed record CategorySupercellResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v88 = reader.TokenType == JsonTokenType.Null ? null! : CategorySupercellResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v88 = CategorySupercellResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -16139,10 +16845,22 @@ public sealed record CategorySupercellResponseItems(
 						var __lst = new List<CategoryEaResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryEaResponseItems.ReadFromReader(ref reader);
+							CategoryEaResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryEaResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -16208,11 +16926,22 @@ public sealed record CategorySupercellResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -16310,7 +17039,14 @@ public sealed record CategoryEaResponseItemsEaGames(
 			if (reader.ValueTextEquals("apex-legends"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEaResponseItemsEaGamesApexLegends.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryEaResponseItemsEaGamesApexLegends.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -16823,7 +17559,14 @@ public sealed record CategoryEaResponseItems(
 			else if (reader.ValueTextEquals("ea_games"u8))
 			{
 				reader.Read();
-				v25 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEaResponseItemsEaGames.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v25 = CategoryEaResponseItemsEaGames.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("ea_game_count"u8))
 			{
@@ -16887,6 +17630,10 @@ public sealed record CategoryEaResponseItems(
 						__lst.Add(__item);
 					}
 					v36 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("ea_has_ban"u8))
@@ -16972,7 +17719,14 @@ public sealed record CategoryEaResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v53 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEaResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v53 = CategoryEaResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -17017,10 +17771,22 @@ public sealed record CategoryEaResponseItems(
 					var __lst = new List<CategoryEaResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryEaResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategoryEaResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryEaResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v61 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -17066,6 +17832,10 @@ public sealed record CategoryEaResponseItems(
 					}
 					v68 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -17100,7 +17870,14 @@ public sealed record CategoryEaResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v75 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEaResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v75 = CategoryEaResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -17815,10 +18592,22 @@ public sealed record CategoryEaResponseItems(
 						var __lst = new List<CategoryWotResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryWotResponseItems.ReadFromReader(ref reader);
+							CategoryWotResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryWotResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -17884,11 +18673,22 @@ public sealed record CategoryEaResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -18070,7 +18870,14 @@ public sealed record CategoryWotResponseItemsWotTopPremiumTanks(
 			if (reader.ValueTextEquals("00000"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotTopPremiumTanks00000.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryWotResponseItemsWotTopPremiumTanks00000.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -18196,7 +19003,14 @@ public sealed record CategoryWotResponseItemsWotTanks(
 			if (reader.ValueTextEquals("00000"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotTanks00000.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryWotResponseItemsWotTanks00000.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -19093,62 +19907,146 @@ public sealed record CategoryWotResponseItemsWotPremiumTanks(
 			if (reader.ValueTextEquals("30465"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks30465.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryWotResponseItemsWotPremiumTanks30465.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("60945"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks60945.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = CategoryWotResponseItemsWotPremiumTanks60945.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("51233"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks51233.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = CategoryWotResponseItemsWotPremiumTanks51233.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("57377"u8))
 			{
 				reader.Read();
-				v3 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks57377.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v3 = CategoryWotResponseItemsWotPremiumTanks57377.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("62497"u8))
 			{
 				reader.Read();
-				v4 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks62497.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v4 = CategoryWotResponseItemsWotPremiumTanks62497.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("55569"u8))
 			{
 				reader.Read();
-				v5 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks55569.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v5 = CategoryWotResponseItemsWotPremiumTanks55569.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7937025"u8))
 			{
 				reader.Read();
-				v6 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks7937025.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v6 = CategoryWotResponseItemsWotPremiumTanks7937025.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("50977"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks50977.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = CategoryWotResponseItemsWotPremiumTanks50977.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("51585"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks51585.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = CategoryWotResponseItemsWotPremiumTanks51585.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("46097"u8))
 			{
 				reader.Read();
-				v9 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks46097.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v9 = CategoryWotResponseItemsWotPremiumTanks46097.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("47873"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks47873.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = CategoryWotResponseItemsWotPremiumTanks47873.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("43841"u8))
 			{
 				reader.Read();
-				v11 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks43841.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v11 = CategoryWotResponseItemsWotPremiumTanks43841.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -19274,7 +20172,14 @@ public sealed record CategoryWotResponseItemsWotTopTanks(
 			if (reader.ValueTextEquals("00000"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotTopTanks00000.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryWotResponseItemsWotTopTanks00000.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -19847,7 +20752,14 @@ public sealed record CategoryWotResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v54 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v54 = CategoryWotResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -19897,22 +20809,50 @@ public sealed record CategoryWotResponseItems(
 			else if (reader.ValueTextEquals("wotTopPremiumTanks"u8))
 			{
 				reader.Read();
-				v64 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotTopPremiumTanks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v64 = CategoryWotResponseItemsWotTopPremiumTanks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("wotTanks"u8))
 			{
 				reader.Read();
-				v65 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotTanks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v65 = CategoryWotResponseItemsWotTanks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("wotPremiumTanks"u8))
 			{
 				reader.Read();
-				v66 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotPremiumTanks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v66 = CategoryWotResponseItemsWotPremiumTanks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("wotTopTanks"u8))
 			{
 				reader.Read();
-				v67 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsWotTopTanks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v67 = CategoryWotResponseItemsWotTopTanks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("wotPremiumTankCount"u8))
 			{
@@ -19952,6 +20892,10 @@ public sealed record CategoryWotResponseItems(
 					}
 					v73 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canChangePassword"u8))
 			{
@@ -19985,6 +20929,10 @@ public sealed record CategoryWotResponseItems(
 						__lst.Add(__item);
 					}
 					v78 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
@@ -20020,7 +20968,14 @@ public sealed record CategoryWotResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v85 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v85 = CategoryWotResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -20735,10 +21690,22 @@ public sealed record CategoryWotResponseItems(
 						var __lst = new List<CategoryWotBlitzResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryWotBlitzResponseItems.ReadFromReader(ref reader);
+							CategoryWotBlitzResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryWotBlitzResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -20804,11 +21771,22 @@ public sealed record CategoryWotResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -21134,17 +22112,38 @@ public sealed record CategoryWotBlitzResponseItemsWotTopPremiumTanks(
 			if (reader.ValueTextEquals("15697"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopPremiumTanks15697.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryWotBlitzResponseItemsWotTopPremiumTanks15697.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5681"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopPremiumTanks5681.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = CategoryWotBlitzResponseItemsWotTopPremiumTanks5681.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23313"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopPremiumTanks23313.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = CategoryWotBlitzResponseItemsWotTopPremiumTanks23313.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -30262,577 +31261,1382 @@ public sealed record CategoryWotBlitzResponseItemsWotTanks(
 			if (reader.ValueTextEquals("12305"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks12305.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryWotBlitzResponseItemsWotTanks12305.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6753"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6753.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = CategoryWotBlitzResponseItemsWotTanks6753.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18001"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks18001.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = CategoryWotBlitzResponseItemsWotTanks18001.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6449"u8))
 			{
 				reader.Read();
-				v3 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6449.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v3 = CategoryWotBlitzResponseItemsWotTanks6449.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("15697"u8))
 			{
 				reader.Read();
-				v4 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks15697.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v4 = CategoryWotBlitzResponseItemsWotTanks15697.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("4481"u8))
 			{
 				reader.Read();
-				v5 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks4481.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v5 = CategoryWotBlitzResponseItemsWotTanks4481.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13185"u8))
 			{
 				reader.Read();
-				v6 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks13185.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v6 = CategoryWotBlitzResponseItemsWotTanks13185.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("14337"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks14337.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = CategoryWotBlitzResponseItemsWotTanks14337.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("3681"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks3681.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = CategoryWotBlitzResponseItemsWotTanks3681.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6145"u8))
 			{
 				reader.Read();
-				v9 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6145.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v9 = CategoryWotBlitzResponseItemsWotTanks6145.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5425"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks5425.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = CategoryWotBlitzResponseItemsWotTanks5425.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("3649"u8))
 			{
 				reader.Read();
-				v11 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks3649.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v11 = CategoryWotBlitzResponseItemsWotTanks3649.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7169"u8))
 			{
 				reader.Read();
-				v12 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks7169.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v12 = CategoryWotBlitzResponseItemsWotTanks7169.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7249"u8))
 			{
 				reader.Read();
-				v13 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks7249.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v13 = CategoryWotBlitzResponseItemsWotTanks7249.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7297"u8))
 			{
 				reader.Read();
-				v14 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks7297.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v14 = CategoryWotBlitzResponseItemsWotTanks7297.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19537"u8))
 			{
 				reader.Read();
-				v15 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks19537.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v15 = CategoryWotBlitzResponseItemsWotTanks19537.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5681"u8))
 			{
 				reader.Read();
-				v16 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks5681.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v16 = CategoryWotBlitzResponseItemsWotTanks5681.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6209"u8))
 			{
 				reader.Read();
-				v17 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6209.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v17 = CategoryWotBlitzResponseItemsWotTanks6209.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("58641"u8))
 			{
 				reader.Read();
-				v18 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks58641.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v18 = CategoryWotBlitzResponseItemsWotTanks58641.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("16897"u8))
 			{
 				reader.Read();
-				v19 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks16897.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v19 = CategoryWotBlitzResponseItemsWotTanks16897.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10369"u8))
 			{
 				reader.Read();
-				v20 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks10369.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v20 = CategoryWotBlitzResponseItemsWotTanks10369.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("22817"u8))
 			{
 				reader.Read();
-				v21 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks22817.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v21 = CategoryWotBlitzResponseItemsWotTanks22817.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("9489"u8))
 			{
 				reader.Read();
-				v22 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks9489.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v22 = CategoryWotBlitzResponseItemsWotTanks9489.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("385"u8))
 			{
 				reader.Read();
-				v23 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks385.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v23 = CategoryWotBlitzResponseItemsWotTanks385.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19217"u8))
 			{
 				reader.Read();
-				v24 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks19217.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v24 = CategoryWotBlitzResponseItemsWotTanks19217.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("9297"u8))
 			{
 				reader.Read();
-				v25 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks9297.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v25 = CategoryWotBlitzResponseItemsWotTanks9297.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13825"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks13825.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = CategoryWotBlitzResponseItemsWotTanks13825.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5505"u8))
 			{
 				reader.Read();
-				v27 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks5505.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v27 = CategoryWotBlitzResponseItemsWotTanks5505.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13089"u8))
 			{
 				reader.Read();
-				v28 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks13089.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v28 = CategoryWotBlitzResponseItemsWotTanks13089.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("12049"u8))
 			{
 				reader.Read();
-				v29 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks12049.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v29 = CategoryWotBlitzResponseItemsWotTanks12049.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13569"u8))
 			{
 				reader.Read();
-				v30 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks13569.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v30 = CategoryWotBlitzResponseItemsWotTanks13569.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("4145"u8))
 			{
 				reader.Read();
-				v31 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks4145.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v31 = CategoryWotBlitzResponseItemsWotTanks4145.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("24321"u8))
 			{
 				reader.Read();
-				v32 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks24321.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v32 = CategoryWotBlitzResponseItemsWotTanks24321.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23313"u8))
 			{
 				reader.Read();
-				v33 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks23313.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v33 = CategoryWotBlitzResponseItemsWotTanks23313.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20257"u8))
 			{
 				reader.Read();
-				v34 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks20257.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v34 = CategoryWotBlitzResponseItemsWotTanks20257.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("14609"u8))
 			{
 				reader.Read();
-				v35 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks14609.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v35 = CategoryWotBlitzResponseItemsWotTanks14609.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10289"u8))
 			{
 				reader.Read();
-				v36 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks10289.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v36 = CategoryWotBlitzResponseItemsWotTanks10289.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("14881"u8))
 			{
 				reader.Read();
-				v37 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks14881.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v37 = CategoryWotBlitzResponseItemsWotTanks14881.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("3937"u8))
 			{
 				reader.Read();
-				v38 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks3937.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v38 = CategoryWotBlitzResponseItemsWotTanks3937.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10785"u8))
 			{
 				reader.Read();
-				v39 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks10785.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v39 = CategoryWotBlitzResponseItemsWotTanks10785.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6929"u8))
 			{
 				reader.Read();
-				v40 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6929.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v40 = CategoryWotBlitzResponseItemsWotTanks6929.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("16401"u8))
 			{
 				reader.Read();
-				v41 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks16401.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v41 = CategoryWotBlitzResponseItemsWotTanks16401.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("641"u8))
 			{
 				reader.Read();
-				v42 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks641.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v42 = CategoryWotBlitzResponseItemsWotTanks641.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20001"u8))
 			{
 				reader.Read();
-				v43 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks20001.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v43 = CategoryWotBlitzResponseItemsWotTanks20001.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("12545"u8))
 			{
 				reader.Read();
-				v44 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks12545.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v44 = CategoryWotBlitzResponseItemsWotTanks12545.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7953"u8))
 			{
 				reader.Read();
-				v45 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks7953.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v45 = CategoryWotBlitzResponseItemsWotTanks7953.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("25361"u8))
 			{
 				reader.Read();
-				v46 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks25361.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v46 = CategoryWotBlitzResponseItemsWotTanks25361.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20481"u8))
 			{
 				reader.Read();
-				v47 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks20481.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v47 = CategoryWotBlitzResponseItemsWotTanks20481.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("62737"u8))
 			{
 				reader.Read();
-				v48 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks62737.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v48 = CategoryWotBlitzResponseItemsWotTanks62737.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5137"u8))
 			{
 				reader.Read();
-				v49 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks5137.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v49 = CategoryWotBlitzResponseItemsWotTanks5137.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18753"u8))
 			{
 				reader.Read();
-				v50 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks18753.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v50 = CategoryWotBlitzResponseItemsWotTanks18753.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19025"u8))
 			{
 				reader.Read();
-				v51 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks19025.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v51 = CategoryWotBlitzResponseItemsWotTanks19025.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13345"u8))
 			{
 				reader.Read();
-				v52 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks13345.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v52 = CategoryWotBlitzResponseItemsWotTanks13345.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("2945"u8))
 			{
 				reader.Read();
-				v53 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks2945.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v53 = CategoryWotBlitzResponseItemsWotTanks2945.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("16193"u8))
 			{
 				reader.Read();
-				v54 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks16193.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v54 = CategoryWotBlitzResponseItemsWotTanks16193.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18209"u8))
 			{
 				reader.Read();
-				v55 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks18209.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v55 = CategoryWotBlitzResponseItemsWotTanks18209.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19985"u8))
 			{
 				reader.Read();
-				v56 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks19985.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v56 = CategoryWotBlitzResponseItemsWotTanks19985.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19489"u8))
 			{
 				reader.Read();
-				v57 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks19489.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v57 = CategoryWotBlitzResponseItemsWotTanks19489.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20305"u8))
 			{
 				reader.Read();
-				v58 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks20305.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v58 = CategoryWotBlitzResponseItemsWotTanks20305.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20737"u8))
 			{
 				reader.Read();
-				v59 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks20737.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v59 = CategoryWotBlitzResponseItemsWotTanks20737.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("21329"u8))
 			{
 				reader.Read();
-				v60 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks21329.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v60 = CategoryWotBlitzResponseItemsWotTanks21329.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("53025"u8))
 			{
 				reader.Read();
-				v61 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks53025.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v61 = CategoryWotBlitzResponseItemsWotTanks53025.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18241"u8))
 			{
 				reader.Read();
-				v62 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks18241.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v62 = CategoryWotBlitzResponseItemsWotTanks18241.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10881"u8))
 			{
 				reader.Read();
-				v63 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks10881.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v63 = CategoryWotBlitzResponseItemsWotTanks10881.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("21265"u8))
 			{
 				reader.Read();
-				v64 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks21265.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v64 = CategoryWotBlitzResponseItemsWotTanks21265.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20513"u8))
 			{
 				reader.Read();
-				v65 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks20513.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v65 = CategoryWotBlitzResponseItemsWotTanks20513.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("12673"u8))
 			{
 				reader.Read();
-				v66 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks12673.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v66 = CategoryWotBlitzResponseItemsWotTanks12673.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("16705"u8))
 			{
 				reader.Read();
-				v67 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks16705.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v67 = CategoryWotBlitzResponseItemsWotTanks16705.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6785"u8))
 			{
 				reader.Read();
-				v68 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6785.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v68 = CategoryWotBlitzResponseItemsWotTanks6785.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("58881"u8))
 			{
 				reader.Read();
-				v69 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks58881.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v69 = CategoryWotBlitzResponseItemsWotTanks58881.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18513"u8))
 			{
 				reader.Read();
-				v70 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks18513.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v70 = CategoryWotBlitzResponseItemsWotTanks18513.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("2849"u8))
 			{
 				reader.Read();
-				v71 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks2849.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v71 = CategoryWotBlitzResponseItemsWotTanks2849.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("9073"u8))
 			{
 				reader.Read();
-				v72 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks9073.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v72 = CategoryWotBlitzResponseItemsWotTanks9073.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18769"u8))
 			{
 				reader.Read();
-				v73 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks18769.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v73 = CategoryWotBlitzResponseItemsWotTanks18769.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("15953"u8))
 			{
 				reader.Read();
-				v74 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks15953.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v74 = CategoryWotBlitzResponseItemsWotTanks15953.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6257"u8))
 			{
 				reader.Read();
-				v75 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6257.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v75 = CategoryWotBlitzResponseItemsWotTanks6257.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6001"u8))
 			{
 				reader.Read();
-				v76 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6001.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v76 = CategoryWotBlitzResponseItemsWotTanks6001.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("55297"u8))
 			{
 				reader.Read();
-				v77 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks55297.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v77 = CategoryWotBlitzResponseItemsWotTanks55297.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23841"u8))
 			{
 				reader.Read();
-				v78 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks23841.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v78 = CategoryWotBlitzResponseItemsWotTanks23841.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("64529"u8))
 			{
 				reader.Read();
-				v79 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks64529.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v79 = CategoryWotBlitzResponseItemsWotTanks64529.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("21025"u8))
 			{
 				reader.Read();
-				v80 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks21025.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v80 = CategoryWotBlitzResponseItemsWotTanks21025.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23057"u8))
 			{
 				reader.Read();
-				v81 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks23057.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v81 = CategoryWotBlitzResponseItemsWotTanks23057.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7281"u8))
 			{
 				reader.Read();
-				v82 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks7281.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v82 = CategoryWotBlitzResponseItemsWotTanks7281.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23825"u8))
 			{
 				reader.Read();
-				v83 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks23825.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v83 = CategoryWotBlitzResponseItemsWotTanks23825.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("8753"u8))
 			{
 				reader.Read();
-				v84 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks8753.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v84 = CategoryWotBlitzResponseItemsWotTanks8753.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("59137"u8))
 			{
 				reader.Read();
-				v85 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks59137.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v85 = CategoryWotBlitzResponseItemsWotTanks59137.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10241"u8))
 			{
 				reader.Read();
-				v86 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks10241.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v86 = CategoryWotBlitzResponseItemsWotTanks10241.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7793"u8))
 			{
 				reader.Read();
-				v87 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks7793.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v87 = CategoryWotBlitzResponseItemsWotTanks7793.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5745"u8))
 			{
 				reader.Read();
-				v88 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks5745.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v88 = CategoryWotBlitzResponseItemsWotTanks5745.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("11553"u8))
 			{
 				reader.Read();
-				v89 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks11553.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v89 = CategoryWotBlitzResponseItemsWotTanks11553.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("625"u8))
 			{
 				reader.Read();
-				v90 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks625.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v90 = CategoryWotBlitzResponseItemsWotTanks625.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20817"u8))
 			{
 				reader.Read();
-				v91 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks20817.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v91 = CategoryWotBlitzResponseItemsWotTanks20817.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23297"u8))
 			{
 				reader.Read();
-				v92 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks23297.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v92 = CategoryWotBlitzResponseItemsWotTanks23297.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("2625"u8))
 			{
 				reader.Read();
-				v93 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks2625.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v93 = CategoryWotBlitzResponseItemsWotTanks2625.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19713"u8))
 			{
 				reader.Read();
-				v94 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks19713.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v94 = CategoryWotBlitzResponseItemsWotTanks19713.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("24849"u8))
 			{
 				reader.Read();
-				v95 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks24849.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v95 = CategoryWotBlitzResponseItemsWotTanks24849.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("56097"u8))
 			{
 				reader.Read();
-				v96 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks56097.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v96 = CategoryWotBlitzResponseItemsWotTanks56097.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("57105"u8))
 			{
 				reader.Read();
-				v97 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks57105.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v97 = CategoryWotBlitzResponseItemsWotTanks57105.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("54785"u8))
 			{
 				reader.Read();
-				v98 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks54785.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v98 = CategoryWotBlitzResponseItemsWotTanks54785.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("2609"u8))
 			{
 				reader.Read();
-				v99 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks2609.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v99 = CategoryWotBlitzResponseItemsWotTanks2609.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("57361"u8))
 			{
 				reader.Read();
-				v100 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks57361.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v100 = CategoryWotBlitzResponseItemsWotTanks57361.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("1409"u8))
 			{
 				reader.Read();
-				v101 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks1409.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v101 = CategoryWotBlitzResponseItemsWotTanks1409.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("55889"u8))
 			{
 				reader.Read();
-				v102 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks55889.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v102 = CategoryWotBlitzResponseItemsWotTanks55889.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5393"u8))
 			{
 				reader.Read();
-				v103 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks5393.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v103 = CategoryWotBlitzResponseItemsWotTanks5393.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5489"u8))
 			{
 				reader.Read();
-				v104 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks5489.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v104 = CategoryWotBlitzResponseItemsWotTanks5489.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("53761"u8))
 			{
 				reader.Read();
-				v105 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks53761.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v105 = CategoryWotBlitzResponseItemsWotTanks53761.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("65377"u8))
 			{
 				reader.Read();
-				v106 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks65377.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v106 = CategoryWotBlitzResponseItemsWotTanks65377.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("54545"u8))
 			{
 				reader.Read();
-				v107 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks54545.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v107 = CategoryWotBlitzResponseItemsWotTanks54545.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("51473"u8))
 			{
 				reader.Read();
-				v108 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks51473.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v108 = CategoryWotBlitzResponseItemsWotTanks51473.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10273"u8))
 			{
 				reader.Read();
-				v109 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks10273.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v109 = CategoryWotBlitzResponseItemsWotTanks10273.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("3121"u8))
 			{
 				reader.Read();
-				v110 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks3121.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v110 = CategoryWotBlitzResponseItemsWotTanks3121.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("4881"u8))
 			{
 				reader.Read();
-				v111 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks4881.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v111 = CategoryWotBlitzResponseItemsWotTanks4881.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("51729"u8))
 			{
 				reader.Read();
-				v112 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks51729.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v112 = CategoryWotBlitzResponseItemsWotTanks51729.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("4369"u8))
 			{
 				reader.Read();
-				v113 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks4369.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v113 = CategoryWotBlitzResponseItemsWotTanks4369.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6993"u8))
 			{
 				reader.Read();
-				v114 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks6993.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v114 = CategoryWotBlitzResponseItemsWotTanks6993.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -35605,302 +37409,722 @@ public sealed record CategoryWotBlitzResponseItemsWotPremiumTanks(
 			if (reader.ValueTextEquals("5681"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks5681.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryWotBlitzResponseItemsWotPremiumTanks5681.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23313"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks23313.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = CategoryWotBlitzResponseItemsWotPremiumTanks23313.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("15697"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks15697.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = CategoryWotBlitzResponseItemsWotPremiumTanks15697.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("25361"u8))
 			{
 				reader.Read();
-				v3 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks25361.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v3 = CategoryWotBlitzResponseItemsWotPremiumTanks25361.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("12545"u8))
 			{
 				reader.Read();
-				v4 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks12545.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v4 = CategoryWotBlitzResponseItemsWotPremiumTanks12545.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("62737"u8))
 			{
 				reader.Read();
-				v5 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks62737.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v5 = CategoryWotBlitzResponseItemsWotPremiumTanks62737.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18769"u8))
 			{
 				reader.Read();
-				v6 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks18769.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v6 = CategoryWotBlitzResponseItemsWotPremiumTanks18769.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("53025"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks53025.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = CategoryWotBlitzResponseItemsWotPremiumTanks53025.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20737"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks20737.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = CategoryWotBlitzResponseItemsWotPremiumTanks20737.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20481"u8))
 			{
 				reader.Read();
-				v9 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks20481.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v9 = CategoryWotBlitzResponseItemsWotPremiumTanks20481.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18753"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks18753.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = CategoryWotBlitzResponseItemsWotPremiumTanks18753.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("58881"u8))
 			{
 				reader.Read();
-				v11 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks58881.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v11 = CategoryWotBlitzResponseItemsWotPremiumTanks58881.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19025"u8))
 			{
 				reader.Read();
-				v12 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks19025.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v12 = CategoryWotBlitzResponseItemsWotPremiumTanks19025.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13345"u8))
 			{
 				reader.Read();
-				v13 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks13345.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v13 = CategoryWotBlitzResponseItemsWotPremiumTanks13345.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("2945"u8))
 			{
 				reader.Read();
-				v14 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks2945.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v14 = CategoryWotBlitzResponseItemsWotPremiumTanks2945.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("16193"u8))
 			{
 				reader.Read();
-				v15 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks16193.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v15 = CategoryWotBlitzResponseItemsWotPremiumTanks16193.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19985"u8))
 			{
 				reader.Read();
-				v16 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks19985.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v16 = CategoryWotBlitzResponseItemsWotPremiumTanks19985.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19489"u8))
 			{
 				reader.Read();
-				v17 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks19489.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v17 = CategoryWotBlitzResponseItemsWotPremiumTanks19489.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20305"u8))
 			{
 				reader.Read();
-				v18 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks20305.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v18 = CategoryWotBlitzResponseItemsWotPremiumTanks20305.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18241"u8))
 			{
 				reader.Read();
-				v19 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks18241.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v19 = CategoryWotBlitzResponseItemsWotPremiumTanks18241.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("21329"u8))
 			{
 				reader.Read();
-				v20 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks21329.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v20 = CategoryWotBlitzResponseItemsWotPremiumTanks21329.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18513"u8))
 			{
 				reader.Read();
-				v21 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks18513.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v21 = CategoryWotBlitzResponseItemsWotPremiumTanks18513.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("16705"u8))
 			{
 				reader.Read();
-				v22 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks16705.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v22 = CategoryWotBlitzResponseItemsWotPremiumTanks16705.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("9073"u8))
 			{
 				reader.Read();
-				v23 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks9073.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v23 = CategoryWotBlitzResponseItemsWotPremiumTanks9073.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("12673"u8))
 			{
 				reader.Read();
-				v24 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks12673.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v24 = CategoryWotBlitzResponseItemsWotPremiumTanks12673.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6785"u8))
 			{
 				reader.Read();
-				v25 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks6785.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v25 = CategoryWotBlitzResponseItemsWotPremiumTanks6785.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("21265"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks21265.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = CategoryWotBlitzResponseItemsWotPremiumTanks21265.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("2849"u8))
 			{
 				reader.Read();
-				v27 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks2849.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v27 = CategoryWotBlitzResponseItemsWotPremiumTanks2849.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20513"u8))
 			{
 				reader.Read();
-				v28 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks20513.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v28 = CategoryWotBlitzResponseItemsWotPremiumTanks20513.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23057"u8))
 			{
 				reader.Read();
-				v29 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks23057.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v29 = CategoryWotBlitzResponseItemsWotPremiumTanks23057.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("64529"u8))
 			{
 				reader.Read();
-				v30 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks64529.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v30 = CategoryWotBlitzResponseItemsWotPremiumTanks64529.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7793"u8))
 			{
 				reader.Read();
-				v31 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks7793.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v31 = CategoryWotBlitzResponseItemsWotPremiumTanks7793.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23841"u8))
 			{
 				reader.Read();
-				v32 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks23841.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v32 = CategoryWotBlitzResponseItemsWotPremiumTanks23841.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("21025"u8))
 			{
 				reader.Read();
-				v33 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks21025.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v33 = CategoryWotBlitzResponseItemsWotPremiumTanks21025.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6001"u8))
 			{
 				reader.Read();
-				v34 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks6001.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v34 = CategoryWotBlitzResponseItemsWotPremiumTanks6001.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("55297"u8))
 			{
 				reader.Read();
-				v35 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks55297.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v35 = CategoryWotBlitzResponseItemsWotPremiumTanks55297.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6257"u8))
 			{
 				reader.Read();
-				v36 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks6257.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v36 = CategoryWotBlitzResponseItemsWotPremiumTanks6257.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("8753"u8))
 			{
 				reader.Read();
-				v37 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks8753.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v37 = CategoryWotBlitzResponseItemsWotPremiumTanks8753.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23825"u8))
 			{
 				reader.Read();
-				v38 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks23825.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v38 = CategoryWotBlitzResponseItemsWotPremiumTanks23825.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("15953"u8))
 			{
 				reader.Read();
-				v39 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks15953.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v39 = CategoryWotBlitzResponseItemsWotPremiumTanks15953.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("59137"u8))
 			{
 				reader.Read();
-				v40 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks59137.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v40 = CategoryWotBlitzResponseItemsWotPremiumTanks59137.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7281"u8))
 			{
 				reader.Read();
-				v41 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks7281.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v41 = CategoryWotBlitzResponseItemsWotPremiumTanks7281.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20817"u8))
 			{
 				reader.Read();
-				v42 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks20817.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v42 = CategoryWotBlitzResponseItemsWotPremiumTanks20817.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5745"u8))
 			{
 				reader.Read();
-				v43 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks5745.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v43 = CategoryWotBlitzResponseItemsWotPremiumTanks5745.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("625"u8))
 			{
 				reader.Read();
-				v44 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks625.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v44 = CategoryWotBlitzResponseItemsWotPremiumTanks625.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19713"u8))
 			{
 				reader.Read();
-				v45 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks19713.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v45 = CategoryWotBlitzResponseItemsWotPremiumTanks19713.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("57105"u8))
 			{
 				reader.Read();
-				v46 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks57105.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v46 = CategoryWotBlitzResponseItemsWotPremiumTanks57105.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23297"u8))
 			{
 				reader.Read();
-				v47 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks23297.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v47 = CategoryWotBlitzResponseItemsWotPremiumTanks23297.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("57361"u8))
 			{
 				reader.Read();
-				v48 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks57361.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v48 = CategoryWotBlitzResponseItemsWotPremiumTanks57361.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("54785"u8))
 			{
 				reader.Read();
-				v49 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks54785.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v49 = CategoryWotBlitzResponseItemsWotPremiumTanks54785.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("2609"u8))
 			{
 				reader.Read();
-				v50 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks2609.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v50 = CategoryWotBlitzResponseItemsWotPremiumTanks2609.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("55889"u8))
 			{
 				reader.Read();
-				v51 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks55889.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v51 = CategoryWotBlitzResponseItemsWotPremiumTanks55889.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("56097"u8))
 			{
 				reader.Read();
-				v52 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks56097.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v52 = CategoryWotBlitzResponseItemsWotPremiumTanks56097.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("51473"u8))
 			{
 				reader.Read();
-				v53 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks51473.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v53 = CategoryWotBlitzResponseItemsWotPremiumTanks51473.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("65377"u8))
 			{
 				reader.Read();
-				v54 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks65377.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v54 = CategoryWotBlitzResponseItemsWotPremiumTanks65377.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5489"u8))
 			{
 				reader.Read();
-				v55 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks5489.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v55 = CategoryWotBlitzResponseItemsWotPremiumTanks5489.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("53761"u8))
 			{
 				reader.Read();
-				v56 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks53761.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v56 = CategoryWotBlitzResponseItemsWotPremiumTanks53761.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("54545"u8))
 			{
 				reader.Read();
-				v57 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks54545.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v57 = CategoryWotBlitzResponseItemsWotPremiumTanks54545.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("51729"u8))
 			{
 				reader.Read();
-				v58 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks51729.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v58 = CategoryWotBlitzResponseItemsWotPremiumTanks51729.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("4881"u8))
 			{
 				reader.Read();
-				v59 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks4881.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v59 = CategoryWotBlitzResponseItemsWotPremiumTanks4881.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -39172,207 +41396,494 @@ public sealed record CategoryWotBlitzResponseItemsWotTopTanks(
 			if (reader.ValueTextEquals("5505"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks5505.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryWotBlitzResponseItemsWotTopTanks5505.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13089"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks13089.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = CategoryWotBlitzResponseItemsWotTopTanks13089.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13569"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks13569.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = CategoryWotBlitzResponseItemsWotTopTanks13569.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("4145"u8))
 			{
 				reader.Read();
-				v3 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks4145.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v3 = CategoryWotBlitzResponseItemsWotTopTanks4145.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10289"u8))
 			{
 				reader.Read();
-				v4 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks10289.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v4 = CategoryWotBlitzResponseItemsWotTopTanks10289.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("3937"u8))
 			{
 				reader.Read();
-				v5 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks3937.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v5 = CategoryWotBlitzResponseItemsWotTopTanks3937.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("3649"u8))
 			{
 				reader.Read();
-				v6 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks3649.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v6 = CategoryWotBlitzResponseItemsWotTopTanks3649.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("18001"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks18001.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = CategoryWotBlitzResponseItemsWotTopTanks18001.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6449"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks6449.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = CategoryWotBlitzResponseItemsWotTopTanks6449.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("15697"u8))
 			{
 				reader.Read();
-				v9 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks15697.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v9 = CategoryWotBlitzResponseItemsWotTopTanks15697.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("12305"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks12305.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = CategoryWotBlitzResponseItemsWotTopTanks12305.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("4481"u8))
 			{
 				reader.Read();
-				v11 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks4481.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v11 = CategoryWotBlitzResponseItemsWotTopTanks4481.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6145"u8))
 			{
 				reader.Read();
-				v12 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks6145.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v12 = CategoryWotBlitzResponseItemsWotTopTanks6145.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7249"u8))
 			{
 				reader.Read();
-				v13 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks7249.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v13 = CategoryWotBlitzResponseItemsWotTopTanks7249.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5681"u8))
 			{
 				reader.Read();
-				v14 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks5681.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v14 = CategoryWotBlitzResponseItemsWotTopTanks5681.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("58641"u8))
 			{
 				reader.Read();
-				v15 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks58641.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v15 = CategoryWotBlitzResponseItemsWotTopTanks58641.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("16897"u8))
 			{
 				reader.Read();
-				v16 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks16897.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v16 = CategoryWotBlitzResponseItemsWotTopTanks16897.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("14337"u8))
 			{
 				reader.Read();
-				v17 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks14337.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v17 = CategoryWotBlitzResponseItemsWotTopTanks14337.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("9489"u8))
 			{
 				reader.Read();
-				v18 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks9489.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v18 = CategoryWotBlitzResponseItemsWotTopTanks9489.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("385"u8))
 			{
 				reader.Read();
-				v19 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks385.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v19 = CategoryWotBlitzResponseItemsWotTopTanks385.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10785"u8))
 			{
 				reader.Read();
-				v20 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks10785.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v20 = CategoryWotBlitzResponseItemsWotTopTanks10785.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("14609"u8))
 			{
 				reader.Read();
-				v21 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks14609.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v21 = CategoryWotBlitzResponseItemsWotTopTanks14609.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("23313"u8))
 			{
 				reader.Read();
-				v22 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks23313.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v22 = CategoryWotBlitzResponseItemsWotTopTanks23313.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6929"u8))
 			{
 				reader.Read();
-				v23 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks6929.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v23 = CategoryWotBlitzResponseItemsWotTopTanks6929.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6209"u8))
 			{
 				reader.Read();
-				v24 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks6209.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v24 = CategoryWotBlitzResponseItemsWotTopTanks6209.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19537"u8))
 			{
 				reader.Read();
-				v25 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks19537.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v25 = CategoryWotBlitzResponseItemsWotTopTanks19537.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7297"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks7297.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = CategoryWotBlitzResponseItemsWotTopTanks7297.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("7169"u8))
 			{
 				reader.Read();
-				v27 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks7169.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v27 = CategoryWotBlitzResponseItemsWotTopTanks7169.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("5425"u8))
 			{
 				reader.Read();
-				v28 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks5425.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v28 = CategoryWotBlitzResponseItemsWotTopTanks5425.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("6753"u8))
 			{
 				reader.Read();
-				v29 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks6753.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v29 = CategoryWotBlitzResponseItemsWotTopTanks6753.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("3681"u8))
 			{
 				reader.Read();
-				v30 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks3681.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v30 = CategoryWotBlitzResponseItemsWotTopTanks3681.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13185"u8))
 			{
 				reader.Read();
-				v31 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks13185.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v31 = CategoryWotBlitzResponseItemsWotTopTanks13185.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("10369"u8))
 			{
 				reader.Read();
-				v32 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks10369.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v32 = CategoryWotBlitzResponseItemsWotTopTanks10369.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("22817"u8))
 			{
 				reader.Read();
-				v33 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks22817.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v33 = CategoryWotBlitzResponseItemsWotTopTanks22817.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("14881"u8))
 			{
 				reader.Read();
-				v34 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks14881.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v34 = CategoryWotBlitzResponseItemsWotTopTanks14881.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("20257"u8))
 			{
 				reader.Read();
-				v35 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks20257.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v35 = CategoryWotBlitzResponseItemsWotTopTanks20257.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("24321"u8))
 			{
 				reader.Read();
-				v36 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks24321.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v36 = CategoryWotBlitzResponseItemsWotTopTanks24321.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("12049"u8))
 			{
 				reader.Read();
-				v37 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks12049.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v37 = CategoryWotBlitzResponseItemsWotTopTanks12049.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("13825"u8))
 			{
 				reader.Read();
-				v38 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks13825.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v38 = CategoryWotBlitzResponseItemsWotTopTanks13825.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("9297"u8))
 			{
 				reader.Read();
-				v39 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks9297.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v39 = CategoryWotBlitzResponseItemsWotTopTanks9297.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("19217"u8))
 			{
 				reader.Read();
-				v40 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks19217.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v40 = CategoryWotBlitzResponseItemsWotTopTanks19217.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -39945,7 +42456,14 @@ public sealed record CategoryWotBlitzResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v54 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v54 = CategoryWotBlitzResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -39995,22 +42513,50 @@ public sealed record CategoryWotBlitzResponseItems(
 			else if (reader.ValueTextEquals("wotTopPremiumTanks"u8))
 			{
 				reader.Read();
-				v64 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopPremiumTanks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v64 = CategoryWotBlitzResponseItemsWotTopPremiumTanks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("wotTanks"u8))
 			{
 				reader.Read();
-				v65 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTanks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v65 = CategoryWotBlitzResponseItemsWotTanks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("wotPremiumTanks"u8))
 			{
 				reader.Read();
-				v66 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotPremiumTanks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v66 = CategoryWotBlitzResponseItemsWotPremiumTanks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("wotTopTanks"u8))
 			{
 				reader.Read();
-				v67 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsWotTopTanks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v67 = CategoryWotBlitzResponseItemsWotTopTanks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("wotPremiumTankCount"u8))
 			{
@@ -40050,6 +42596,10 @@ public sealed record CategoryWotBlitzResponseItems(
 					}
 					v73 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canChangePassword"u8))
 			{
@@ -40083,6 +42633,10 @@ public sealed record CategoryWotBlitzResponseItems(
 						__lst.Add(__item);
 					}
 					v78 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
@@ -40118,7 +42672,14 @@ public sealed record CategoryWotBlitzResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v85 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWotBlitzResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v85 = CategoryWotBlitzResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -40473,10 +43034,22 @@ public sealed record CategoryWotBlitzResponseItems(
 						var __lst = new List<CategoryGiftsResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryGiftsResponseItems.ReadFromReader(ref reader);
+							CategoryGiftsResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryGiftsResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -40542,11 +43115,22 @@ public sealed record CategoryWotBlitzResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -41060,7 +43644,14 @@ public sealed record CategoryGiftsResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v41 = reader.TokenType == JsonTokenType.Null ? null! : CategoryGiftsResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v41 = CategoryGiftsResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -41130,6 +43721,10 @@ public sealed record CategoryGiftsResponseItems(
 					}
 					v53 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -41164,7 +43759,14 @@ public sealed record CategoryGiftsResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v60 = reader.TokenType == JsonTokenType.Null ? null! : CategoryGiftsResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v60 = CategoryGiftsResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -41721,10 +44323,22 @@ public sealed record CategoryGiftsResponseItems(
 						var __lst = new List<CategoryEpicGamesResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryEpicGamesResponseItems.ReadFromReader(ref reader);
+							CategoryEpicGamesResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryEpicGamesResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -41790,11 +44404,22 @@ public sealed record CategoryGiftsResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -41927,7 +44552,14 @@ public sealed record CategoryEpicGamesResponseItemsEgGames(
 			if (reader.ValueTextEquals("0"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEpicGamesResponseItemsEgGames0.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryEpicGamesResponseItemsEgGames0.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -42456,6 +45088,10 @@ public sealed record CategoryEpicGamesResponseItems(
 					}
 					v24 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("eg_coupons"u8))
 			{
@@ -42470,11 +45106,22 @@ public sealed record CategoryEpicGamesResponseItems(
 					}
 					v25 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("eg_games"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEpicGamesResponseItemsEgGames.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = CategoryEpicGamesResponseItemsEgGames.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("eg_change_email"u8))
 			{
@@ -42503,6 +45150,10 @@ public sealed record CategoryEpicGamesResponseItems(
 						__lst.Add(__item);
 					}
 					v30 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("eg_rl_purchases"u8))
@@ -42618,7 +45269,14 @@ public sealed record CategoryEpicGamesResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v53 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEpicGamesResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v53 = CategoryEpicGamesResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -42668,10 +45326,22 @@ public sealed record CategoryEpicGamesResponseItems(
 					var __lst = new List<CategoryEpicGamesResponseItemsEgTransactions>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryEpicGamesResponseItemsEgTransactions.ReadFromReader(ref reader);
+						CategoryEpicGamesResponseItemsEgTransactions __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryEpicGamesResponseItemsEgTransactions.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v62 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
@@ -42691,6 +45361,10 @@ public sealed record CategoryEpicGamesResponseItems(
 						__lst.Add(__item);
 					}
 					v64 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("emailLoginUrl"u8))
@@ -42731,6 +45405,10 @@ public sealed record CategoryEpicGamesResponseItems(
 					}
 					v70 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -42765,7 +45443,14 @@ public sealed record CategoryEpicGamesResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v77 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEpicGamesResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v77 = CategoryEpicGamesResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -43420,10 +46105,22 @@ public sealed record CategoryEpicGamesResponseItems(
 						var __lst = new List<CategoryEscapeFromTarkovResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryEscapeFromTarkovResponseItems.ReadFromReader(ref reader);
+							CategoryEscapeFromTarkovResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryEscapeFromTarkovResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -43489,11 +46186,22 @@ public sealed record CategoryEpicGamesResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -44131,7 +46839,14 @@ public sealed record CategoryEscapeFromTarkovResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v57 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEscapeFromTarkovResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v57 = CategoryEscapeFromTarkovResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -44231,6 +46946,10 @@ public sealed record CategoryEscapeFromTarkovResponseItems(
 					}
 					v75 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -44265,7 +46984,14 @@ public sealed record CategoryEscapeFromTarkovResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v82 = reader.TokenType == JsonTokenType.Null ? null! : CategoryEscapeFromTarkovResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v82 = CategoryEscapeFromTarkovResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -44675,10 +47401,22 @@ public sealed record CategoryEscapeFromTarkovResponseItems(
 						var __lst = new List<CategorySocialClubResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategorySocialClubResponseItems.ReadFromReader(ref reader);
+							CategorySocialClubResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategorySocialClubResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -44744,11 +47482,22 @@ public sealed record CategoryEscapeFromTarkovResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -45323,10 +48072,22 @@ public sealed record CategorySocialClubResponseItems(
 					var __lst = new List<CategorySocialClubResponseItemsSocialclubGames>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategorySocialClubResponseItemsSocialclubGames.ReadFromReader(ref reader);
+						CategorySocialClubResponseItemsSocialclubGames __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategorySocialClubResponseItemsSocialclubGames.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v26 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("socialclub_last_activity"u8))
@@ -45422,7 +48183,14 @@ public sealed record CategorySocialClubResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v45 = reader.TokenType == JsonTokenType.Null ? null! : CategorySocialClubResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v45 = CategorySocialClubResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -45482,6 +48250,10 @@ public sealed record CategorySocialClubResponseItems(
 					}
 					v55 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("emailLoginUrl"u8))
 			{
@@ -45510,6 +48282,10 @@ public sealed record CategorySocialClubResponseItems(
 						__lst.Add(__item);
 					}
 					v59 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
@@ -45545,7 +48321,14 @@ public sealed record CategorySocialClubResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v66 = reader.TokenType == JsonTokenType.Null ? null! : CategorySocialClubResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v66 = CategorySocialClubResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -46200,10 +48983,22 @@ public sealed record CategorySocialClubResponseItems(
 						var __lst = new List<CategoryUplayResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryUplayResponseItems.ReadFromReader(ref reader);
+							CategoryUplayResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryUplayResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -46269,11 +49064,22 @@ public sealed record CategorySocialClubResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -46378,7 +49184,14 @@ public sealed record CategoryUplayResponseItemsUplayGames(
 			if (reader.ValueTextEquals("ffffffff-ffff-ffff-ffff-ffffffffffff"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryUplayResponseItemsUplayGamesFfffffffFfffFfffFfffFfffffffffff.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryUplayResponseItemsUplayGamesFfffffffFfffFfffFfffFfffffffffff.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -46916,7 +49729,14 @@ public sealed record CategoryUplayResponseItems(
 			else if (reader.ValueTextEquals("uplay_games"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : CategoryUplayResponseItemsUplayGames.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = CategoryUplayResponseItemsUplayGames.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("uplay_game_count"u8))
 			{
@@ -47061,7 +49881,14 @@ public sealed record CategoryUplayResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v55 = reader.TokenType == JsonTokenType.Null ? null! : CategoryUplayResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v55 = CategoryUplayResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -47146,6 +49973,10 @@ public sealed record CategoryUplayResponseItems(
 					}
 					v70 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("r6Operators"u8))
 			{
@@ -47155,10 +49986,22 @@ public sealed record CategoryUplayResponseItems(
 					var __lst = new List<CategoryUplayResponseItemsR6Operators>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryUplayResponseItemsR6Operators.ReadFromReader(ref reader);
+						CategoryUplayResponseItemsR6Operators __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryUplayResponseItemsR6Operators.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v71 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
@@ -47204,6 +50047,10 @@ public sealed record CategoryUplayResponseItems(
 					}
 					v78 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -47238,7 +50085,14 @@ public sealed record CategoryUplayResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v85 = reader.TokenType == JsonTokenType.Null ? null! : CategoryUplayResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v85 = CategoryUplayResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -48073,10 +50927,22 @@ public sealed record CategoryUplayResponseItems(
 						var __lst = new List<CategoryDiscordResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryDiscordResponseItems.ReadFromReader(ref reader);
+							CategoryDiscordResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryDiscordResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -48142,11 +51008,22 @@ public sealed record CategoryUplayResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -48734,7 +51611,14 @@ public sealed record CategoryDiscordResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v51 = reader.TokenType == JsonTokenType.Null ? null! : CategoryDiscordResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v51 = CategoryDiscordResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -48814,6 +51698,10 @@ public sealed record CategoryDiscordResponseItems(
 					}
 					v65 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -48848,7 +51736,14 @@ public sealed record CategoryDiscordResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v72 = reader.TokenType == JsonTokenType.Null ? null! : CategoryDiscordResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v72 = CategoryDiscordResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -49358,10 +52253,22 @@ public sealed record CategoryDiscordResponseItems(
 						var __lst = new List<CategoryTikTokResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryTikTokResponseItems.ReadFromReader(ref reader);
+							CategoryTikTokResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryTikTokResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -49427,11 +52334,22 @@ public sealed record CategoryDiscordResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -50103,7 +53021,14 @@ public sealed record CategoryTikTokResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v56 = reader.TokenType == JsonTokenType.Null ? null! : CategoryTikTokResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v56 = CategoryTikTokResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -50148,10 +53073,22 @@ public sealed record CategoryTikTokResponseItems(
 					var __lst = new List<CategoryTikTokResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryTikTokResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategoryTikTokResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryTikTokResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v64 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -50192,6 +53129,10 @@ public sealed record CategoryTikTokResponseItems(
 					}
 					v70 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -50226,7 +53167,14 @@ public sealed record CategoryTikTokResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v77 = reader.TokenType == JsonTokenType.Null ? null! : CategoryTikTokResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v77 = CategoryTikTokResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -50696,10 +53644,22 @@ public sealed record CategoryTikTokResponseItems(
 						var __lst = new List<CategoryInstagramResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryInstagramResponseItems.ReadFromReader(ref reader);
+							CategoryInstagramResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryInstagramResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -50765,11 +53725,22 @@ public sealed record CategoryTikTokResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -51383,7 +54354,14 @@ public sealed record CategoryInstagramResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v48 = reader.TokenType == JsonTokenType.Null ? null! : CategoryInstagramResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v48 = CategoryInstagramResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -51428,10 +54406,22 @@ public sealed record CategoryInstagramResponseItems(
 					var __lst = new List<CategoryInstagramResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryInstagramResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategoryInstagramResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryInstagramResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v56 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -51467,6 +54457,10 @@ public sealed record CategoryInstagramResponseItems(
 					}
 					v61 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -51501,7 +54495,14 @@ public sealed record CategoryInstagramResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v68 = reader.TokenType == JsonTokenType.Null ? null! : CategoryInstagramResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v68 = CategoryInstagramResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -51996,10 +54997,22 @@ public sealed record CategoryInstagramResponseItems(
 						var __lst = new List<CategoryBattleNetResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryBattleNetResponseItems.ReadFromReader(ref reader);
+							CategoryBattleNetResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryBattleNetResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -52065,11 +55078,22 @@ public sealed record CategoryInstagramResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -52321,7 +55345,14 @@ public sealed record CategoryBattleNetResponseItemsBattlenetGames(
 			if (reader.ValueTextEquals("17459"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryBattleNetResponseItemsBattlenetGames17459.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryBattleNetResponseItemsBattlenetGames17459.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -52842,7 +55873,14 @@ public sealed record CategoryBattleNetResponseItems(
 			else if (reader.ValueTextEquals("guarantee"u8))
 			{
 				reader.Read();
-				v36 = reader.TokenType == JsonTokenType.Null ? null! : CategoryBattleNetResponseItemsGuarantee.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v36 = CategoryBattleNetResponseItemsGuarantee.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewLoginData"u8))
 			{
@@ -52902,7 +55940,14 @@ public sealed record CategoryBattleNetResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v48 = reader.TokenType == JsonTokenType.Null ? null! : CategoryBattleNetResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v48 = CategoryBattleNetResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -52952,7 +55997,14 @@ public sealed record CategoryBattleNetResponseItems(
 			else if (reader.ValueTextEquals("battlenetGames"u8))
 			{
 				reader.Read();
-				v58 = reader.TokenType == JsonTokenType.Null ? null! : CategoryBattleNetResponseItemsBattlenetGames.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v58 = CategoryBattleNetResponseItemsBattlenetGames.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("hasOverwatch"u8))
 			{
@@ -52967,10 +56019,22 @@ public sealed record CategoryBattleNetResponseItems(
 					var __lst = new List<CategoryBattleNetResponseItemsBattlenetTransactions>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryBattleNetResponseItemsBattlenetTransactions.ReadFromReader(ref reader);
+						CategoryBattleNetResponseItemsBattlenetTransactions __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryBattleNetResponseItemsBattlenetTransactions.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v60 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("displayConvertedBalance"u8))
@@ -52995,6 +56059,10 @@ public sealed record CategoryBattleNetResponseItems(
 						__lst.Add(__item);
 					}
 					v63 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("emailLoginUrl"u8))
@@ -53035,6 +56103,10 @@ public sealed record CategoryBattleNetResponseItems(
 					}
 					v69 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -53069,7 +56141,14 @@ public sealed record CategoryBattleNetResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v76 = reader.TokenType == JsonTokenType.Null ? null! : CategoryBattleNetResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v76 = CategoryBattleNetResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -53604,10 +56683,22 @@ public sealed record CategoryBattleNetResponseItems(
 						var __lst = new List<CategoryLlmResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryLlmResponseItems.ReadFromReader(ref reader);
+							CategoryLlmResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryLlmResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -53673,11 +56764,22 @@ public sealed record CategoryBattleNetResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -54229,7 +57331,14 @@ public sealed record CategoryLlmResponseItems(
 			else if (reader.ValueTextEquals("copyFormatData"u8))
 			{
 				reader.Read();
-				v38 = reader.TokenType == JsonTokenType.Null ? null! : CategoryLlmResponseItemsCopyFormatData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v38 = CategoryLlmResponseItemsCopyFormatData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("showGetEmailCodeButton"u8))
 			{
@@ -54269,7 +57378,14 @@ public sealed record CategoryLlmResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v46 = reader.TokenType == JsonTokenType.Null ? null! : CategoryLlmResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v46 = CategoryLlmResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("isPersonalAccount"u8))
 			{
@@ -54359,6 +57475,10 @@ public sealed record CategoryLlmResponseItems(
 					}
 					v62 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -54393,7 +57513,14 @@ public sealed record CategoryLlmResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v69 = reader.TokenType == JsonTokenType.Null ? null! : CategoryLlmResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v69 = CategoryLlmResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -54763,10 +57890,22 @@ public sealed record CategoryLlmResponseItems(
 						var __lst = new List<CategoryVpnResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryVpnResponseItems.ReadFromReader(ref reader);
+							CategoryVpnResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryVpnResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -54832,11 +57971,22 @@ public sealed record CategoryLlmResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -55352,7 +58502,14 @@ public sealed record CategoryVpnResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v41 = reader.TokenType == JsonTokenType.Null ? null! : CategoryVpnResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v41 = CategoryVpnResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -55427,6 +58584,10 @@ public sealed record CategoryVpnResponseItems(
 					}
 					v54 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -55461,7 +58622,14 @@ public sealed record CategoryVpnResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v61 = reader.TokenType == JsonTokenType.Null ? null! : CategoryVpnResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v61 = CategoryVpnResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -56253,10 +59421,22 @@ public sealed record CategoryVpnResponseItems(
 						var __lst = new List<CategoryRobloxResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryRobloxResponseItems.ReadFromReader(ref reader);
+							CategoryRobloxResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryRobloxResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -56322,11 +59502,22 @@ public sealed record CategoryVpnResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -57134,7 +60325,14 @@ public sealed record CategoryRobloxResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v60 = reader.TokenType == JsonTokenType.Null ? null! : CategoryRobloxResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v60 = CategoryRobloxResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -57184,10 +60382,22 @@ public sealed record CategoryRobloxResponseItems(
 					var __lst = new List<CategoryRobloxResponseItemsRobloxGameDonations>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryRobloxResponseItemsRobloxGameDonations.ReadFromReader(ref reader);
+						CategoryRobloxResponseItemsRobloxGameDonations __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryRobloxResponseItemsRobloxGameDonations.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v69 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("robloxGameDonationsDetails"u8))
@@ -57198,10 +60408,22 @@ public sealed record CategoryRobloxResponseItems(
 					var __lst = new List<CategoryRobloxResponseItemsRobloxGameDonationsDetails>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryRobloxResponseItemsRobloxGameDonationsDetails.ReadFromReader(ref reader);
+						CategoryRobloxResponseItemsRobloxGameDonationsDetails __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryRobloxResponseItemsRobloxGameDonationsDetails.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v70 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
@@ -57217,10 +60439,22 @@ public sealed record CategoryRobloxResponseItems(
 					var __lst = new List<CategoryRobloxResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryRobloxResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategoryRobloxResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryRobloxResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v72 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -57266,6 +60500,10 @@ public sealed record CategoryRobloxResponseItems(
 					}
 					v79 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -57300,7 +60538,14 @@ public sealed record CategoryRobloxResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v86 = reader.TokenType == JsonTokenType.Null ? null! : CategoryRobloxResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v86 = CategoryRobloxResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -57725,10 +60970,22 @@ public sealed record CategoryRobloxResponseItems(
 						var __lst = new List<CategoryWarfaceResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryWarfaceResponseItems.ReadFromReader(ref reader);
+							CategoryWarfaceResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryWarfaceResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -57794,11 +61051,22 @@ public sealed record CategoryRobloxResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -58425,7 +61693,14 @@ public sealed record CategoryWarfaceResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v49 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWarfaceResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v49 = CategoryWarfaceResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -58475,10 +61750,22 @@ public sealed record CategoryWarfaceResponseItems(
 					var __lst = new List<CategoryWarfaceResponseItemsWfServers>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryWarfaceResponseItemsWfServers.ReadFromReader(ref reader);
+						CategoryWarfaceResponseItemsWfServers __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryWarfaceResponseItemsWfServers.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v58 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("domain"u8))
@@ -58524,6 +61811,10 @@ public sealed record CategoryWarfaceResponseItems(
 					}
 					v65 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -58558,7 +61849,14 @@ public sealed record CategoryWarfaceResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v72 = reader.TokenType == JsonTokenType.Null ? null! : CategoryWarfaceResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v72 = CategoryWarfaceResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -59253,10 +62551,22 @@ public sealed record CategoryWarfaceResponseItems(
 						var __lst = new List<CategoryMinecraftResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryMinecraftResponseItems.ReadFromReader(ref reader);
+							CategoryMinecraftResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryMinecraftResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -59322,11 +62632,22 @@ public sealed record CategoryWarfaceResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -59950,6 +63271,10 @@ public sealed record CategoryMinecraftResponseItems(
 					}
 					v42 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("minecraft_subscription_name"u8))
 			{
@@ -60049,7 +63374,14 @@ public sealed record CategoryMinecraftResponseItems(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v62 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMinecraftResponseItemsBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v62 = CategoryMinecraftResponseItemsBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canBumpItem"u8))
 			{
@@ -60099,10 +63431,22 @@ public sealed record CategoryMinecraftResponseItems(
 					var __lst = new List<CategoryMinecraftResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryMinecraftResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategoryMinecraftResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryMinecraftResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v71 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -60138,6 +63482,10 @@ public sealed record CategoryMinecraftResponseItems(
 					}
 					v76 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("note_text"u8))
 			{
@@ -60172,7 +63520,14 @@ public sealed record CategoryMinecraftResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v83 = reader.TokenType == JsonTokenType.Null ? null! : CategoryMinecraftResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v83 = CategoryMinecraftResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -60532,10 +63887,22 @@ public sealed record CategoryMinecraftResponseItems(
 						var __lst = new List<CategoryHytaleResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryHytaleResponseItems.ReadFromReader(ref reader);
+							CategoryHytaleResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryHytaleResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -60601,11 +63968,22 @@ public sealed record CategoryMinecraftResponseItems(
 						}
 						v11 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v12 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v12 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -61142,7 +64520,14 @@ public sealed record CategoryHytaleResponseItems(
 			else if (reader.ValueTextEquals("category"u8))
 			{
 				reader.Read();
-				v33 = reader.TokenType == JsonTokenType.Null ? null! : CategoryHytaleResponseItemsCategory.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v33 = CategoryHytaleResponseItemsCategory.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("guarantee"u8))
 			{
@@ -61187,7 +64572,14 @@ public sealed record CategoryHytaleResponseItems(
 			else if (reader.ValueTextEquals("copyFormatData"u8))
 			{
 				reader.Read();
-				v42 = reader.TokenType == JsonTokenType.Null ? null! : CategoryHytaleResponseItemsCopyFormatData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v42 = CategoryHytaleResponseItemsCopyFormatData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("showGetEmailCodeButton"u8))
 			{
@@ -61287,6 +64679,10 @@ public sealed record CategoryHytaleResponseItems(
 					}
 					v60 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("emailLoginUrl"u8))
 			{
@@ -61325,6 +64721,10 @@ public sealed record CategoryHytaleResponseItems(
 						__lst.Add(__item);
 					}
 					v66 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("public_tag"u8))
@@ -61365,7 +64765,14 @@ public sealed record CategoryHytaleResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v74 = reader.TokenType == JsonTokenType.Null ? null! : CategoryHytaleResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v74 = CategoryHytaleResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -61879,10 +65286,22 @@ public sealed record CategoryHytaleResponseItems(
 						var __lst = new List<CategoryOnlyfansResponseItems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryOnlyfansResponseItems.ReadFromReader(ref reader);
+							CategoryOnlyfansResponseItems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryOnlyfansResponseItems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("totalItems"u8))
@@ -61953,6 +65372,10 @@ public sealed record CategoryHytaleResponseItems(
 						}
 						v12 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("publishedPeriodLabelPhrase"u8))
 				{
@@ -61987,7 +65410,14 @@ public sealed record CategoryHytaleResponseItems(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v19 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v19 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -62793,7 +66223,14 @@ public sealed record CategoryOnlyfansResponseItems(
 			else if (reader.ValueTextEquals("category"u8))
 			{
 				reader.Read();
-				v45 = reader.TokenType == JsonTokenType.Null ? null! : CategoryOnlyfansResponseItemsCategory.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v45 = CategoryOnlyfansResponseItemsCategory.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("guarantee"u8))
 			{
@@ -62838,7 +66275,14 @@ public sealed record CategoryOnlyfansResponseItems(
 			else if (reader.ValueTextEquals("copyFormatData"u8))
 			{
 				reader.Read();
-				v54 = reader.TokenType == JsonTokenType.Null ? null! : CategoryOnlyfansResponseItemsCopyFormatData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v54 = CategoryOnlyfansResponseItemsCopyFormatData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("showGetEmailCodeButton"u8))
 			{
@@ -62938,10 +66382,22 @@ public sealed record CategoryOnlyfansResponseItems(
 					var __lst = new List<CategoryOnlyfansResponseItemsOnlyfansSubscriptions>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryOnlyfansResponseItemsOnlyfansSubscriptions.ReadFromReader(ref reader);
+						CategoryOnlyfansResponseItemsOnlyfansSubscriptions __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryOnlyfansResponseItemsOnlyfansSubscriptions.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v73 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("onlyfansTransactions"u8))
@@ -62952,10 +66408,22 @@ public sealed record CategoryOnlyfansResponseItems(
 					var __lst = new List<CategoryOnlyfansResponseItemsOnlyfansTransactions>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryOnlyfansResponseItemsOnlyfansTransactions.ReadFromReader(ref reader);
+						CategoryOnlyfansResponseItemsOnlyfansTransactions __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryOnlyfansResponseItemsOnlyfansTransactions.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v74 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLink"u8))
@@ -62971,10 +66439,22 @@ public sealed record CategoryOnlyfansResponseItems(
 					var __lst = new List<CategoryOnlyfansResponseItemsAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = CategoryOnlyfansResponseItemsAccountLinks.ReadFromReader(ref reader);
+						CategoryOnlyfansResponseItemsAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = CategoryOnlyfansResponseItemsAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v76 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -62994,6 +66474,10 @@ public sealed record CategoryOnlyfansResponseItems(
 						__lst.Add(__item);
 					}
 					v78 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("emailLoginUrl"u8))
@@ -63034,6 +66518,10 @@ public sealed record CategoryOnlyfansResponseItems(
 					}
 					v84 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("public_tag"u8))
 			{
@@ -63068,7 +66556,14 @@ public sealed record CategoryOnlyfansResponseItems(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v91 = reader.TokenType == JsonTokenType.Null ? null! : CategoryOnlyfansResponseItemsSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v91 = CategoryOnlyfansResponseItemsSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -63126,12 +66621,26 @@ public sealed record CategoryOnlyfansResponseItems(
 				if (reader.ValueTextEquals("category"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryListResponseCategory.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = CategoryListResponseCategory.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -63243,7 +66752,14 @@ public sealed record CategoryListResponseCategory(
 			else if (reader.ValueTextEquals("links"u8))
 			{
 				reader.Read();
-				v3 = reader.TokenType == JsonTokenType.Null ? null! : CategoryListResponseCategoryLinks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v3 = CategoryListResponseCategoryLinks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -63284,7 +66800,14 @@ public sealed record CategoryListResponseCategory(
 				if (reader.ValueTextEquals("category"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null : CategoryParamsResponseCategory.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = CategoryParamsResponseCategory.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("params"u8))
 				{
@@ -63294,21 +66817,47 @@ public sealed record CategoryListResponseCategory(
 						var __lst = new List<CategoryParamsResponseParams>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryParamsResponseParams.ReadFromReader(ref reader);
+							CategoryParamsResponseParams __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryParamsResponseParams.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v1 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("base_params"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : CategoryParamsResponseBaseParams.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = CategoryParamsResponseBaseParams.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v3 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -63647,6 +67196,10 @@ public sealed record CategoryParamsResponseParams(
 					}
 					v3 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -63730,7 +67283,14 @@ public sealed record CategoryParamsResponseBaseParams(
 			if (reader.ValueTextEquals("0"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : CategoryParamsResponseBaseParams0.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = CategoryParamsResponseBaseParams0.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -63772,16 +67332,35 @@ public sealed record CategoryParamsResponseBaseParams(
 						var __lst = new List<CategoryGamesResponseGames>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = CategoryGamesResponseGames.ReadFromReader(ref reader);
+							CategoryGamesResponseGames __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = CategoryGamesResponseGames.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

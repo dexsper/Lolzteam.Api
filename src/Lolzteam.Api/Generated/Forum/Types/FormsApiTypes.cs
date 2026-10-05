@@ -67,10 +67,22 @@ public static class FormsApiTypes
 						var __lst = new List<FormsListResponseForms>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = FormsListResponseForms.ReadFromReader(ref reader);
+							FormsListResponseForms __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = FormsListResponseForms.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("formsPerPage"u8))
@@ -91,7 +103,14 @@ public static class FormsApiTypes
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v4 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v4 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -188,7 +207,14 @@ public sealed record FormsListResponseFormsFields(
 			else if (reader.ValueTextEquals("fieldChoices"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : FormsListResponseFormsFieldsFieldChoices.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = FormsListResponseFormsFieldsFieldChoices.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("required"u8))
 			{
@@ -264,10 +290,22 @@ public sealed record FormsListResponseForms(
 					var __lst = new List<FormsListResponseFormsFields>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = FormsListResponseFormsFields.ReadFromReader(ref reader);
+						FormsListResponseFormsFields __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = FormsListResponseFormsFields.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v3 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -360,12 +398,26 @@ public sealed record FormsListResponseForms(
 				else if (reader.ValueTextEquals("content"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_ThreadModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_ThreadModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

@@ -46,6 +46,10 @@ public static class BatchApiTypes
 						}
 						v0 = __dict;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

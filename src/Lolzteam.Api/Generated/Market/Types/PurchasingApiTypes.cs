@@ -73,12 +73,26 @@ public static class PurchasingApiTypes
 				else if (reader.ValueTextEquals("item"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItem.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = PurchasingFastBuyResponseItem.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -547,7 +561,14 @@ public sealed record PurchasingFastBuyResponseItemTags(
 			if (reader.ValueTextEquals("1"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItemTags1.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = PurchasingFastBuyResponseItemTags1.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -1109,7 +1130,14 @@ public sealed record PurchasingFastBuyResponseItem(
 			else if (reader.ValueTextEquals("guarantee"u8))
 			{
 				reader.Read();
-				v33 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItemGuarantee.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v33 = PurchasingFastBuyResponseItemGuarantee.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewLoginData"u8))
 			{
@@ -1129,7 +1157,14 @@ public sealed record PurchasingFastBuyResponseItem(
 			else if (reader.ValueTextEquals("loginData"u8))
 			{
 				reader.Read();
-				v37 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItemLoginData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v37 = PurchasingFastBuyResponseItemLoginData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewEmailLoginData"u8))
 			{
@@ -1139,7 +1174,14 @@ public sealed record PurchasingFastBuyResponseItem(
 			else if (reader.ValueTextEquals("emailLoginData"u8))
 			{
 				reader.Read();
-				v39 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItemEmailLoginData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v39 = PurchasingFastBuyResponseItemEmailLoginData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("showGetEmailCodeButton"u8))
 			{
@@ -1154,7 +1196,14 @@ public sealed record PurchasingFastBuyResponseItem(
 			else if (reader.ValueTextEquals("buyer"u8))
 			{
 				reader.Read();
-				v42 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItemBuyer.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v42 = PurchasingFastBuyResponseItemBuyer.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("isPersonalAccount"u8))
 			{
@@ -1214,10 +1263,22 @@ public sealed record PurchasingFastBuyResponseItem(
 					var __lst = new List<PurchasingFastBuyResponseItemAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = PurchasingFastBuyResponseItemAccountLinks.ReadFromReader(ref reader);
+						PurchasingFastBuyResponseItemAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = PurchasingFastBuyResponseItemAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v53 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -1253,7 +1314,14 @@ public sealed record PurchasingFastBuyResponseItem(
 			else if (reader.ValueTextEquals("tags"u8))
 			{
 				reader.Read();
-				v60 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItemTags.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v60 = PurchasingFastBuyResponseItemTags.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("customFields"u8))
 			{
@@ -1268,6 +1336,10 @@ public sealed record PurchasingFastBuyResponseItem(
 					}
 					v61 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("externalAuth"u8))
 			{
@@ -1281,6 +1353,10 @@ public sealed record PurchasingFastBuyResponseItem(
 						__lst.Add(__item);
 					}
 					v62 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("isTrusted"u8))
@@ -1311,10 +1387,22 @@ public sealed record PurchasingFastBuyResponseItem(
 					var __lst = new List<PurchasingFastBuyResponseItemExtraPrices>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = PurchasingFastBuyResponseItemExtraPrices.ReadFromReader(ref reader);
+						PurchasingFastBuyResponseItemExtraPrices __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = PurchasingFastBuyResponseItemExtraPrices.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v67 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLoginAndTempEmail"u8))
@@ -1325,7 +1413,14 @@ public sealed record PurchasingFastBuyResponseItem(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v69 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItemBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v69 = PurchasingFastBuyResponseItemBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canCheckGuarantee"u8))
 			{
@@ -1360,7 +1455,14 @@ public sealed record PurchasingFastBuyResponseItem(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v76 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingFastBuyResponseItemSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v76 = PurchasingFastBuyResponseItemSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -1406,7 +1508,14 @@ public sealed record PurchasingFastBuyResponseItem(
 				else if (reader.ValueTextEquals("item"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingCheckResponseItem.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = PurchasingCheckResponseItem.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("requireVideoRecording"u8))
 				{
@@ -1416,7 +1525,14 @@ public sealed record PurchasingFastBuyResponseItem(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v3 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2197,7 +2313,14 @@ public sealed record PurchasingCheckResponseItem(
 			else if (reader.ValueTextEquals("guarantee"u8))
 			{
 				reader.Read();
-				v48 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingCheckResponseItemGuarantee.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v48 = PurchasingCheckResponseItemGuarantee.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewLoginData"u8))
 			{
@@ -2272,10 +2395,22 @@ public sealed record PurchasingCheckResponseItem(
 					var __lst = new List<PurchasingCheckResponseItemAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = PurchasingCheckResponseItemAccountLinks.ReadFromReader(ref reader);
+						PurchasingCheckResponseItemAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = PurchasingCheckResponseItemAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v62 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -2321,6 +2456,10 @@ public sealed record PurchasingCheckResponseItem(
 					}
 					v69 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("customFields"u8))
 			{
@@ -2335,6 +2474,10 @@ public sealed record PurchasingCheckResponseItem(
 					}
 					v70 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("externalAuth"u8))
 			{
@@ -2348,6 +2491,10 @@ public sealed record PurchasingCheckResponseItem(
 						__lst.Add(__item);
 					}
 					v71 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("isTrusted"u8))
@@ -2378,10 +2525,22 @@ public sealed record PurchasingCheckResponseItem(
 					var __lst = new List<PurchasingCheckResponseItemExtraPrices>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = PurchasingCheckResponseItemExtraPrices.ReadFromReader(ref reader);
+						PurchasingCheckResponseItemExtraPrices __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = PurchasingCheckResponseItemExtraPrices.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v76 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLoginAndTempEmail"u8))
@@ -2392,7 +2551,14 @@ public sealed record PurchasingCheckResponseItem(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v78 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingCheckResponseItemBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v78 = PurchasingCheckResponseItemBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canCheckGuarantee"u8))
 			{
@@ -2427,7 +2593,14 @@ public sealed record PurchasingCheckResponseItem(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v85 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingCheckResponseItemSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v85 = PurchasingCheckResponseItemSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -2502,12 +2675,26 @@ public sealed record PurchasingCheckResponseItem(
 				else if (reader.ValueTextEquals("item"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingConfirmResponseItem.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = PurchasingConfirmResponseItem.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2626,7 +2813,14 @@ public sealed record PurchasingConfirmResponseItem(
 			if (reader.ValueTextEquals("loginData"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : PurchasingConfirmResponseItemLoginData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = PurchasingConfirmResponseItemLoginData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -2726,7 +2920,14 @@ public sealed record PurchasingConfirmResponseItem(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2826,7 +3027,14 @@ public sealed record PurchasingConfirmResponseItem(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2875,7 +3083,14 @@ public sealed record PurchasingConfirmResponseItem(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

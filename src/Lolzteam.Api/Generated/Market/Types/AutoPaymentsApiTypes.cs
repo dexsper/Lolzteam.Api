@@ -43,16 +43,35 @@ public static class AutoPaymentsApiTypes
 							if (reader.TokenType != JsonTokenType.PropertyName) continue;
 							var __key = reader.GetString()!;
 							reader.Read();
-							var __val = AutoPaymentsListResponsePayments.ReadFromReader(ref reader);
+							AutoPaymentsListResponsePayments __val = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__val = AutoPaymentsListResponsePayments.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__dict[__key] = __val;
 						}
 						v0 = __dict;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -440,12 +459,26 @@ public sealed record AutoPaymentsListResponsePaymentsReceiver(
 			else if (reader.ValueTextEquals("links"u8))
 			{
 				reader.Read();
-				v18 = reader.TokenType == JsonTokenType.Null ? null! : AutoPaymentsListResponsePaymentsReceiverLinks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v18 = AutoPaymentsListResponsePaymentsReceiverLinks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("permissions"u8))
 			{
 				reader.Read();
-				v19 = reader.TokenType == JsonTokenType.Null ? null! : AutoPaymentsListResponsePaymentsReceiverPermissions.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v19 = AutoPaymentsListResponsePaymentsReceiverPermissions.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("user_is_ignored"u8))
 			{
@@ -470,10 +503,22 @@ public sealed record AutoPaymentsListResponsePaymentsReceiver(
 					var __lst = new List<AutoPaymentsListResponsePaymentsReceiverFields>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = AutoPaymentsListResponsePaymentsReceiverFields.ReadFromReader(ref reader);
+						AutoPaymentsListResponsePaymentsReceiverFields __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = AutoPaymentsListResponsePaymentsReceiverFields.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v23 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -565,7 +610,14 @@ public sealed record AutoPaymentsListResponsePayments(
 			else if (reader.ValueTextEquals("receiver"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : AutoPaymentsListResponsePaymentsReceiver.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = AutoPaymentsListResponsePaymentsReceiver.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -683,7 +735,14 @@ public sealed record AutoPaymentsListResponsePayments(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v3 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -753,7 +812,14 @@ public sealed record AutoPaymentsListResponsePayments(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

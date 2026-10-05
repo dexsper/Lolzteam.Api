@@ -99,6 +99,7 @@ internal static partial class Emitter
                 .Close()
                 .Line($"{localName} = __lst;")
                 .Close();
+            EmitSkipMismatch(w);
             return;
         }
 
@@ -117,12 +118,27 @@ internal static partial class Emitter
                 .Close()
                 .Line($"{localName} = __dict;")
                 .Close();
+            EmitSkipMismatch(w);
             return;
         }
 
-        var nullLiteral = required ? "null!" : "null";
-        w.Line(
-            $"{localName} = reader.TokenType == JsonTokenType.Null ? {nullLiteral} : {constructorType}.ReadFromReader(ref reader);");
+        w.Open("if (reader.TokenType == JsonTokenType.StartObject)")
+            .Line($"{localName} = {constructorType}.ReadFromReader(ref reader);")
+            .Close();
+        EmitSkipMismatch(w);
+    }
+
+    /// <summary>
+    /// Emit the <c>else</c> branch for a value whose JSON shape differs from the schema, such as PHP's
+    /// <c>[]</c> for an empty object. Skipping it keeps the reader on the parent's next property; without
+    /// it the parent would read the value's contents as its own and swallow the following siblings.
+    /// The local keeps its default (<c>null</c>), the same as for a JSON <c>null</c>.
+    /// </summary>
+    private static void EmitSkipMismatch(CodeWriter w)
+    {
+        w.Open("else")
+            .Line("reader.Skip();")
+            .Close();
     }
 
     private static string DepthSuffix(int depth) => depth == 0 ? "" : depth.ToString();
@@ -152,6 +168,7 @@ internal static partial class Emitter
 
             EmitInlineToken(w, list.Item, innerItemName, depth + 1);
             w.Line($"{varName}.Add({innerItemName});").Close().Close();
+            EmitSkipMismatch(w);
             return;
         }
 
@@ -167,9 +184,14 @@ internal static partial class Emitter
 
             EmitInlineToken(w, map.Value, innerValName, depth + 1);
             w.Line($"{varName}[__key{DepthSuffix(depth)}] = {innerValName};").Close().Close();
+            EmitSkipMismatch(w);
             return;
         }
 
-        w.Line($"var {varName} = {rendered}.ReadFromReader(ref reader);");
+        w.Line($"{rendered} {varName} = null!;")
+            .Open("if (reader.TokenType == JsonTokenType.StartObject)")
+            .Line($"{varName} = {rendered}.ReadFromReader(ref reader);")
+            .Close();
+        EmitSkipMismatch(w);
     }
 }

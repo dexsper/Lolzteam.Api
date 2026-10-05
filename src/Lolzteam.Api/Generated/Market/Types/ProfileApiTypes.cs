@@ -73,21 +73,47 @@ public static class ProfileApiTypes
 						var __lst = new List<ProfileClaimsResponseClaims>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = ProfileClaimsResponseClaims.ReadFromReader(ref reader);
+							ProfileClaimsResponseClaims __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ProfileClaimsResponseClaims.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("stats"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : ProfileClaimsResponseStats.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = ProfileClaimsResponseStats.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -449,12 +475,26 @@ public sealed record ProfileClaimsResponseClaimsAuthor(
 			else if (reader.ValueTextEquals("links"u8))
 			{
 				reader.Read();
-				v16 = reader.TokenType == JsonTokenType.Null ? null! : ProfileClaimsResponseClaimsAuthorLinks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v16 = ProfileClaimsResponseClaimsAuthorLinks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("permissions"u8))
 			{
 				reader.Read();
-				v17 = reader.TokenType == JsonTokenType.Null ? null! : ProfileClaimsResponseClaimsAuthorPermissions.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v17 = ProfileClaimsResponseClaimsAuthorPermissions.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("user_is_ignored"u8))
 			{
@@ -484,10 +524,22 @@ public sealed record ProfileClaimsResponseClaimsAuthor(
 					var __lst = new List<ProfileClaimsResponseClaimsAuthorFields>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = ProfileClaimsResponseClaimsAuthorFields.ReadFromReader(ref reader);
+						ProfileClaimsResponseClaimsAuthorFields __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = ProfileClaimsResponseClaimsAuthorFields.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v22 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else
@@ -558,7 +610,14 @@ public sealed record ProfileClaimsResponseClaims(
 			else if (reader.ValueTextEquals("author"u8))
 			{
 				reader.Read();
-				v5 = reader.TokenType == JsonTokenType.Null ? null! : ProfileClaimsResponseClaimsAuthor.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v5 = ProfileClaimsResponseClaimsAuthor.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -707,12 +766,26 @@ public sealed record ProfileClaimsResponseStats(
 			if (reader.ValueTextEquals("market"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : ProfileClaimsResponseStatsMarket.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = ProfileClaimsResponseStatsMarket.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("noMarket"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : ProfileClaimsResponseStatsNoMarket.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = ProfileClaimsResponseStatsNoMarket.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -775,12 +848,26 @@ public sealed record ProfileClaimsResponseStats(
 				if (reader.ValueTextEquals("user"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : UserModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = UserModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -959,7 +1046,14 @@ public sealed record ProfileClaimsResponseStats(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

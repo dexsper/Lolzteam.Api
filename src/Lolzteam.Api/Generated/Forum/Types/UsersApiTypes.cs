@@ -90,10 +90,22 @@ public static class UsersApiTypes
 						var __lst = new List<Resp_UserModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = Resp_UserModel.ReadFromReader(ref reader);
+							Resp_UserModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = Resp_UserModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("users_total"u8))
@@ -104,12 +116,26 @@ public static class UsersApiTypes
 				else if (reader.ValueTextEquals("links"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : UsersListResponseLinks.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = UsersListResponseLinks.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v3 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -200,16 +226,35 @@ public sealed record UsersListResponseLinks(
 						var __lst = new List<UsersFieldsResponseFields>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UsersFieldsResponseFields.ReadFromReader(ref reader);
+							UsersFieldsResponseFields __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UsersFieldsResponseFields.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -366,16 +411,35 @@ public sealed record UsersFieldsResponseFields(
 						var __lst = new List<Resp_UserModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = Resp_UserModel.ReadFromReader(ref reader);
+							Resp_UserModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = Resp_UserModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -438,12 +502,26 @@ public sealed record UsersFieldsResponseFields(
 				if (reader.ValueTextEquals("user"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : Resp_UserModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = Resp_UserModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -506,12 +584,26 @@ public sealed record UsersFieldsResponseFields(
 				if (reader.ValueTextEquals("user"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : Resp_UserModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = Resp_UserModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -847,7 +939,14 @@ public sealed record UsersFieldsResponseFields(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -922,21 +1021,47 @@ public sealed record UsersFieldsResponseFields(
 						var __lst = new List<UsersClaimsResponseClaims>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UsersClaimsResponseClaims.ReadFromReader(ref reader);
+							UsersClaimsResponseClaims __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UsersClaimsResponseClaims.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("stats"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : UsersClaimsResponseStats.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = UsersClaimsResponseStats.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1027,7 +1152,14 @@ public sealed record UsersClaimsResponseClaims(
 			else if (reader.ValueTextEquals("author"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : Resp_UserModel.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = Resp_UserModel.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -1176,12 +1308,26 @@ public sealed record UsersClaimsResponseStats(
 			if (reader.ValueTextEquals("market"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : UsersClaimsResponseStatsMarket.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = UsersClaimsResponseStatsMarket.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("nomarket"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null : UsersClaimsResponseStatsNomarket.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = UsersClaimsResponseStatsNomarket.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -1278,7 +1424,14 @@ public sealed record UsersClaimsResponseStats(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1327,7 +1480,14 @@ public sealed record UsersClaimsResponseStats(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1417,7 +1577,14 @@ public sealed record UsersClaimsResponseStats(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1514,7 +1681,14 @@ public sealed record UsersClaimsResponseStats(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1563,7 +1737,14 @@ public sealed record UsersClaimsResponseStats(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1653,7 +1834,14 @@ public sealed record UsersClaimsResponseStats(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1740,10 +1928,22 @@ public sealed record UsersClaimsResponseStats(
 						var __lst = new List<UsersFollowersResponseUsers>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UsersFollowersResponseUsers.ReadFromReader(ref reader);
+							UsersFollowersResponseUsers __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UsersFollowersResponseUsers.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("users_total"u8))
@@ -1754,12 +1954,26 @@ public sealed record UsersClaimsResponseStats(
 				else if (reader.ValueTextEquals("links"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : UsersFollowersResponseLinks.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = UsersFollowersResponseLinks.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v3 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2154,12 +2368,26 @@ public sealed record UsersFollowersResponseUsers(
 			else if (reader.ValueTextEquals("links"u8))
 			{
 				reader.Read();
-				v21 = reader.TokenType == JsonTokenType.Null ? null! : UsersFollowersResponseUsersLinks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v21 = UsersFollowersResponseUsersLinks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("permissions"u8))
 			{
 				reader.Read();
-				v22 = reader.TokenType == JsonTokenType.Null ? null! : UsersFollowersResponseUsersPermissions.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v22 = UsersFollowersResponseUsersPermissions.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("user_is_ignored"u8))
 			{
@@ -2179,7 +2407,14 @@ public sealed record UsersFollowersResponseUsers(
 			else if (reader.ValueTextEquals("custom_fields"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : UsersFollowersResponseUsersCustomFields.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = UsersFollowersResponseUsersCustomFields.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -2277,7 +2512,14 @@ public sealed record UsersFollowersResponseLinks(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2326,7 +2568,14 @@ public sealed record UsersFollowersResponseLinks(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2411,10 +2660,22 @@ public sealed record UsersFollowersResponseLinks(
 						var __lst = new List<UsersFollowingsResponseUsers>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UsersFollowingsResponseUsers.ReadFromReader(ref reader);
+							UsersFollowingsResponseUsers __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UsersFollowingsResponseUsers.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("users_total"u8))
@@ -2425,7 +2686,14 @@ public sealed record UsersFollowersResponseLinks(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -2661,6 +2929,10 @@ public sealed record UsersFollowingsResponseUsersCustomFields(
 						__lst.Add(__item);
 					}
 					v1 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("discord"u8))
@@ -2955,12 +3227,26 @@ public sealed record UsersFollowingsResponseUsers(
 			else if (reader.ValueTextEquals("links"u8))
 			{
 				reader.Read();
-				v22 = reader.TokenType == JsonTokenType.Null ? null! : UsersFollowingsResponseUsersLinks.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v22 = UsersFollowingsResponseUsersLinks.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("permissions"u8))
 			{
 				reader.Read();
-				v23 = reader.TokenType == JsonTokenType.Null ? null! : UsersFollowingsResponseUsersPermissions.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v23 = UsersFollowingsResponseUsersPermissions.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("user_is_ignored"u8))
 			{
@@ -2980,7 +3266,14 @@ public sealed record UsersFollowingsResponseUsers(
 			else if (reader.ValueTextEquals("custom_fields"u8))
 			{
 				reader.Read();
-				v27 = reader.TokenType == JsonTokenType.Null ? null! : UsersFollowingsResponseUsersCustomFields.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v27 = UsersFollowingsResponseUsersCustomFields.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -3138,16 +3431,35 @@ public sealed record UsersFollowingsResponseUsers(
 							if (reader.TokenType != JsonTokenType.PropertyName) continue;
 							var __key = reader.GetString()!;
 							reader.Read();
-							var __val = UsersLikesResponseLikes.ReadFromReader(ref reader);
+							UsersLikesResponseLikes __val = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__val = UsersLikesResponseLikes.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__dict[__key] = __val;
 						}
 						v4 = __dict;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v5 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v5 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -3237,12 +3549,26 @@ public sealed record UsersLikesResponseLikes(
 			else if (reader.ValueTextEquals("user"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : Resp_UserModel.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = Resp_UserModel.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("actionUser"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : Resp_UserModel.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = Resp_UserModel.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("messageHtml"u8))
 			{
@@ -3315,16 +3641,35 @@ public sealed record UsersLikesResponseLikes(
 						var __lst = new List<UsersIgnoredResponseUsers>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UsersIgnoredResponseUsers.ReadFromReader(ref reader);
+							UsersIgnoredResponseUsers __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UsersIgnoredResponseUsers.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -3587,7 +3932,14 @@ public sealed record UsersIgnoredResponseUsersRendered(
 			else if (reader.ValueTextEquals("avatars"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : UsersIgnoredResponseUsersRenderedAvatars.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = UsersIgnoredResponseUsersRenderedAvatars.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("backgrounds"u8))
 			{
@@ -3601,6 +3953,10 @@ public sealed record UsersIgnoredResponseUsersRendered(
 						__lst.Add(__item);
 					}
 					v2 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("link"u8))
@@ -3757,7 +4113,14 @@ public sealed record UsersIgnoredResponseUsers(
 			else if (reader.ValueTextEquals("custom_fields"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : UsersIgnoredResponseUsersCustomFields.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = UsersIgnoredResponseUsersCustomFields.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("deposit"u8))
 			{
@@ -3772,7 +4135,14 @@ public sealed record UsersIgnoredResponseUsers(
 			else if (reader.ValueTextEquals("ignored_info"u8))
 			{
 				reader.Read();
-				v13 = reader.TokenType == JsonTokenType.Null ? null! : UsersIgnoredResponseUsersIgnoredInfo.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v13 = UsersIgnoredResponseUsersIgnoredInfo.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("is_admin"u8))
 			{
@@ -3837,7 +4207,14 @@ public sealed record UsersIgnoredResponseUsers(
 			else if (reader.ValueTextEquals("rendered"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : UsersIgnoredResponseUsersRendered.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = UsersIgnoredResponseUsersRendered.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("short_link"u8))
 			{
@@ -3921,7 +4298,14 @@ public sealed record UsersIgnoredResponseUsers(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4011,7 +4395,14 @@ public sealed record UsersIgnoredResponseUsers(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4060,7 +4451,14 @@ public sealed record UsersIgnoredResponseUsers(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4144,6 +4542,10 @@ public sealed record UsersIgnoredResponseUsers(
 						}
 						v0 = __lst;
 					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("data_total"u8))
 				{
@@ -4153,17 +4555,38 @@ public sealed record UsersIgnoredResponseUsers(
 				else if (reader.ValueTextEquals("user"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_UserModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_UserModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("links"u8))
 				{
 					reader.Read();
-					v3 = reader.TokenType == JsonTokenType.Null ? null! : UsersContentsResponseLinks.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = UsersContentsResponseLinks.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v4 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v4 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4256,10 +4679,22 @@ public sealed record UsersContentsResponseLinks(
 						var __lst = new List<UsersTrophiesResponseTrophies>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UsersTrophiesResponseTrophies.ReadFromReader(ref reader);
+							UsersTrophiesResponseTrophies __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UsersTrophiesResponseTrophies.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("trophyProgresses"u8))
@@ -4270,16 +4705,35 @@ public sealed record UsersContentsResponseLinks(
 						var __lst = new List<UsersTrophiesResponseTrophyProgresses>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UsersTrophiesResponseTrophyProgresses.ReadFromReader(ref reader);
+							UsersTrophiesResponseTrophyProgresses __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UsersTrophiesResponseTrophyProgresses.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v1 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4436,10 +4890,22 @@ public sealed record UsersTrophiesResponseTrophies(
 						if (reader.TokenType != JsonTokenType.PropertyName) continue;
 						var __key = reader.GetString()!;
 						reader.Read();
-						var __val = UsersTrophiesResponseTrophiesAvailableLevels.ReadFromReader(ref reader);
+						UsersTrophiesResponseTrophiesAvailableLevels __val = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__val = UsersTrophiesResponseTrophiesAvailableLevels.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__dict[__key] = __val;
 					}
 					v10 = __dict;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("current_display_level"u8))
@@ -4635,10 +5101,22 @@ public sealed record UsersTrophiesResponseTrophyProgresses(
 					var __lst = new List<UsersTrophiesResponseTrophyProgressesProgress>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = UsersTrophiesResponseTrophyProgressesProgress.ReadFromReader(ref reader);
+						UsersTrophiesResponseTrophyProgressesProgress __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = UsersTrophiesResponseTrophyProgressesProgress.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v9 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("leftPhrases"u8))
@@ -4653,6 +5131,10 @@ public sealed record UsersTrophiesResponseTrophyProgresses(
 						__lst.Add(__item);
 					}
 					v10 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("leftPhrase"u8))
@@ -4715,16 +5197,35 @@ public sealed record UsersTrophiesResponseTrophyProgresses(
 						var __lst = new List<UsersSecretAnswerTypesResponseData>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = UsersSecretAnswerTypesResponseData.ReadFromReader(ref reader);
+							UsersSecretAnswerTypesResponseData __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = UsersSecretAnswerTypesResponseData.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4815,7 +5316,14 @@ public sealed record UsersSecretAnswerTypesResponseData(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4864,7 +5372,14 @@ public sealed record UsersSecretAnswerTypesResponseData(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

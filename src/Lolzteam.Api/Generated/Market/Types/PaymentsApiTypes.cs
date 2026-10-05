@@ -66,12 +66,26 @@ public static class PaymentsApiTypes
 				if (reader.ValueTextEquals("invoice"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : InvoiceModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = InvoiceModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -226,12 +240,26 @@ public static class PaymentsApiTypes
 				if (reader.ValueTextEquals("invoice"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : InvoiceModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = InvoiceModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -340,10 +368,22 @@ public static class PaymentsApiTypes
 						var __lst = new List<InvoiceModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = InvoiceModel.ReadFromReader(ref reader);
+							InvoiceModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = InvoiceModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("count"u8))
@@ -364,7 +404,14 @@ public static class PaymentsApiTypes
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v4 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v4 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -405,7 +452,14 @@ public static class PaymentsApiTypes
 				if (reader.ValueTextEquals("currencyList"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyList.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = PaymentsCurrencyResponseCurrencyList.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("lastUpdate"u8))
 				{
@@ -420,7 +474,14 @@ public static class PaymentsApiTypes
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v3 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -3933,302 +3994,722 @@ public sealed record PaymentsCurrencyResponseCurrencyList(
 			if (reader.ValueTextEquals("BTC"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListBTC.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = PaymentsCurrencyResponseCurrencyListBTC.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("ETH"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListETH.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = PaymentsCurrencyResponseCurrencyListETH.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("BNB"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListBNB.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = PaymentsCurrencyResponseCurrencyListBNB.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("BCH"u8))
 			{
 				reader.Read();
-				v3 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListBCH.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v3 = PaymentsCurrencyResponseCurrencyListBCH.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("XMR"u8))
 			{
 				reader.Read();
-				v4 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListXMR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v4 = PaymentsCurrencyResponseCurrencyListXMR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("SOL"u8))
 			{
 				reader.Read();
-				v5 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListSOL.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v5 = PaymentsCurrencyResponseCurrencyListSOL.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("LTC"u8))
 			{
 				reader.Read();
-				v6 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListLTC.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v6 = PaymentsCurrencyResponseCurrencyListLTC.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("DASH"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListDASH.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = PaymentsCurrencyResponseCurrencyListDASH.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("TON"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListTON.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = PaymentsCurrencyResponseCurrencyListTON.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("USDT"u8))
 			{
 				reader.Read();
-				v9 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListUSDT.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v9 = PaymentsCurrencyResponseCurrencyListUSDT.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("MATIC"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListMATIC.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = PaymentsCurrencyResponseCurrencyListMATIC.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("TRX"u8))
 			{
 				reader.Read();
-				v11 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListTRX.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v11 = PaymentsCurrencyResponseCurrencyListTRX.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("DOGE"u8))
 			{
 				reader.Read();
-				v12 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListDOGE.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v12 = PaymentsCurrencyResponseCurrencyListDOGE.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("KWD"u8))
 			{
 				reader.Read();
-				v13 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListKWD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v13 = PaymentsCurrencyResponseCurrencyListKWD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("GBP"u8))
 			{
 				reader.Read();
-				v14 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListGBP.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v14 = PaymentsCurrencyResponseCurrencyListGBP.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("CHF"u8))
 			{
 				reader.Read();
-				v15 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListCHF.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v15 = PaymentsCurrencyResponseCurrencyListCHF.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("EUR"u8))
 			{
 				reader.Read();
-				v16 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListEUR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v16 = PaymentsCurrencyResponseCurrencyListEUR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("USD"u8))
 			{
 				reader.Read();
-				v17 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListUSD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v17 = PaymentsCurrencyResponseCurrencyListUSD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("SGD"u8))
 			{
 				reader.Read();
-				v18 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListSGD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v18 = PaymentsCurrencyResponseCurrencyListSGD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("CAD"u8))
 			{
 				reader.Read();
-				v19 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListCAD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v19 = PaymentsCurrencyResponseCurrencyListCAD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("AUD"u8))
 			{
 				reader.Read();
-				v20 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListAUD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v20 = PaymentsCurrencyResponseCurrencyListAUD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("NZD"u8))
 			{
 				reader.Read();
-				v21 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListNZD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v21 = PaymentsCurrencyResponseCurrencyListNZD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("BGN"u8))
 			{
 				reader.Read();
-				v22 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListBGN.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v22 = PaymentsCurrencyResponseCurrencyListBGN.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("GEL"u8))
 			{
 				reader.Read();
-				v23 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListGEL.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v23 = PaymentsCurrencyResponseCurrencyListGEL.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("ILS"u8))
 			{
 				reader.Read();
-				v24 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListILS.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v24 = PaymentsCurrencyResponseCurrencyListILS.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("QAR"u8))
 			{
 				reader.Read();
-				v25 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListQAR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v25 = PaymentsCurrencyResponseCurrencyListQAR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("PEN"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListPEN.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = PaymentsCurrencyResponseCurrencyListPEN.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("AED"u8))
 			{
 				reader.Read();
-				v27 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListAED.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v27 = PaymentsCurrencyResponseCurrencyListAED.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("SAR"u8))
 			{
 				reader.Read();
-				v28 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListSAR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v28 = PaymentsCurrencyResponseCurrencyListSAR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("PLN"u8))
 			{
 				reader.Read();
-				v29 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListPLN.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v29 = PaymentsCurrencyResponseCurrencyListPLN.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("MYR"u8))
 			{
 				reader.Read();
-				v30 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListMYR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v30 = PaymentsCurrencyResponseCurrencyListMYR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("RON"u8))
 			{
 				reader.Read();
-				v31 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListRON.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v31 = PaymentsCurrencyResponseCurrencyListRON.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("BRL"u8))
 			{
 				reader.Read();
-				v32 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListBRL.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v32 = PaymentsCurrencyResponseCurrencyListBRL.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("DKK"u8))
 			{
 				reader.Read();
-				v33 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListDKK.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v33 = PaymentsCurrencyResponseCurrencyListDKK.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("CNY"u8))
 			{
 				reader.Read();
-				v34 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListCNY.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v34 = PaymentsCurrencyResponseCurrencyListCNY.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("HKD"u8))
 			{
 				reader.Read();
-				v35 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListHKD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v35 = PaymentsCurrencyResponseCurrencyListHKD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("SEK"u8))
 			{
 				reader.Read();
-				v36 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListSEK.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v36 = PaymentsCurrencyResponseCurrencyListSEK.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("NOK"u8))
 			{
 				reader.Read();
-				v37 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListNOK.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v37 = PaymentsCurrencyResponseCurrencyListNOK.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("ZAR"u8))
 			{
 				reader.Read();
-				v38 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListZAR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v38 = PaymentsCurrencyResponseCurrencyListZAR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("MXN"u8))
 			{
 				reader.Read();
-				v39 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListMXN.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v39 = PaymentsCurrencyResponseCurrencyListMXN.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("CZK"u8))
 			{
 				reader.Read();
-				v40 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListCZK.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v40 = PaymentsCurrencyResponseCurrencyListCZK.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("TWD"u8))
 			{
 				reader.Read();
-				v41 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListTWD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v41 = PaymentsCurrencyResponseCurrencyListTWD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("THB"u8))
 			{
 				reader.Read();
-				v42 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListTHB.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v42 = PaymentsCurrencyResponseCurrencyListTHB.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("TRY"u8))
 			{
 				reader.Read();
-				v43 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListTRY.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v43 = PaymentsCurrencyResponseCurrencyListTRY.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("UAH"u8))
 			{
 				reader.Read();
-				v44 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListUAH.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v44 = PaymentsCurrencyResponseCurrencyListUAH.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("UYU"u8))
 			{
 				reader.Read();
-				v45 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListUYU.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v45 = PaymentsCurrencyResponseCurrencyListUYU.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("PHP"u8))
 			{
 				reader.Read();
-				v46 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListPHP.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v46 = PaymentsCurrencyResponseCurrencyListPHP.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("INR"u8))
 			{
 				reader.Read();
-				v47 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListINR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v47 = PaymentsCurrencyResponseCurrencyListINR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("RUB"u8))
 			{
 				reader.Read();
-				v48 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListRUB.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v48 = PaymentsCurrencyResponseCurrencyListRUB.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("RSD"u8))
 			{
 				reader.Read();
-				v49 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListRSD.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v49 = PaymentsCurrencyResponseCurrencyListRSD.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("JPY"u8))
 			{
 				reader.Read();
-				v50 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListJPY.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v50 = PaymentsCurrencyResponseCurrencyListJPY.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("HUF"u8))
 			{
 				reader.Read();
-				v51 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListHUF.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v51 = PaymentsCurrencyResponseCurrencyListHUF.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("KZT"u8))
 			{
 				reader.Read();
-				v52 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListKZT.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v52 = PaymentsCurrencyResponseCurrencyListKZT.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("CRC"u8))
 			{
 				reader.Read();
-				v53 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListCRC.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v53 = PaymentsCurrencyResponseCurrencyListCRC.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("CLP"u8))
 			{
 				reader.Read();
-				v54 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListCLP.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v54 = PaymentsCurrencyResponseCurrencyListCLP.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("ARS"u8))
 			{
 				reader.Read();
-				v55 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListARS.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v55 = PaymentsCurrencyResponseCurrencyListARS.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("KRW"u8))
 			{
 				reader.Read();
-				v56 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListKRW.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v56 = PaymentsCurrencyResponseCurrencyListKRW.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("COP"u8))
 			{
 				reader.Read();
-				v57 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListCOP.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v57 = PaymentsCurrencyResponseCurrencyListCOP.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("IDR"u8))
 			{
 				reader.Read();
-				v58 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListIDR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v58 = PaymentsCurrencyResponseCurrencyListIDR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("VND"u8))
 			{
 				reader.Read();
-				v59 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsCurrencyResponseCurrencyListVND.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v59 = PaymentsCurrencyResponseCurrencyListVND.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -4267,17 +4748,38 @@ public sealed record PaymentsCurrencyResponseCurrencyList(
 				if (reader.ValueTextEquals("from"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsBalanceListResponseFrom.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = PaymentsBalanceListResponseFrom.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("to"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsBalanceListResponseTo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = PaymentsBalanceListResponseTo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4375,7 +4877,14 @@ public sealed record PaymentsBalanceListResponseFrom(
 			if (reader.ValueTextEquals("balance"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsBalanceListResponseFromBalance.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = PaymentsBalanceListResponseFromBalance.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -4410,7 +4919,14 @@ public sealed record PaymentsBalanceListResponseTo(
 			if (reader.ValueTextEquals("balance"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : UserModel.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = UserModel.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -4484,17 +5000,38 @@ public sealed record PaymentsBalanceListResponseTo(
 				if (reader.ValueTextEquals("from"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsBalanceExchangeResponseFrom.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = PaymentsBalanceExchangeResponseFrom.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("to"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsBalanceExchangeResponseTo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = PaymentsBalanceExchangeResponseTo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4592,7 +5129,14 @@ public sealed record PaymentsBalanceExchangeResponseFrom(
 			if (reader.ValueTextEquals("balance"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsBalanceExchangeResponseFromBalance.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = PaymentsBalanceExchangeResponseFromBalance.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -4627,7 +5171,14 @@ public sealed record PaymentsBalanceExchangeResponseTo(
 			if (reader.ValueTextEquals("balance"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : UserModel.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = UserModel.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -4781,7 +5332,14 @@ public sealed record PaymentsBalanceExchangeResponseTo(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4860,12 +5418,26 @@ public sealed record PaymentsBalanceExchangeResponseTo(
 				else if (reader.ValueTextEquals("calculator"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsFeeResponseCalculator.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = PaymentsFeeResponseCalculator.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v3 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -4984,7 +5556,14 @@ public sealed record PaymentsFeeResponseCalculator(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -5214,10 +5793,22 @@ public sealed record PaymentsFeeResponseCalculator(
 							if (reader.TokenType != JsonTokenType.PropertyName) continue;
 							var __key = reader.GetString()!;
 							reader.Read();
-							var __val = PaymentsHistoryResponsePayments.ReadFromReader(ref reader);
+							PaymentsHistoryResponsePayments __val = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__val = PaymentsHistoryResponsePayments.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__dict[__key] = __val;
 						}
 						v0 = __dict;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("perPage"u8))
@@ -5238,7 +5829,14 @@ public sealed record PaymentsFeeResponseCalculator(
 				else if (reader.ValueTextEquals("pageNavParams"u8))
 				{
 					reader.Read();
-					v4 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsHistoryResponsePageNavParams.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v4 = PaymentsHistoryResponsePageNavParams.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("periodLabel"u8))
 				{
@@ -5258,7 +5856,14 @@ public sealed record PaymentsFeeResponseCalculator(
 				else if (reader.ValueTextEquals("input"u8))
 				{
 					reader.Read();
-					v8 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsHistoryResponseInput.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v8 = PaymentsHistoryResponseInput.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("paymentStats"u8))
 				{
@@ -5283,7 +5888,14 @@ public sealed record PaymentsFeeResponseCalculator(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v13 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v13 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -5730,7 +6342,14 @@ public sealed record PaymentsHistoryResponsePayments(
 			else if (reader.ValueTextEquals("data"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsHistoryResponsePaymentsData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = PaymentsHistoryResponsePaymentsData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("hold_end_date"u8))
 			{
@@ -5775,6 +6394,10 @@ public sealed record PaymentsHistoryResponsePayments(
 					}
 					v17 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canCancelPaidMailPayment"u8))
 			{
@@ -5814,17 +6437,38 @@ public sealed record PaymentsHistoryResponsePayments(
 			else if (reader.ValueTextEquals("label"u8))
 			{
 				reader.Read();
-				v25 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsHistoryResponsePaymentsLabel.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v25 = PaymentsHistoryResponsePaymentsLabel.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("merchant"u8))
 			{
 				reader.Read();
-				v26 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsHistoryResponsePaymentsMerchant.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v26 = PaymentsHistoryResponsePaymentsMerchant.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("user"u8))
 			{
 				reader.Read();
-				v27 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsHistoryResponsePaymentsUser.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v27 = PaymentsHistoryResponsePaymentsUser.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -6055,16 +6699,35 @@ public sealed record PaymentsHistoryResponseInput(
 						var __lst = new List<PaymentsPayoutServicesResponseSystems>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = PaymentsPayoutServicesResponseSystems.ReadFromReader(ref reader);
+							PaymentsPayoutServicesResponseSystems __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = PaymentsPayoutServicesResponseSystems.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
 							__lst.Add(__item);
 						}
 						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
 					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -6713,72 +7376,170 @@ public sealed record PaymentsPayoutServicesResponseSystemsProviders(
 			if (reader.ValueTextEquals("BEP20"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersBEP20.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = PaymentsPayoutServicesResponseSystemsProvidersBEP20.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("TRC20"u8))
 			{
 				reader.Read();
-				v1 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersTRC20.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v1 = PaymentsPayoutServicesResponseSystemsProvidersTRC20.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("ERC20"u8))
 			{
 				reader.Read();
-				v2 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersERC20.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = PaymentsPayoutServicesResponseSystemsProvidersERC20.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("TRX"u8))
 			{
 				reader.Read();
-				v3 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersTRX.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v3 = PaymentsPayoutServicesResponseSystemsProvidersTRX.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("BTC"u8))
 			{
 				reader.Read();
-				v4 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersBTC.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v4 = PaymentsPayoutServicesResponseSystemsProvidersBTC.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("TON"u8))
 			{
 				reader.Read();
-				v5 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersTON.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v5 = PaymentsPayoutServicesResponseSystemsProvidersTON.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("ETH"u8))
 			{
 				reader.Read();
-				v6 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersETH.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v6 = PaymentsPayoutServicesResponseSystemsProvidersETH.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("LTC"u8))
 			{
 				reader.Read();
-				v7 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersLTC.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v7 = PaymentsPayoutServicesResponseSystemsProvidersLTC.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("BNB"u8))
 			{
 				reader.Read();
-				v8 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersBNB.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v8 = PaymentsPayoutServicesResponseSystemsProvidersBNB.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("DASH"u8))
 			{
 				reader.Read();
-				v9 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersDASH.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v9 = PaymentsPayoutServicesResponseSystemsProvidersDASH.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("DOGE"u8))
 			{
 				reader.Read();
-				v10 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersDOGE.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v10 = PaymentsPayoutServicesResponseSystemsProvidersDOGE.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("XMR"u8))
 			{
 				reader.Read();
-				v11 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersXMR.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v11 = PaymentsPayoutServicesResponseSystemsProvidersXMR.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("SOL"u8))
 			{
 				reader.Read();
-				v12 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersSOL.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v12 = PaymentsPayoutServicesResponseSystemsProvidersSOL.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("BCH"u8))
 			{
 				reader.Read();
-				v13 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProvidersBCH.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v13 = PaymentsPayoutServicesResponseSystemsProvidersBCH.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -6876,7 +7637,14 @@ public sealed record PaymentsPayoutServicesResponseSystems(
 			else if (reader.ValueTextEquals("providers"u8))
 			{
 				reader.Read();
-				v9 = reader.TokenType == JsonTokenType.Null ? null! : PaymentsPayoutServicesResponseSystemsProviders.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v9 = PaymentsPayoutServicesResponseSystemsProviders.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -6969,7 +7737,14 @@ public sealed record PaymentsPayoutServicesResponseSystems(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{

@@ -270,7 +270,14 @@ public static class PublishingApiTypes
 				if (reader.ValueTextEquals("item"u8))
 				{
 					reader.Read();
-					v0 = reader.TokenType == JsonTokenType.Null ? null! : ItemModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = ItemModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("itemLink"u8))
 				{
@@ -280,7 +287,14 @@ public static class PublishingApiTypes
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -530,12 +544,26 @@ public static class PublishingApiTypes
 				else if (reader.ValueTextEquals("item"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : ItemModel.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = ItemModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -669,12 +697,26 @@ public static class PublishingApiTypes
 				else if (reader.ValueTextEquals("item"u8))
 				{
 					reader.Read();
-					v1 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItem.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = PublishingCheckResponseItem.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null! : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
@@ -1143,7 +1185,14 @@ public sealed record PublishingCheckResponseItemTags(
 			if (reader.ValueTextEquals("1"u8))
 			{
 				reader.Read();
-				v0 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItemTags1.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v0 = PublishingCheckResponseItemTags1.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -1705,7 +1754,14 @@ public sealed record PublishingCheckResponseItem(
 			else if (reader.ValueTextEquals("guarantee"u8))
 			{
 				reader.Read();
-				v33 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItemGuarantee.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v33 = PublishingCheckResponseItemGuarantee.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewLoginData"u8))
 			{
@@ -1725,7 +1781,14 @@ public sealed record PublishingCheckResponseItem(
 			else if (reader.ValueTextEquals("loginData"u8))
 			{
 				reader.Read();
-				v37 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItemLoginData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v37 = PublishingCheckResponseItemLoginData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canViewEmailLoginData"u8))
 			{
@@ -1735,7 +1798,14 @@ public sealed record PublishingCheckResponseItem(
 			else if (reader.ValueTextEquals("emailLoginData"u8))
 			{
 				reader.Read();
-				v39 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItemEmailLoginData.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v39 = PublishingCheckResponseItemEmailLoginData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("showGetEmailCodeButton"u8))
 			{
@@ -1750,7 +1820,14 @@ public sealed record PublishingCheckResponseItem(
 			else if (reader.ValueTextEquals("buyer"u8))
 			{
 				reader.Read();
-				v42 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItemBuyer.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v42 = PublishingCheckResponseItemBuyer.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("isPersonalAccount"u8))
 			{
@@ -1810,10 +1887,22 @@ public sealed record PublishingCheckResponseItem(
 					var __lst = new List<PublishingCheckResponseItemAccountLinks>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = PublishingCheckResponseItemAccountLinks.ReadFromReader(ref reader);
+						PublishingCheckResponseItemAccountLinks __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = PublishingCheckResponseItemAccountLinks.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v53 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("accountLink"u8))
@@ -1849,7 +1938,14 @@ public sealed record PublishingCheckResponseItem(
 			else if (reader.ValueTextEquals("tags"u8))
 			{
 				reader.Read();
-				v60 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItemTags.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v60 = PublishingCheckResponseItemTags.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("customFields"u8))
 			{
@@ -1864,6 +1960,10 @@ public sealed record PublishingCheckResponseItem(
 					}
 					v61 = __lst;
 				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("externalAuth"u8))
 			{
@@ -1877,6 +1977,10 @@ public sealed record PublishingCheckResponseItem(
 						__lst.Add(__item);
 					}
 					v62 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("isTrusted"u8))
@@ -1907,10 +2011,22 @@ public sealed record PublishingCheckResponseItem(
 					var __lst = new List<PublishingCheckResponseItemExtraPrices>();
 					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 					{
-						var __item = PublishingCheckResponseItemExtraPrices.ReadFromReader(ref reader);
+						PublishingCheckResponseItemExtraPrices __item = null!;
+						if (reader.TokenType == JsonTokenType.StartObject)
+						{
+							__item = PublishingCheckResponseItemExtraPrices.ReadFromReader(ref reader);
+						}
+						else
+						{
+							reader.Skip();
+						}
 						__lst.Add(__item);
 					}
 					v67 = __lst;
+				}
+				else
+				{
+					reader.Skip();
 				}
 			}
 			else if (reader.ValueTextEquals("canViewAccountLoginAndTempEmail"u8))
@@ -1921,7 +2037,14 @@ public sealed record PublishingCheckResponseItem(
 			else if (reader.ValueTextEquals("bumpSettings"u8))
 			{
 				reader.Read();
-				v69 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItemBumpSettings.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v69 = PublishingCheckResponseItemBumpSettings.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else if (reader.ValueTextEquals("canCheckGuarantee"u8))
 			{
@@ -1956,7 +2079,14 @@ public sealed record PublishingCheckResponseItem(
 			else if (reader.ValueTextEquals("seller"u8))
 			{
 				reader.Read();
-				v76 = reader.TokenType == JsonTokenType.Null ? null! : PublishingCheckResponseItemSeller.ReadFromReader(ref reader);
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v76 = PublishingCheckResponseItemSeller.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
 			}
 			else
 			{
@@ -2053,7 +2183,14 @@ public sealed record PublishingCheckResponseItem(
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
-					v2 = reader.TokenType == JsonTokenType.Null ? null : Resp_SystemInfo.ReadFromReader(ref reader);
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
 				}
 				else
 				{
