@@ -2182,7 +2182,7 @@ public sealed class MarketClient : IMarketClient
 		{
 			BaseUrl = config.BaseUrl ?? "https://prod-api.lzt.market",
 			RateLimit = config.RateLimit ?? new RateLimitConfig(120),
-			SearchRateLimit = config.SearchRateLimit ?? new RateLimitConfig(20),
+			SearchRateLimit = config.SearchRateLimit ?? new RateLimitConfig(90),
 		};
 		_http = new LolzteamHttpClient(resolvedConfig);
 

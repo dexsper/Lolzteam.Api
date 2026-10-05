@@ -33,7 +33,7 @@ var apis = new[]
         DefaultBaseUrl: "https://prod-api.lzt.market",
         DefaultRateLimit: 120,
         SubPackage: "Market",
-        DefaultSearchRateLimit: 20
+        DefaultSearchRateLimit: 90
     ),
 };
 

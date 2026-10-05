@@ -112,7 +112,7 @@ var config = new ClientConfig
 
     // Client-side rate limiting (per-minute budget)
     RateLimit       = new RateLimitConfig(RequestsPerMinute: 300),
-    SearchRateLimit = new RateLimitConfig(RequestsPerMinute: 20),
+    SearchRateLimit = new RateLimitConfig(RequestsPerMinute: 90),
 
     // Per-request timeout
     Timeout = TimeSpan.FromSeconds(30),
@@ -159,7 +159,7 @@ var config = new ClientConfig
     RateLimit = new RateLimitConfig(300),
 
     // Search endpoints are counted separately (stricter limit)
-    SearchRateLimit = new RateLimitConfig(20),
+    SearchRateLimit = new RateLimitConfig(90),
 };
 ```
 
