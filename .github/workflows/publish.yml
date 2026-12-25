@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write   # needed to create GitHub releases
+      id-token: write   # needed for NuGet Trusted Publishing
     env:
       DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
       DOTNET_NOLOGO: true
@@ -53,9 +54,17 @@ jobs:
             --no-build --configuration Release \
             --output dist/nupkg
 
+      # Trusted Publishing: nuget.org trusts this repository and workflow file name, so renaming
+      # publish.yml breaks publishing until the policy on nuget.org is updated. The key lives 1 hour.
+      - name: Log in to NuGet.org
+        id: nuget
+        uses: NuGet/login@v1
+        with:
+          user: DexsperNuget
+
       - name: Push to NuGet.org
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
         run: |
           dotnet nuget push "dist/nupkg/*.nupkg" \
             --api-key "$NUGET_API_KEY" \
