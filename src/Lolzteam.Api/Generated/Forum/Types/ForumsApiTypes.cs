@@ -106,7 +106,7 @@ public static class ForumsApiTypes
 				else if (reader.ValueTextEquals("forums_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("tabs"u8))
 				{
@@ -185,22 +185,22 @@ public sealed record ForumsListResponseTabs(
 			if (reader.ValueTextEquals("link_title"u8))
 			{
 				reader.Read();
-				v0 = reader.GetString()!;
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else if (reader.ValueTextEquals("isDefault"u8))
 			{
 				reader.Read();
-				v1 = reader.GetBoolean();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("title"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else if (reader.ValueTextEquals("isHidden"u8))
 			{
 				reader.Read();
-				v3 = reader.GetBoolean();
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
 			}
 			else
 			{
@@ -373,70 +373,42 @@ public sealed record ForumsGroupedResponseTabs(
 			if (reader.ValueTextEquals("link_title"u8))
 			{
 				reader.Read();
-				v0 = reader.GetString()!;
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else if (reader.ValueTextEquals("isDefault"u8))
 			{
 				reader.Read();
-				if (reader.TokenType == JsonTokenType.Null)
-				{
-					v1 = null;
-				}
-				else
-				{
-					v1 = reader.GetBoolean();
-				}
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader);
 			}
 			else if (reader.ValueTextEquals("title"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else if (reader.ValueTextEquals("isHidden"u8))
 			{
 				reader.Read();
-				if (reader.TokenType == JsonTokenType.Null)
-				{
-					v3 = null;
-				}
-				else
-				{
-					v3 = reader.GetBoolean();
-				}
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader);
 			}
 			else if (reader.ValueTextEquals("tabLink"u8))
 			{
 				reader.Read();
-				v4 = reader.GetString();
+				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else if (reader.ValueTextEquals("isDynamicTitle"u8))
 			{
 				reader.Read();
-				if (reader.TokenType == JsonTokenType.Null)
-				{
-					v5 = null;
-				}
-				else
-				{
-					v5 = reader.GetBoolean();
-				}
+				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader);
 			}
 			else if (reader.ValueTextEquals("node_ids"u8))
 			{
 				reader.Read();
-				v6 = reader.GetString();
+				v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else if (reader.ValueTextEquals("isExtendedTab"u8))
 			{
 				reader.Read();
-				if (reader.TokenType == JsonTokenType.Null)
-				{
-					v7 = null;
-				}
-				else
-				{
-					v7 = reader.GetBoolean();
-				}
+				v7 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader);
 			}
 			else if (reader.ValueTextEquals("prefixes"u8))
 			{
@@ -477,27 +449,27 @@ public sealed record ForumsGroupedResponseTabs(
 			else if (reader.ValueTextEquals("order"u8))
 			{
 				reader.Read();
-				v10 = reader.GetString();
+				v10 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else if (reader.ValueTextEquals("direction"u8))
 			{
 				reader.Read();
-				v11 = reader.GetString();
+				v11 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else if (reader.ValueTextEquals("period"u8))
 			{
 				reader.Read();
-				v12 = reader.GetString();
+				v12 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else if (reader.ValueTextEquals("state"u8))
 			{
 				reader.Read();
-				v13 = reader.GetString();
+				v13 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else if (reader.ValueTextEquals("q"u8))
 			{
 				reader.Read();
-				v14 = reader.GetString();
+				v14 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else
 			{
@@ -606,14 +578,7 @@ public sealed record ForumsGroupedResponseTabs(
 				else if (reader.ValueTextEquals("users_total"u8))
 				{
 					reader.Read();
-					if (reader.TokenType == JsonTokenType.Null)
-					{
-						v1 = null;
-					}
-					else
-					{
-						v1 = reader.GetInt64();
-					}
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader);
 				}
 				else if (reader.ValueTextEquals("links"u8))
 				{
@@ -676,17 +641,17 @@ public sealed record ForumsFollowersResponseLinks(
 			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("page"u8))
 			{
 				reader.Read();
-				v1 = reader.GetInt64();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -791,12 +756,12 @@ public sealed record ForumsFollowersResponseLinks(
 				if (reader.ValueTextEquals("status"u8))
 				{
 					reader.Read();
-					v0 = reader.GetString();
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("message"u8))
 				{
 					reader.Read();
-					v1 = reader.GetString();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
@@ -847,12 +812,12 @@ public sealed record ForumsFollowersResponseLinks(
 				if (reader.ValueTextEquals("status"u8))
 				{
 					reader.Read();
-					v0 = reader.GetString();
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("message"u8))
 				{
 					reader.Read();
-					v1 = reader.GetString();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
@@ -1029,7 +994,7 @@ public sealed record ForumsFollowersResponseLinks(
 						var __lst = new List<long>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = reader.GetInt64();
+							var __item = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 							__lst.Add(__item);
 						}
 						v1 = __lst;
@@ -1047,7 +1012,7 @@ public sealed record ForumsFollowersResponseLinks(
 						var __lst = new List<long>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = reader.GetInt64();
+							var __item = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 							__lst.Add(__item);
 						}
 						v2 = __lst;
@@ -1060,7 +1025,7 @@ public sealed record ForumsFollowersResponseLinks(
 				else if (reader.ValueTextEquals("keywords"u8))
 				{
 					reader.Read();
-					v3 = reader.GetString()!;
+					v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
@@ -1152,12 +1117,12 @@ public sealed record ForumsFollowersResponseLinks(
 				if (reader.ValueTextEquals("status"u8))
 				{
 					reader.Read();
-					v0 = reader.GetString();
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("message"u8))
 				{
 					reader.Read();
-					v1 = reader.GetString();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{

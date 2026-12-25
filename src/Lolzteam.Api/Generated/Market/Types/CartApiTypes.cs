@@ -346,7 +346,7 @@ public static class CartApiTypes
 				else if (reader.ValueTextEquals("totalItems"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("totalItemsPrice"u8))
 				{
@@ -356,22 +356,22 @@ public static class CartApiTypes
 				else if (reader.ValueTextEquals("hasNextPage"u8))
 				{
 					reader.Read();
-					v3 = reader.GetBoolean();
+					v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("perPage"u8))
 				{
 					reader.Read();
-					v4 = reader.GetInt64();
+					v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("page"u8))
 				{
 					reader.Read();
-					v5 = reader.GetInt64();
+					v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("searchUrl"u8))
 				{
 					reader.Read();
-					v6 = reader.GetString()!;
+					v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 				}
 				else if (reader.ValueTextEquals("stickyItems"u8))
 				{
@@ -467,7 +467,7 @@ public static class CartApiTypes
 				if (reader.ValueTextEquals("success"u8))
 				{
 					reader.Read();
-					v0 = reader.GetBoolean();
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
@@ -537,7 +537,7 @@ public static class CartApiTypes
 				if (reader.ValueTextEquals("success"u8))
 				{
 					reader.Read();
-					v0 = reader.GetBoolean();
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{

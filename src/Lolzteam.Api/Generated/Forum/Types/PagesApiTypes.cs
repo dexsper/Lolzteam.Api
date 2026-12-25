@@ -94,7 +94,7 @@ public static class PagesApiTypes
 				else if (reader.ValueTextEquals("pages_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{

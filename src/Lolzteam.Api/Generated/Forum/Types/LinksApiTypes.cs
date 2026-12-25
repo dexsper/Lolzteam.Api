@@ -63,7 +63,7 @@ public static class LinksApiTypes
 				else if (reader.ValueTextEquals("link-forums_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{

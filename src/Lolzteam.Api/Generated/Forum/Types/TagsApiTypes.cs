@@ -43,7 +43,7 @@ public static class TagsApiTypes
 							if (reader.TokenType != JsonTokenType.PropertyName) continue;
 							var __key = reader.GetString()!;
 							reader.Read();
-							var __val = reader.GetString()!;
+							var __val = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 							__dict[__key] = __val;
 						}
 						v0 = __dict;
@@ -143,7 +143,7 @@ public static class TagsApiTypes
 							if (reader.TokenType != JsonTokenType.PropertyName) continue;
 							var __key = reader.GetString()!;
 							reader.Read();
-							var __val = reader.GetString()!;
+							var __val = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 							__dict[__key] = __val;
 						}
 						v0 = __dict;
@@ -156,7 +156,7 @@ public static class TagsApiTypes
 				else if (reader.ValueTextEquals("tags_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("links"u8))
 				{
@@ -219,17 +219,17 @@ public sealed record TagsListResponseLinks(
 			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("page"u8))
 			{
 				reader.Read();
-				v1 = reader.GetInt64();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -341,7 +341,7 @@ public sealed record TagsListResponseLinks(
 				else if (reader.ValueTextEquals("tagged_total"u8))
 				{
 					reader.Read();
-					v2 = reader.GetInt64();
+					v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("links"u8))
 				{
@@ -402,12 +402,12 @@ public sealed record TagsGetResponseTagLinks(
 			if (reader.ValueTextEquals("permalink"u8))
 			{
 				reader.Read();
-				v0 = reader.GetString()!;
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else if (reader.ValueTextEquals("detail"u8))
 			{
 				reader.Read();
-				v1 = reader.GetString()!;
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -448,17 +448,17 @@ public sealed record TagsGetResponseTag(
 			if (reader.ValueTextEquals("tag_id"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("tag_text"u8))
 			{
 				reader.Read();
-				v1 = reader.GetString()!;
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else if (reader.ValueTextEquals("tag_use_count"u8))
 			{
 				reader.Read();
-				v2 = reader.GetInt64();
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("links"u8))
 			{
@@ -509,17 +509,17 @@ public sealed record TagsGetResponseLinks(
 			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("page"u8))
 			{
 				reader.Read();
-				v1 = reader.GetInt64();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -581,7 +581,7 @@ public sealed record TagsGetResponseLinks(
 						var __lst = new List<string>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = reader.GetString()!;
+							var __item = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 							__lst.Add(__item);
 						}
 						v0 = __lst;
@@ -599,7 +599,7 @@ public sealed record TagsGetResponseLinks(
 						var __lst = new List<long>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							var __item = reader.GetInt64();
+							var __item = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 							__lst.Add(__item);
 						}
 						v1 = __lst;

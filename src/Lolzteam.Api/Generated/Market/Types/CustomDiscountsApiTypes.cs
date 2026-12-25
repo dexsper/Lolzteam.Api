@@ -63,7 +63,7 @@ public static class CustomDiscountsApiTypes
 				else if (reader.ValueTextEquals("total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
@@ -191,7 +191,7 @@ public static class CustomDiscountsApiTypes
 				else if (reader.ValueTextEquals("total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
@@ -319,7 +319,7 @@ public static class CustomDiscountsApiTypes
 				else if (reader.ValueTextEquals("total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
@@ -391,12 +391,12 @@ public static class CustomDiscountsApiTypes
 				if (reader.ValueTextEquals("status"u8))
 				{
 					reader.Read();
-					v0 = reader.GetString();
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("message"u8))
 				{
 					reader.Read();
-					v1 = reader.GetString();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{

@@ -137,7 +137,7 @@ public static class SearchApiTypes
 				else if (reader.ValueTextEquals("data_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("users"u8))
 				{
@@ -226,17 +226,17 @@ public sealed record SearchAllResponseLinks(
 			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("page"u8))
 			{
 				reader.Read();
-				v1 = reader.GetInt64();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -383,7 +383,7 @@ public sealed record SearchAllResponseLinks(
 				else if (reader.ValueTextEquals("data_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("links"u8))
 				{
@@ -446,17 +446,17 @@ public sealed record SearchThreadsResponseLinks(
 			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("page"u8))
 			{
 				reader.Read();
-				v1 = reader.GetInt64();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -603,7 +603,7 @@ public sealed record SearchThreadsResponseLinks(
 				else if (reader.ValueTextEquals("data_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("links"u8))
 				{
@@ -666,17 +666,17 @@ public sealed record SearchPostsResponseLinks(
 			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("page"u8))
 			{
 				reader.Read();
-				v1 = reader.GetInt64();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -887,7 +887,7 @@ public sealed record SearchPostsResponseLinks(
 				else if (reader.ValueTextEquals("data_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("links"u8))
 				{
@@ -950,17 +950,17 @@ public sealed record SearchProfilePostsResponseLinks(
 			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("page"u8))
 			{
 				reader.Read();
-				v1 = reader.GetInt64();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -1075,7 +1075,7 @@ public sealed record SearchProfilePostsResponseLinks(
 				else if (reader.ValueTextEquals("data_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("links"u8))
 				{
@@ -1138,17 +1138,17 @@ public sealed record SearchTaggedResponseLinks(
 			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = reader.GetInt64();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("page"u8))
 			{
 				reader.Read();
-				v1 = reader.GetInt64();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = reader.GetString()!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -1246,7 +1246,7 @@ public sealed record SearchTaggedResponseLinks(
 				else if (reader.ValueTextEquals("data_total"u8))
 				{
 					reader.Read();
-					v1 = reader.GetInt64();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("search_tags"u8))
 				{
@@ -1305,7 +1305,7 @@ public sealed record SearchResultsResponseSearchTags(
 			if (reader.ValueTextEquals("160179"u8))
 			{
 				reader.Read();
-				v0 = reader.GetString()!;
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{

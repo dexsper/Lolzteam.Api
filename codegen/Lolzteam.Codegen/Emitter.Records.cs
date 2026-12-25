@@ -124,10 +124,24 @@ internal static partial class Emitter
         {
             if (kvp.Value is null) continue;
             var csharpType = ResolveComponentPropertyType(kvp.Value, scope, kvp.Key);
-            entries.Add(new RecordField(kvp.Key, csharpType, requiredSet.Contains(kvp.Key)));
+            // "required" only promises the key; a value that may be null still needs a nullable type.
+            var required = requiredSet.Contains(kvp.Key) && !AllowsNull(kvp.Value, scope.RawSpec);
+            entries.Add(new RecordField(kvp.Key, csharpType, required));
         }
 
         return entries;
+    }
+
+    /// <summary>Whether <paramref name="schema"/> is a type union that includes <c>null</c>.</summary>
+    private static bool AllowsNull(JsonNode schema, JsonNode rawSpec)
+    {
+        if (schema is not JsonObject obj)
+            return false;
+
+        if (obj["$ref"] is JsonValue jv && jv.TryGetValue<string>(out var refStr))
+            return Transforms.ResolveRef(refStr, rawSpec) is { } resolved && AllowsNull(resolved, rawSpec);
+
+        return obj["type"] is JsonArray types && types.Any(t => t!.GetValue<string>() == "null");
     }
 
     /// <summary>
@@ -160,6 +174,10 @@ internal static partial class Emitter
 
         if (schema is not JsonObject sObj) return "JsonElement";
 
+        // allOf with one entry only attaches a description to a $ref
+        if (sObj["allOf"] is JsonArray { Count: 1 } single && single[0] is { } only)
+            return ResolveComponentPropertyType(only, scope, propName);
+
         var typeEl = sObj["type"];
         if (typeEl is JsonArray multiTypeArr)
         {
@@ -172,11 +190,13 @@ internal static partial class Emitter
             if (nonNull is ["integer", "string"])
                 return "Lolzteam.Api.Runtime.StringOrLong";
 
-            // Single non-null type combined with null → resolve as that base type
-            // (nullability is applied by the caller via MakeNullable)
+            // Single non-null type combined with null → resolve as that base type, keeping its
+            // properties and items (nullability is applied by the caller via MakeNullable)
             if (nonNull.Count == 1)
             {
-                return ResolveComponentPropertyType(new JsonObject { ["type"] = nonNull[0] }, scope, propName);
+                var withoutNull = sObj.DeepClone().AsObject();
+                withoutNull["type"] = nonNull[0];
+                return ResolveComponentPropertyType(withoutNull, scope, propName);
             }
 
             return "JsonElement";

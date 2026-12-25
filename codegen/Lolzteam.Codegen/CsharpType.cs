@@ -129,21 +129,27 @@ internal static class JsonScalars
         }
     }
 
+    /// <summary>Whether <see cref="ReadExpression"/> itself yields <see langword="null"/> for a JSON null in an optional field.</summary>
+    internal static bool ReadsNull(string name) => name is "long" or "int" or "double" or "float" or "bool" or "string";
+
     /// <summary>Reader expression for a scalar, or <see langword="null"/> when <paramref name="name"/> is a list, dictionary, or named record.</summary>
     internal static string? ReadExpression(string name, bool required)
     {
+        const string scalarReader = "Lolzteam.Api.Runtime.JsonScalarReader";
+        var orDefault = required ? ".GetValueOrDefault()" : "";
+
         switch (name)
         {
             case "long":
             case "int":
-                return "reader.GetInt64()";
+                return $"{scalarReader}.ReadInt64(ref reader){orDefault}";
             case "double":
             case "float":
-                return "reader.GetDouble()";
+                return $"{scalarReader}.ReadDouble(ref reader){orDefault}";
             case "bool":
-                return "reader.GetBoolean()";
+                return $"{scalarReader}.ReadBoolean(ref reader){orDefault}";
             case "string":
-                return required ? "reader.GetString()!" : "reader.GetString()";
+                return $"{scalarReader}.ReadString(ref reader){(required ? "!" : "")}";
             case "StringOrLong":
             case "Lolzteam.Api.Runtime.StringOrLong":
                 return "Lolzteam.Api.Runtime.StringOrLong.ReadFrom(ref reader)";

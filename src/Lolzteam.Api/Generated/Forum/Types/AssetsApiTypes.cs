@@ -61,7 +61,7 @@ public static class AssetsApiTypes
 				if (reader.ValueTextEquals("contents"u8))
 				{
 					reader.Read();
-					v0 = reader.GetString()!;
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{

@@ -72,7 +72,7 @@ internal static partial class Emitter
     {
         if (type is CsharpType.Primitive primitive && JsonScalars.ReadExpression(primitive.Name, required) is { } scalarExpr)
         {
-            if (!required && JsonScalars.IsStruct(primitive.Name))
+            if (!required && !JsonScalars.ReadsNull(primitive.Name))
             {
                 w.Open("if (reader.TokenType == JsonTokenType.Null)")
                     .Line($"{localName} = null;")

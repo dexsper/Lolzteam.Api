@@ -48,6 +48,8 @@ public readonly struct StringOrLong : IEquatable<StringOrLong>
         if (reader.TokenType == JsonTokenType.String)
             return reader.GetString() ?? string.Empty;
 
+        // Leaves an object or array as a whole, so the caller goes on with the next property.
+        reader.Skip();
         return default;
     }
 

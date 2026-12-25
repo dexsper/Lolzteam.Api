@@ -225,27 +225,27 @@ public static class OAuthApiTypes
 				if (reader.ValueTextEquals("access_token"u8))
 				{
 					reader.Read();
-					v0 = reader.GetString()!;
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 				}
 				else if (reader.ValueTextEquals("token_type"u8))
 				{
 					reader.Read();
-					v1 = reader.GetString()!;
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 				}
 				else if (reader.ValueTextEquals("expires_in"u8))
 				{
 					reader.Read();
-					v2 = reader.GetInt64();
+					v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("refresh_token"u8))
 				{
 					reader.Read();
-					v3 = reader.GetString();
+					v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else if (reader.ValueTextEquals("scope"u8))
 				{
 					reader.Read();
-					v4 = reader.GetString();
+					v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else
 				{
