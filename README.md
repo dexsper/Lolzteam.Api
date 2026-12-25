@@ -4,7 +4,7 @@ Lolzteam.Api
 
 Production-grade C# client for the [Lolzteam Forum](https://prod-api.lolz.live) and [Market](https://prod-api.lzt.market) APIs.
 
-* **Code-generated** from official OpenAPI schemas — 151 Forum and 115 Market operations, all strongly typed
+* **Code-generated** from official OpenAPI schemas — 156 Forum and 145 Market operations, all strongly typed
 * **AOT-safe** deserialization — each response record reads itself directly from a binary stream, zero runtime reflection
 * **Low allocation** HTTP — `ArrayPool<byte>` response buffering with a static pooled `HttpMessageHandler`
 * **Automatic retry** on 429 / 502 / 503 with `Retry-After` header respect and configurable back-off
@@ -17,6 +17,7 @@ Production-grade C# client for the [Lolzteam Forum](https://prod-api.lolz.live) 
 
 - [Installation](#installation)
 - [Getting Started](#getting-started)
+- [Paging](#paging)
 - [Configuration](#configuration)
 - [Retry](#retry)
 - [Rate Limiting](#rate-limiting)
@@ -59,11 +60,11 @@ var config = new ClientConfig
 using var forum = new ForumClient(config);
 
 var thread = await forum.Threads.GetAsync(12345);
-Console.WriteLine(thread.Thread.ThreadTitle);
+Console.WriteLine(thread.Thread.Title);
 
 var list = await forum.Threads.ListAsync(new() { ForumId = 7 });
 foreach (var t in list.Threads)
-    Console.WriteLine($"{t.ThreadId}: {t.ThreadTitle}");
+    Console.WriteLine($"{t.ThreadId}: {t.Title}");
 ```
 
 Market client works the same way:
@@ -79,10 +80,28 @@ using var market = new MarketClient(new ClientConfig
 });
 
 // Browse account listings
-var listing = await market.List.UserAsync(new() { CategoryId = CategoryId.V10, Page = 1 });
+var listing = await market.List.UserAsync(new() { CategoryId = CategoryId.V10 });
 ```
 
 Both clients implement `IDisposable`. `using` or `using var` is recommended when lifetime is scoped; for singleton use omit the `using`.
+
+Paging
+---
+Market searches are paged by cursor: pass `NextCursor` of one response as `After` of the next request. It is `null` on the last page.
+
+```csharp
+string? cursor = null;
+do
+{
+    var page = await market.Category.SteamAsync(new() { OrderBy = OrderBy.PdateToDown, After = cursor });
+    foreach (var item in page.Items)
+        Console.WriteLine($"{item.ItemId}: {item.Title}");
+
+    cursor = page.NextCursor;
+} while (cursor is not null);
+```
+
+Page numbers are gone from the searches: the API rejects anything above page 10 with `400 Bad Request`.
 
 Configuration
 ---
@@ -252,10 +271,11 @@ catch (ServerException ex)
 
 Forum API Groups
 ---
-`ForumClient` exposes 151 operations across 18 endpoint groups:
+`ForumClient` exposes 156 operations across 19 endpoint groups:
 
 | Property | Description |
 |---|---|
+| `App` | Application information |
 | `Assets` | Static asset URLs (CSS, styles) |
 | `Batch` | Execute multiple API calls in one request |
 | `Categories` | Browse forum categories |
@@ -264,7 +284,6 @@ Forum API Groups
 | `Forms` | Form definitions |
 | `Forums` | Forum node listings and subscriptions |
 | `Links` | Short-link resolution |
-| `Navigation` | Navigation elements |
 | `Notifications` | User notifications |
 | `OAuth` | OAuth token management |
 | `Pages` | Static pages |
@@ -273,11 +292,12 @@ Forum API Groups
 | `Search` | Full-text thread and user search |
 | `Tags` | Thread tags |
 | `Threads` | Threads (list, create, edit, delete, vote) |
+| `Uptime` | Service status |
 | `Users` | User profiles, followers, fields, avatar |
 
 Market API Groups
 ---
-`MarketClient` exposes 115 operations across 14 endpoint groups:
+`MarketClient` exposes 145 operations across 14 endpoint groups:
 
 | Property | Description |
 |---|---|
@@ -286,6 +306,7 @@ Market API Groups
 | `Cart` | Shopping cart |
 | `Category` | Account categories and search |
 | `CustomDiscounts` | Coupon / discount management |
+| `Feedback` | Buyer and seller feedback with comments |
 | `Imap` | IMAP verification for accounts |
 | `List` | Account listing and browsing |
 | `Managing` | Seller account management |
@@ -294,11 +315,10 @@ Market API Groups
 | `Proxy` | Proxy operations on listed accounts |
 | `Publishing` | Create and edit listings |
 | `Purchasing` | Buy, reserve, and confirm accounts |
-| `Tags` | Listing tags |
 
 Regenerating Code
 ---
-The clients in `src/Lolzteam.Api/Generated/` are produced from the OpenAPI schemas in `schemas/`. To regenerate after updating a schema, run:
+The clients in `src/Lolzteam.Api/Generated/` are produced from the OpenAPI schemas in `schemas/`. These are the [official files](https://github.com/AS7RIDENIED/LOLZTEAM/tree/main/Official%20Documentation) with corrections for values the live API sends differently (fractional prices, `null` in required fields), so merge a new official version into them instead of copying it over. To regenerate after updating a schema, run:
 
 ```bash
 dotnet run --project codegen/Lolzteam.Codegen

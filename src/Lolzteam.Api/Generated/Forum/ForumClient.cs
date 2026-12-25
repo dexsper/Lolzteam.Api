@@ -242,13 +242,13 @@ public sealed class ChatboxApi
 	/// <item><description><b>chatbox</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<ChatboxApiTypes.ChatboxEditMessageResponse> EditMessageAsync(ChatboxApiTypes.ChatboxEditMessageBody body, CancellationToken cancellationToken = default)
+	public async Task<ChatboxApiTypes.ChatboxEditMessageResponse> EditMessageAsync(long MessageId, ChatboxApiTypes.ChatboxEditMessageBody body, CancellationToken cancellationToken = default)
 	{
 		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
 		var __opts = new RequestOptions
 		{
 			Method = "PUT",
-			Path = "/chatbox/messages",
+			Path = $"/chatbox/messages/{MessageId}",
 			Body = __body,
 			BodyEncoding = BodyEncoding.Json,
 		};
@@ -263,15 +263,12 @@ public sealed class ChatboxApi
 	/// <item><description><b>chatbox</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<ChatboxApiTypes.ChatboxDeleteMessageResponse> DeleteMessageAsync(ChatboxApiTypes.ChatboxDeleteMessageBody body, CancellationToken cancellationToken = default)
+	public async Task<ChatboxApiTypes.ChatboxDeleteMessageResponse> DeleteMessageAsync(long MessageId, CancellationToken cancellationToken = default)
 	{
-		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
 		var __opts = new RequestOptions
 		{
 			Method = "DELETE",
-			Path = "/chatbox/messages",
-			Body = __body,
-			BodyEncoding = BodyEncoding.Json,
+			Path = $"/chatbox/messages/{MessageId}",
 		};
 		return await _http.RequestAsync(__opts, ChatboxApiTypes.ChatboxDeleteMessageResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
@@ -304,14 +301,12 @@ public sealed class ChatboxApi
 	/// <item><description><b>chatbox</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<ChatboxApiTypes.ChatboxReportReasonsResponse> ReportReasonsAsync(ChatboxApiTypes.ChatboxReportReasonsParams? @params = null, CancellationToken cancellationToken = default)
+	public async Task<ChatboxApiTypes.ChatboxReportReasonsResponse> ReportReasonsAsync(long MessageId, CancellationToken cancellationToken = default)
 	{
-		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
 		var __opts = new RequestOptions
 		{
 			Method = "GET",
-			Path = "/chatbox/messages/report",
-			Query = __query,
+			Path = $"/chatbox/messages/{MessageId}/report",
 		};
 		return await _http.RequestAsync(__opts, ChatboxApiTypes.ChatboxReportReasonsResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
@@ -324,13 +319,13 @@ public sealed class ChatboxApi
 	/// <item><description><b>chatbox</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<ChatboxApiTypes.ChatboxReportResponse> ReportAsync(ChatboxApiTypes.ChatboxReportBody body, CancellationToken cancellationToken = default)
+	public async Task<ChatboxApiTypes.ChatboxReportResponse> ReportAsync(long MessageId, ChatboxApiTypes.ChatboxReportBody body, CancellationToken cancellationToken = default)
 	{
 		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
 		var __opts = new RequestOptions
 		{
 			Method = "POST",
-			Path = "/chatbox/messages/report",
+			Path = $"/chatbox/messages/{MessageId}/report",
 			Body = __body,
 			BodyEncoding = BodyEncoding.Json,
 		};
@@ -1445,59 +1440,43 @@ public sealed class PostsApi
 	}
 
 	/// <summary>
-	/// List of users who liked a post.
+	/// List of users who reacted to post.
 	/// <para/>
 	/// Required scopes:
 	/// <list type="bullet">
 	/// <item><description><b>read</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<PostsApiTypes.PostsLikesResponse> LikesAsync(long PostId, PostsApiTypes.PostsLikesParams? @params = null, CancellationToken cancellationToken = default)
+	public async Task<PostsApiTypes.PostsReactionsResponse> ReactionsAsync(long PostId, PostsApiTypes.PostsReactionsParams? @params = null, CancellationToken cancellationToken = default)
 	{
 		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
 		var __opts = new RequestOptions
 		{
 			Method = "GET",
-			Path = $"/posts/{PostId}/likes",
+			Path = $"/posts/{PostId}/reactions",
 			Query = __query,
 		};
-		return await _http.RequestAsync(__opts, PostsApiTypes.PostsLikesResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+		return await _http.RequestAsync(__opts, PostsApiTypes.PostsReactionsResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>
-	/// Like a post.
+	/// React to post.
 	/// <para/>
 	/// Required scopes:
 	/// <list type="bullet">
 	/// <item><description><b>post</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<PostsApiTypes.PostsLikeResponse> LikeAsync(long PostId, CancellationToken cancellationToken = default)
+	public async Task<PostsApiTypes.PostsReactResponse> ReactAsync(long PostId, PostsApiTypes.PostsReactParams? @params = null, CancellationToken cancellationToken = default)
 	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
 		var __opts = new RequestOptions
 		{
 			Method = "POST",
-			Path = $"/posts/{PostId}/likes",
+			Path = $"/posts/{PostId}/react",
+			Query = __query,
 		};
-		return await _http.RequestAsync(__opts, PostsApiTypes.PostsLikeResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
-	}
-
-	/// <summary>
-	/// Unlike a post.
-	/// <para/>
-	/// Required scopes:
-	/// <list type="bullet">
-	/// <item><description><b>post</b></description></item>
-	/// </list>
-	/// </summary>
-	public async Task<PostsApiTypes.PostsUnlikeResponse> UnlikeAsync(long PostId, CancellationToken cancellationToken = default)
-	{
-		var __opts = new RequestOptions
-		{
-			Method = "DELETE",
-			Path = $"/posts/{PostId}/likes",
-		};
-		return await _http.RequestAsync(__opts, PostsApiTypes.PostsUnlikeResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+		return await _http.RequestAsync(__opts, PostsApiTypes.PostsReactResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>
@@ -1849,57 +1828,41 @@ public sealed class ProfilePostsApi
 	}
 
 	/// <summary>
-	/// List of users who liked a profile post.
+	/// List of users who reacted to a profile post.
 	/// <para/>
 	/// Required scopes:
 	/// <list type="bullet">
 	/// <item><description><b>read</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<ProfilePostsApiTypes.ProfilePostsLikesResponse> LikesAsync(long ProfilePostId, CancellationToken cancellationToken = default)
+	public async Task<ProfilePostsApiTypes.ProfilePostsReactionsResponse> ReactionsAsync(long ProfilePostId, CancellationToken cancellationToken = default)
 	{
 		var __opts = new RequestOptions
 		{
 			Method = "GET",
-			Path = $"/profile-posts/{ProfilePostId}/likes",
+			Path = $"/profile-posts/{ProfilePostId}/reactions",
 		};
-		return await _http.RequestAsync(__opts, ProfilePostsApiTypes.ProfilePostsLikesResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+		return await _http.RequestAsync(__opts, ProfilePostsApiTypes.ProfilePostsReactionsResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>
-	/// Like a profile post.
+	/// React to profile post.
 	/// <para/>
 	/// Required scopes:
 	/// <list type="bullet">
 	/// <item><description><b>post</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<ProfilePostsApiTypes.ProfilePostsLikeResponse> LikeAsync(long ProfilePostId, CancellationToken cancellationToken = default)
+	public async Task<ProfilePostsApiTypes.ProfilePostsReactResponse> ReactAsync(long ProfilePostId, ProfilePostsApiTypes.ProfilePostsReactParams? @params = null, CancellationToken cancellationToken = default)
 	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
 		var __opts = new RequestOptions
 		{
 			Method = "POST",
-			Path = $"/profile-posts/{ProfilePostId}/likes",
+			Path = $"/profile-posts/{ProfilePostId}/react",
+			Query = __query,
 		};
-		return await _http.RequestAsync(__opts, ProfilePostsApiTypes.ProfilePostsLikeResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
-	}
-
-	/// <summary>
-	/// Unlike a profile post.
-	/// <para/>
-	/// Required scopes:
-	/// <list type="bullet">
-	/// <item><description><b>post</b></description></item>
-	/// </list>
-	/// </summary>
-	public async Task<ProfilePostsApiTypes.ProfilePostsUnlikeResponse> UnlikeAsync(long ProfilePostId, CancellationToken cancellationToken = default)
-	{
-		var __opts = new RequestOptions
-		{
-			Method = "DELETE",
-			Path = $"/profile-posts/{ProfilePostId}/likes",
-		};
-		return await _http.RequestAsync(__opts, ProfilePostsApiTypes.ProfilePostsUnlikeResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+		return await _http.RequestAsync(__opts, ProfilePostsApiTypes.ProfilePostsReactResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>
@@ -3108,23 +3071,43 @@ public sealed class UsersApi
 	}
 
 	/// <summary>
-	/// Get information about user likes.
+	/// Get user reactions.
 	/// <para/>
 	/// Required scopes:
 	/// <list type="bullet">
 	/// <item><description><b>read</b></description></item>
 	/// </list>
 	/// </summary>
-	public async Task<UsersApiTypes.UsersLikesResponse> LikesAsync(string UserId, UsersApiTypes.UsersLikesParams? @params = null, CancellationToken cancellationToken = default)
+	public async Task<UsersApiTypes.UsersReactionsResponse> ReactionsAsync(string UserId, UsersApiTypes.UsersReactionsParams? @params = null, CancellationToken cancellationToken = default)
 	{
 		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
 		var __opts = new RequestOptions
 		{
 			Method = "GET",
-			Path = $"/users/{UserId}/likes",
+			Path = $"/users/{UserId}/reactions",
 			Query = __query,
 		};
-		return await _http.RequestAsync(__opts, UsersApiTypes.UsersLikesResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+		return await _http.RequestAsync(__opts, UsersApiTypes.UsersReactionsResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Get list of user mentions.
+	/// <para/>
+	/// Required scopes:
+	/// <list type="bullet">
+	/// <item><description><b>read</b></description></item>
+	/// </list>
+	/// </summary>
+	public async Task<UsersApiTypes.UsersMentionsResponse> MentionsAsync(string UserId, UsersApiTypes.UsersMentionsParams? @params = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "POST",
+			Path = $"/users/{UserId}/mentions",
+			Query = __query,
+		};
+		return await _http.RequestAsync(__opts, UsersApiTypes.UsersMentionsResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>

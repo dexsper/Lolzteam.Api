@@ -1285,7 +1285,7 @@ public sealed record UsersClaimsResponseStatsNomarket(
 
 public sealed record UsersClaimsResponseStats(
 	[property: JsonPropertyName("market")] UsersClaimsResponseStatsMarket Market,
-	[property: JsonPropertyName("nomarket")] UsersClaimsResponseStatsNomarket? Nomarket
+	[property: JsonPropertyName("nomarket")] UsersClaimsResponseStatsNomarket Nomarket
 )
 {
 
@@ -1300,7 +1300,7 @@ public sealed record UsersClaimsResponseStats(
 	internal static UsersClaimsResponseStats ReadFromReader(ref Utf8JsonReader reader)
 	{
 		UsersClaimsResponseStatsMarket v0 = null!;
-		UsersClaimsResponseStatsNomarket? v1 = default;
+		UsersClaimsResponseStatsNomarket v1 = null!;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
 			if (reader.TokenType != JsonTokenType.PropertyName) continue;
@@ -3285,7 +3285,7 @@ public sealed record UsersFollowingsResponseUsers(
 	}
 }
 
-	public sealed record UsersLikesParams
+	public sealed record UsersReactionsParams
 	{
 		/// <summary>
 		/// Filter by forum section.
@@ -3293,12 +3293,7 @@ public sealed record UsersFollowingsResponseUsers(
 		[JsonPropertyName("node_id")]
 		public long? NodeId { get; init; }
 		/// <summary>
-		/// Like type.
-		/// </summary>
-		[JsonPropertyName("like_type")]
-		public LikeType? LikeType { get; init; }
-		/// <summary>
-		/// Likes type.
+		/// Reactions type.
 		/// <para/>
 		/// Default: <c>gotten</c>
 		/// </summary>
@@ -3317,7 +3312,7 @@ public sealed record UsersFollowingsResponseUsers(
 		[JsonPropertyName("content_type")]
 		public ContentType? ContentType { get; init; }
 		/// <summary>
-		/// Get only likes from specified user.
+		/// Get only reactions from specified user.
 		/// </summary>
 		[JsonPropertyName("search_user_id")]
 		public long? SearchUserId { get; init; }
@@ -3335,11 +3330,6 @@ public sealed record UsersFollowingsResponseUsers(
 			{
 				writer.WritePropertyName("node_id"u8);
 				writer.WriteNumberValue(NodeId.Value);
-			}
-			if (LikeType is not null)
-			{
-				writer.WritePropertyName("like_type"u8);
-				writer.WriteStringValue(LikeType.Value.ToJsonValue());
 			}
 			if (Type is not null)
 			{
@@ -3370,79 +3360,48 @@ public sealed record UsersFollowingsResponseUsers(
 		}
 	}
 
-	public sealed record UsersLikesResponse(
-		[property: JsonPropertyName("page")] long Page,
-		[property: JsonPropertyName("perPage")] long PerPage,
-		[property: JsonPropertyName("contentType")] string ContentType,
-		[property: JsonPropertyName("totalLikes")] long TotalLikes,
-		[property: JsonPropertyName("likes")] Dictionary<string, UsersLikesResponseLikes> Likes,
+	public sealed record UsersReactionsResponse(
+		[property: JsonPropertyName("reactions")] List<UsersReactionsResponseReactions> Reactions,
 		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
 	)
 	{
 
 		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-		public static UsersLikesResponse ReadFrom(ReadOnlyMemory<byte> json)
+		public static UsersReactionsResponse ReadFrom(ReadOnlyMemory<byte> json)
 		{
 			var reader = new Utf8JsonReader(json.Span);
 			reader.Read(); // advance to StartObject
 			return ReadFromReader(ref reader);
 		}
 
-		internal static UsersLikesResponse ReadFromReader(ref Utf8JsonReader reader)
+		internal static UsersReactionsResponse ReadFromReader(ref Utf8JsonReader reader)
 		{
-			long v0 = default;
-			long v1 = default;
-			string v2 = null!;
-			long v3 = default;
-			Dictionary<string, UsersLikesResponseLikes> v4 = null!;
-			Resp_SystemInfo v5 = null!;
+			List<UsersReactionsResponseReactions> v0 = null!;
+			Resp_SystemInfo v1 = null!;
 			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 			{
 				if (reader.TokenType != JsonTokenType.PropertyName) continue;
 
-				if (reader.ValueTextEquals("page"u8))
+				if (reader.ValueTextEquals("reactions"u8))
 				{
 					reader.Read();
-					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-				}
-				else if (reader.ValueTextEquals("perPage"u8))
-				{
-					reader.Read();
-					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-				}
-				else if (reader.ValueTextEquals("contentType"u8))
-				{
-					reader.Read();
-					v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-				}
-				else if (reader.ValueTextEquals("totalLikes"u8))
-				{
-					reader.Read();
-					v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-				}
-				else if (reader.ValueTextEquals("likes"u8))
-				{
-					reader.Read();
-					if (reader.TokenType == JsonTokenType.StartObject)
+					if (reader.TokenType == JsonTokenType.StartArray)
 					{
-						var __dict = new Dictionary<string, UsersLikesResponseLikes>();
-						while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+						var __lst = new List<UsersReactionsResponseReactions>();
+						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							if (reader.TokenType != JsonTokenType.PropertyName) continue;
-							var __key = reader.GetString()!;
-							reader.Read();
-							UsersLikesResponseLikes __val = null!;
+							UsersReactionsResponseReactions __item = null!;
 							if (reader.TokenType == JsonTokenType.StartObject)
 							{
-								__val = UsersLikesResponseLikes.ReadFromReader(ref reader);
+								__item = UsersReactionsResponseReactions.ReadFromReader(ref reader);
 							}
 							else
 							{
 								reader.Skip();
 							}
-							__dict[__key] = __val;
+							__lst.Add(__item);
 						}
-						v4 = __dict;
+						v0 = __lst;
 					}
 					else
 					{
@@ -3454,7 +3413,7 @@ public sealed record UsersFollowingsResponseUsers(
 					reader.Read();
 					if (reader.TokenType == JsonTokenType.StartObject)
 					{
-						v5 = Resp_SystemInfo.ReadFromReader(ref reader);
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
 					}
 					else
 					{
@@ -3467,118 +3426,132 @@ public sealed record UsersFollowingsResponseUsers(
 					reader.Skip();
 				}
 			}
-			return new UsersLikesResponse(v0, v1, v2, v3, v4, v5);
+			return new UsersReactionsResponse(v0, v1);
 		}
 	}
 
-public sealed record UsersLikesResponseLikes(
-	[property: JsonPropertyName("like_id")] long LikeId,
-	[property: JsonPropertyName("content_type")] string ContentType,
+public sealed record UsersReactionsResponseReactions(
+	[property: JsonPropertyName("content")] JsonElement Content,
 	[property: JsonPropertyName("content_id")] long ContentId,
-	[property: JsonPropertyName("like_user_id")] long LikeUserId,
-	[property: JsonPropertyName("like_date")] long LikeDate,
+	[property: JsonPropertyName("content_type")] string ContentType,
 	[property: JsonPropertyName("content_user_id")] long ContentUserId,
-	[property: JsonPropertyName("content_state")] string ContentState,
-	[property: JsonPropertyName("user")] Resp_UserModel User,
-	[property: JsonPropertyName("actionUser")] Resp_UserModel ActionUser,
-	[property: JsonPropertyName("messageHtml")] string MessageHtml,
-	[property: JsonPropertyName("post_date")] long PostDate
+	[property: JsonPropertyName("counter_kind")] string CounterKind,
+	[property: JsonPropertyName("is_paid")] bool IsPaid,
+	[property: JsonPropertyName("owner")] Resp_UserModel Owner,
+	[property: JsonPropertyName("quantity")] long Quantity,
+	[property: JsonPropertyName("reaction_content_id")] long ReactionContentId,
+	[property: JsonPropertyName("reaction_date")] long ReactionDate,
+	[property: JsonPropertyName("reaction_id")] long ReactionId,
+	[property: JsonPropertyName("reaction_user")] Resp_UserModel ReactionUser,
+	[property: JsonPropertyName("reaction_user_id")] long ReactionUserId
 )
 {
 
 	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static UsersLikesResponseLikes ReadFrom(ReadOnlyMemory<byte> json)
+	public static UsersReactionsResponseReactions ReadFrom(ReadOnlyMemory<byte> json)
 	{
 		var reader = new Utf8JsonReader(json.Span);
 		reader.Read(); // advance to StartObject
 		return ReadFromReader(ref reader);
 	}
 
-	internal static UsersLikesResponseLikes ReadFromReader(ref Utf8JsonReader reader)
+	internal static UsersReactionsResponseReactions ReadFromReader(ref Utf8JsonReader reader)
 	{
-		long v0 = default;
-		string v1 = null!;
-		long v2 = default;
+		JsonElement v0 = default;
+		long v1 = default;
+		string v2 = null!;
 		long v3 = default;
-		long v4 = default;
-		long v5 = default;
-		string v6 = null!;
-		Resp_UserModel v7 = null!;
-		Resp_UserModel v8 = null!;
-		string v9 = null!;
+		string v4 = null!;
+		bool v5 = default;
+		Resp_UserModel v6 = null!;
+		long v7 = default;
+		long v8 = default;
+		long v9 = default;
 		long v10 = default;
+		Resp_UserModel v11 = null!;
+		long v12 = default;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
 			if (reader.TokenType != JsonTokenType.PropertyName) continue;
 
-			if (reader.ValueTextEquals("like_id"u8))
+			if (reader.ValueTextEquals("content"u8))
 			{
 				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("content_type"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				v0 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
 			}
 			else if (reader.ValueTextEquals("content_id"u8))
 			{
 				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
-			else if (reader.ValueTextEquals("like_user_id"u8))
+			else if (reader.ValueTextEquals("content_type"u8))
 			{
 				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("like_date"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else if (reader.ValueTextEquals("content_user_id"u8))
 			{
 				reader.Read();
-				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
-			else if (reader.ValueTextEquals("content_state"u8))
+			else if (reader.ValueTextEquals("counter_kind"u8))
 			{
 				reader.Read();
-				v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
-			else if (reader.ValueTextEquals("user"u8))
+			else if (reader.ValueTextEquals("is_paid"u8))
+			{
+				reader.Read();
+				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("owner"u8))
 			{
 				reader.Read();
 				if (reader.TokenType == JsonTokenType.StartObject)
 				{
-					v7 = Resp_UserModel.ReadFromReader(ref reader);
+					v6 = Resp_UserModel.ReadFromReader(ref reader);
 				}
 				else
 				{
 					reader.Skip();
 				}
 			}
-			else if (reader.ValueTextEquals("actionUser"u8))
+			else if (reader.ValueTextEquals("quantity"u8))
 			{
 				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartObject)
-				{
-					v8 = Resp_UserModel.ReadFromReader(ref reader);
-				}
-				else
-				{
-					reader.Skip();
-				}
+				v7 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
-			else if (reader.ValueTextEquals("messageHtml"u8))
+			else if (reader.ValueTextEquals("reaction_content_id"u8))
 			{
 				reader.Read();
-				v9 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				v8 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
-			else if (reader.ValueTextEquals("post_date"u8))
+			else if (reader.ValueTextEquals("reaction_date"u8))
+			{
+				reader.Read();
+				v9 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("reaction_id"u8))
 			{
 				reader.Read();
 				v10 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("reaction_user"u8))
+			{
+				reader.Read();
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v11 = Resp_UserModel.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
+			}
+			else if (reader.ValueTextEquals("reaction_user_id"u8))
+			{
+				reader.Read();
+				v12 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else
 			{
@@ -3586,7 +3559,156 @@ public sealed record UsersLikesResponseLikes(
 				reader.Skip();
 			}
 		}
-		return new UsersLikesResponseLikes(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10);
+		return new UsersReactionsResponseReactions(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12);
+	}
+}
+
+	public sealed record UsersMentionsParams
+	{
+		/// <summary>
+		/// Next page cursor.
+		/// </summary>
+		[JsonPropertyName("cursor")]
+		public string? Cursor { get; init; }
+		/// <summary>
+		/// Number of mentions in a page.
+		/// </summary>
+		[JsonPropertyName("limit")]
+		public long? Limit { get; init; }
+
+		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
+		public void WriteTo(Utf8JsonWriter writer)
+		{
+			writer.WriteStartObject();
+			if (Cursor is not null)
+			{
+				writer.WritePropertyName("cursor"u8);
+				writer.WriteStringValue(Cursor);
+			}
+			if (Limit is not null)
+			{
+				writer.WritePropertyName("limit"u8);
+				writer.WriteNumberValue(Limit.Value);
+			}
+			writer.WriteEndObject();
+		}
+	}
+
+	public sealed record UsersMentionsResponse(
+		[property: JsonPropertyName("data")] List<JsonElement> Data,
+		[property: JsonPropertyName("cursor")] string Cursor,
+		[property: JsonPropertyName("links")] UsersMentionsResponseLinks Links,
+		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
+	)
+	{
+
+		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+		public static UsersMentionsResponse ReadFrom(ReadOnlyMemory<byte> json)
+		{
+			var reader = new Utf8JsonReader(json.Span);
+			reader.Read(); // advance to StartObject
+			return ReadFromReader(ref reader);
+		}
+
+		internal static UsersMentionsResponse ReadFromReader(ref Utf8JsonReader reader)
+		{
+			List<JsonElement> v0 = null!;
+			string v1 = null!;
+			UsersMentionsResponseLinks v2 = null!;
+			Resp_SystemInfo v3 = null!;
+			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+			{
+				if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+				if (reader.ValueTextEquals("data"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartArray)
+					{
+						var __lst = new List<JsonElement>();
+						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+						{
+							var __item = JsonDocument.ParseValue(ref reader).RootElement.Clone();
+							__lst.Add(__item);
+						}
+						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else if (reader.ValueTextEquals("cursor"u8))
+				{
+					reader.Read();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				}
+				else if (reader.ValueTextEquals("links"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = UsersMentionsResponseLinks.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else if (reader.ValueTextEquals("system_info"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else
+				{
+					reader.Read();
+					reader.Skip();
+				}
+			}
+			return new UsersMentionsResponse(v0, v1, v2, v3);
+		}
+	}
+
+public sealed record UsersMentionsResponseLinks(
+	[property: JsonPropertyName("next")] string Next
+)
+{
+
+	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+	public static UsersMentionsResponseLinks ReadFrom(ReadOnlyMemory<byte> json)
+	{
+		var reader = new Utf8JsonReader(json.Span);
+		reader.Read(); // advance to StartObject
+		return ReadFromReader(ref reader);
+	}
+
+	internal static UsersMentionsResponseLinks ReadFromReader(ref Utf8JsonReader reader)
+	{
+		string v0 = null!;
+		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+		{
+			if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+			if (reader.ValueTextEquals("next"u8))
+			{
+				reader.Read();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else
+			{
+				reader.Read();
+				reader.Skip();
+			}
+		}
+		return new UsersMentionsResponseLinks(v0);
 	}
 }
 

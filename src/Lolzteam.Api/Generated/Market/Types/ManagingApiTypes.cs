@@ -2615,7 +2615,7 @@ public sealed record ManagingSteamInventoryValueResponseDataItems0(
 	[property: JsonPropertyName("count")] long Count,
 	[property: JsonPropertyName("type")] string Type,
 	[property: JsonPropertyName("market_hash_name")] string MarketHashName,
-	[property: JsonPropertyName("fraudwarnings")] JsonElement Fraudwarnings,
+	[property: JsonPropertyName("fraudwarnings")] string? Fraudwarnings,
 	[property: JsonPropertyName("stickers")] ManagingSteamInventoryValueResponseDataItems0Stickers Stickers
 )
 {
@@ -2639,7 +2639,7 @@ public sealed record ManagingSteamInventoryValueResponseDataItems0(
 		long v6 = default;
 		string v7 = null!;
 		string v8 = null!;
-		JsonElement v9 = default;
+		string? v9 = default;
 		ManagingSteamInventoryValueResponseDataItems0Stickers v10 = null!;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
@@ -2693,7 +2693,7 @@ public sealed record ManagingSteamInventoryValueResponseDataItems0(
 			else if (reader.ValueTextEquals("fraudwarnings"u8))
 			{
 				reader.Read();
-				v9 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
+				v9 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else if (reader.ValueTextEquals("stickers"u8))
 			{
@@ -3068,7 +3068,7 @@ public sealed record ManagingSteamValueResponseDataItems0(
 	[property: JsonPropertyName("count")] long Count,
 	[property: JsonPropertyName("type")] string Type,
 	[property: JsonPropertyName("market_hash_name")] string MarketHashName,
-	[property: JsonPropertyName("fraudwarnings")] JsonElement Fraudwarnings,
+	[property: JsonPropertyName("fraudwarnings")] string? Fraudwarnings,
 	[property: JsonPropertyName("stickers")] ManagingSteamValueResponseDataItems0Stickers Stickers
 )
 {
@@ -3092,7 +3092,7 @@ public sealed record ManagingSteamValueResponseDataItems0(
 		long v6 = default;
 		string v7 = null!;
 		string v8 = null!;
-		JsonElement v9 = default;
+		string? v9 = default;
 		ManagingSteamValueResponseDataItems0Stickers v10 = null!;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
@@ -3146,7 +3146,7 @@ public sealed record ManagingSteamValueResponseDataItems0(
 			else if (reader.ValueTextEquals("fraudwarnings"u8))
 			{
 				reader.Read();
-				v9 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
+				v9 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 			}
 			else if (reader.ValueTextEquals("stickers"u8))
 			{
@@ -3392,6 +3392,11 @@ public sealed record ManagingSteamValueResponseData(
 		[JsonPropertyName("proxy_id")]
 		public long? ProxyId { get; init; }
 		/// <summary>
+		/// Proxy line format ip:port:user:pass (prioritize over proxy_id parameter).
+		/// </summary>
+		[JsonPropertyName("proxy")]
+		public string? Proxy { get; init; }
+		/// <summary>
 		/// Account public description.
 		/// </summary>
 		[JsonPropertyName("description")]
@@ -3450,6 +3455,11 @@ public sealed record ManagingSteamValueResponseData(
 			{
 				writer.WritePropertyName("proxy_id"u8);
 				writer.WriteNumberValue(ProxyId.Value);
+			}
+			if (Proxy is not null)
+			{
+				writer.WritePropertyName("proxy"u8);
+				writer.WriteStringValue(Proxy);
 			}
 			if (Description is not null)
 			{
@@ -3522,8 +3532,12 @@ public sealed record ManagingSteamValueResponseData(
 	}
 
 	public sealed record ManagingAIPriceResponse(
-		[property: JsonPropertyName("price")] double Price,
-		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
+		[property: JsonPropertyName("price")] double? Price,
+		[property: JsonPropertyName("price_min")] double? PriceMin,
+		[property: JsonPropertyName("price_max")] double? PriceMax,
+		[property: JsonPropertyName("currency")] string? Currency,
+		[property: JsonPropertyName("status")] string? Status,
+		[property: JsonPropertyName("message")] string? Message
 	)
 	{
 
@@ -3537,8 +3551,12 @@ public sealed record ManagingSteamValueResponseData(
 
 		internal static ManagingAIPriceResponse ReadFromReader(ref Utf8JsonReader reader)
 		{
-			double v0 = default;
-			Resp_SystemInfo v1 = null!;
+			double? v0 = default;
+			double? v1 = default;
+			double? v2 = default;
+			string? v3 = default;
+			string? v4 = default;
+			string? v5 = default;
 			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 			{
 				if (reader.TokenType != JsonTokenType.PropertyName) continue;
@@ -3546,19 +3564,32 @@ public sealed record ManagingSteamValueResponseData(
 				if (reader.ValueTextEquals("price"u8))
 				{
 					reader.Read();
-					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadDouble(ref reader).GetValueOrDefault();
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadDouble(ref reader);
 				}
-				else if (reader.ValueTextEquals("system_info"u8))
+				else if (reader.ValueTextEquals("price_min"u8))
 				{
 					reader.Read();
-					if (reader.TokenType == JsonTokenType.StartObject)
-					{
-						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
-					}
-					else
-					{
-						reader.Skip();
-					}
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadDouble(ref reader);
+				}
+				else if (reader.ValueTextEquals("price_max"u8))
+				{
+					reader.Read();
+					v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadDouble(ref reader);
+				}
+				else if (reader.ValueTextEquals("currency"u8))
+				{
+					reader.Read();
+					v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+				}
+				else if (reader.ValueTextEquals("status"u8))
+				{
+					reader.Read();
+					v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+				}
+				else if (reader.ValueTextEquals("message"u8))
+				{
+					reader.Read();
+					v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
 				}
 				else
 				{
@@ -3566,7 +3597,7 @@ public sealed record ManagingSteamValueResponseData(
 					reader.Skip();
 				}
 			}
-			return new ManagingAIPriceResponse(v0, v1);
+			return new ManagingAIPriceResponse(v0, v1, v2, v3, v4, v5);
 		}
 	}
 
@@ -4221,6 +4252,313 @@ public sealed record ManagingSteamValueResponseData(
 				}
 			}
 			return new ManagingImageResponse(v0, v1);
+		}
+	}
+
+	public sealed record ManagingDiscountListParams
+	{
+		/// <summary>
+		/// The number of the page to display results from.
+		/// <para/>
+		/// Default: <c>1</c>
+		/// </summary>
+		[JsonPropertyName("page")]
+		public long? Page { get; init; } = 1;
+		/// <summary>
+		/// Number of requests per page.
+		/// <para/>
+		/// Default: <c>20</c>
+		/// </summary>
+		[JsonPropertyName("limit")]
+		public long? Limit { get; init; } = 20;
+
+		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
+		public void WriteTo(Utf8JsonWriter writer)
+		{
+			writer.WriteStartObject();
+			if (Page is not null)
+			{
+				writer.WritePropertyName("page"u8);
+				writer.WriteNumberValue(Page.Value);
+			}
+			if (Limit is not null)
+			{
+				writer.WritePropertyName("limit"u8);
+				writer.WriteNumberValue(Limit.Value);
+			}
+			writer.WriteEndObject();
+		}
+	}
+
+	public sealed record ManagingDiscountListResponse(
+		[property: JsonPropertyName("discounts")] List<ManagingDiscountListResponseDiscounts> Discounts,
+		[property: JsonPropertyName("currency")] string Currency,
+		[property: JsonPropertyName("page")] long Page,
+		[property: JsonPropertyName("perPage")] long PerPage,
+		[property: JsonPropertyName("hasNextPage")] bool HasNextPage
+	)
+	{
+
+		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+		public static ManagingDiscountListResponse ReadFrom(ReadOnlyMemory<byte> json)
+		{
+			var reader = new Utf8JsonReader(json.Span);
+			reader.Read(); // advance to StartObject
+			return ReadFromReader(ref reader);
+		}
+
+		internal static ManagingDiscountListResponse ReadFromReader(ref Utf8JsonReader reader)
+		{
+			List<ManagingDiscountListResponseDiscounts> v0 = null!;
+			string v1 = null!;
+			long v2 = default;
+			long v3 = default;
+			bool v4 = default;
+			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+			{
+				if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+				if (reader.ValueTextEquals("discounts"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartArray)
+					{
+						var __lst = new List<ManagingDiscountListResponseDiscounts>();
+						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+						{
+							ManagingDiscountListResponseDiscounts __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = ManagingDiscountListResponseDiscounts.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
+							__lst.Add(__item);
+						}
+						v0 = __lst;
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else if (reader.ValueTextEquals("currency"u8))
+				{
+					reader.Read();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				}
+				else if (reader.ValueTextEquals("page"u8))
+				{
+					reader.Read();
+					v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+				}
+				else if (reader.ValueTextEquals("perPage"u8))
+				{
+					reader.Read();
+					v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+				}
+				else if (reader.ValueTextEquals("hasNextPage"u8))
+				{
+					reader.Read();
+					v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
+				}
+				else
+				{
+					reader.Read();
+					reader.Skip();
+				}
+			}
+			return new ManagingDiscountListResponse(v0, v1, v2, v3, v4);
+		}
+	}
+
+public sealed record ManagingDiscountListResponseDiscounts(
+	[property: JsonPropertyName("item_id")] long ItemId,
+	[property: JsonPropertyName("title")] string Title,
+	[property: JsonPropertyName("item_state")] string ItemState,
+	[property: JsonPropertyName("ask_user_id")] long AskUserId,
+	[property: JsonPropertyName("ask_date")] long AskDate,
+	[property: JsonPropertyName("discount_price")] double DiscountPrice,
+	[property: JsonPropertyName("discount_accepted")] bool DiscountAccepted,
+	[property: JsonPropertyName("message")] string Message
+)
+{
+
+	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+	public static ManagingDiscountListResponseDiscounts ReadFrom(ReadOnlyMemory<byte> json)
+	{
+		var reader = new Utf8JsonReader(json.Span);
+		reader.Read(); // advance to StartObject
+		return ReadFromReader(ref reader);
+	}
+
+	internal static ManagingDiscountListResponseDiscounts ReadFromReader(ref Utf8JsonReader reader)
+	{
+		long v0 = default;
+		string v1 = null!;
+		string v2 = null!;
+		long v3 = default;
+		long v4 = default;
+		double v5 = default;
+		bool v6 = default;
+		string v7 = null!;
+		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+		{
+			if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+			if (reader.ValueTextEquals("item_id"u8))
+			{
+				reader.Read();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("title"u8))
+			{
+				reader.Read();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("item_state"u8))
+			{
+				reader.Read();
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("ask_user_id"u8))
+			{
+				reader.Read();
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("ask_date"u8))
+			{
+				reader.Read();
+				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("discount_price"u8))
+			{
+				reader.Read();
+				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadDouble(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("discount_accepted"u8))
+			{
+				reader.Read();
+				v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("message"u8))
+			{
+				reader.Read();
+				v7 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else
+			{
+				reader.Read();
+				reader.Skip();
+			}
+		}
+		return new ManagingDiscountListResponseDiscounts(v0, v1, v2, v3, v4, v5, v6, v7);
+	}
+}
+
+	public sealed record ManagingDiscountReviewBody
+	{
+		/// <summary>
+		/// User ID.
+		/// </summary>
+		[JsonPropertyName("user_id")]
+		public required long? UserId { get; init; }
+		/// <summary>
+		/// Approve/Reject requested discount.
+		/// </summary>
+		[JsonPropertyName("action")]
+		public required Action Action { get; init; }
+		/// <summary>
+		/// Offer a different discount for an amount other than what the user requested. Uses your default currency.
+		/// </summary>
+		[JsonPropertyName("discount_price")]
+		public double? DiscountPrice { get; init; }
+		/// <summary>
+		/// This message will be shown in buyer discount review notification.
+		/// </summary>
+		[JsonPropertyName("message")]
+		public string? Message { get; init; }
+
+		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
+		public void WriteTo(Utf8JsonWriter writer)
+		{
+			writer.WriteStartObject();
+			if (UserId is not null)
+			{
+				writer.WritePropertyName("user_id"u8);
+				writer.WriteNumberValue(UserId.Value);
+			}
+			writer.WritePropertyName("action"u8);
+			writer.WriteStringValue(Action.ToJsonValue());
+			if (DiscountPrice is not null)
+			{
+				writer.WritePropertyName("discount_price"u8);
+				writer.WriteNumberValue(DiscountPrice.Value);
+			}
+			if (Message is not null)
+			{
+				writer.WritePropertyName("message"u8);
+				writer.WriteStringValue(Message);
+			}
+			writer.WriteEndObject();
+		}
+	}
+
+	public sealed record ManagingDiscountReviewResponse(
+		[property: JsonPropertyName("status")] string? Status,
+		[property: JsonPropertyName("message")] string? Message,
+		[property: JsonPropertyName("system_info")] Resp_SystemInfo? SystemInfo
+	)
+	{
+
+		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+		public static ManagingDiscountReviewResponse ReadFrom(ReadOnlyMemory<byte> json)
+		{
+			var reader = new Utf8JsonReader(json.Span);
+			reader.Read(); // advance to StartObject
+			return ReadFromReader(ref reader);
+		}
+
+		internal static ManagingDiscountReviewResponse ReadFromReader(ref Utf8JsonReader reader)
+		{
+			string? v0 = default;
+			string? v1 = default;
+			Resp_SystemInfo? v2 = default;
+			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+			{
+				if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+				if (reader.ValueTextEquals("status"u8))
+				{
+					reader.Read();
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+				}
+				else if (reader.ValueTextEquals("message"u8))
+				{
+					reader.Read();
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+				}
+				else if (reader.ValueTextEquals("system_info"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else
+				{
+					reader.Read();
+					reader.Skip();
+				}
+			}
+			return new ManagingDiscountReviewResponse(v0, v1, v2);
 		}
 	}
 

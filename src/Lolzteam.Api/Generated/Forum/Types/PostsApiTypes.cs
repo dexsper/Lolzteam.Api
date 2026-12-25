@@ -75,6 +75,7 @@ public static class PostsApiTypes
 		[property: JsonPropertyName("posts")] List<Resp_ThreadModel> Posts,
 		[property: JsonPropertyName("thread")] Resp_ThreadModel Thread,
 		[property: JsonPropertyName("posts_total")] long PostsTotal,
+		[property: JsonPropertyName("links")] PostsListResponseLinks Links,
 		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
 	)
 	{
@@ -92,7 +93,8 @@ public static class PostsApiTypes
 			List<Resp_ThreadModel> v0 = null!;
 			Resp_ThreadModel v1 = null!;
 			long v2 = default;
-			Resp_SystemInfo v3 = null!;
+			PostsListResponseLinks v3 = null!;
+			Resp_SystemInfo v4 = null!;
 			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 			{
 				if (reader.TokenType != JsonTokenType.PropertyName) continue;
@@ -140,12 +142,24 @@ public static class PostsApiTypes
 					reader.Read();
 					v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
+				else if (reader.ValueTextEquals("links"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v3 = PostsListResponseLinks.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
 					if (reader.TokenType == JsonTokenType.StartObject)
 					{
-						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+						v4 = Resp_SystemInfo.ReadFromReader(ref reader);
 					}
 					else
 					{
@@ -158,9 +172,51 @@ public static class PostsApiTypes
 					reader.Skip();
 				}
 			}
-			return new PostsListResponse(v0, v1, v2, v3);
+			return new PostsListResponse(v0, v1, v2, v3, v4);
 		}
 	}
+
+public sealed record PostsListResponseLinks(
+	[property: JsonPropertyName("pages")] long Pages,
+	[property: JsonPropertyName("page")] long Page
+)
+{
+
+	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+	public static PostsListResponseLinks ReadFrom(ReadOnlyMemory<byte> json)
+	{
+		var reader = new Utf8JsonReader(json.Span);
+		reader.Read(); // advance to StartObject
+		return ReadFromReader(ref reader);
+	}
+
+	internal static PostsListResponseLinks ReadFromReader(ref Utf8JsonReader reader)
+	{
+		long v0 = default;
+		long v1 = default;
+		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+		{
+			if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+			if (reader.ValueTextEquals("pages"u8))
+			{
+				reader.Read();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("page"u8))
+			{
+				reader.Read();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else
+			{
+				reader.Read();
+				reader.Skip();
+			}
+		}
+		return new PostsListResponseLinks(v0, v1);
+	}
+}
 
 	public sealed record PostsCreateBody
 	{
@@ -473,7 +529,7 @@ public static class PostsApiTypes
 		}
 	}
 
-	public sealed record PostsLikesParams
+	public sealed record PostsReactionsParams
 	{
 		/// <summary>
 		/// Page number of users.
@@ -504,23 +560,23 @@ public static class PostsApiTypes
 		}
 	}
 
-	public sealed record PostsLikesResponse(
-		[property: JsonPropertyName("users")] List<PostsLikesResponseUsers> Users,
+	public sealed record PostsReactionsResponse(
+		[property: JsonPropertyName("users")] List<PostsReactionsResponseUsers> Users,
 		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
 	)
 	{
 
 		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-		public static PostsLikesResponse ReadFrom(ReadOnlyMemory<byte> json)
+		public static PostsReactionsResponse ReadFrom(ReadOnlyMemory<byte> json)
 		{
 			var reader = new Utf8JsonReader(json.Span);
 			reader.Read(); // advance to StartObject
 			return ReadFromReader(ref reader);
 		}
 
-		internal static PostsLikesResponse ReadFromReader(ref Utf8JsonReader reader)
+		internal static PostsReactionsResponse ReadFromReader(ref Utf8JsonReader reader)
 		{
-			List<PostsLikesResponseUsers> v0 = null!;
+			List<PostsReactionsResponseUsers> v0 = null!;
 			Resp_SystemInfo v1 = null!;
 			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 			{
@@ -531,13 +587,13 @@ public static class PostsApiTypes
 					reader.Read();
 					if (reader.TokenType == JsonTokenType.StartArray)
 					{
-						var __lst = new List<PostsLikesResponseUsers>();
+						var __lst = new List<PostsReactionsResponseUsers>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							PostsLikesResponseUsers __item = null!;
+							PostsReactionsResponseUsers __item = null!;
 							if (reader.TokenType == JsonTokenType.StartObject)
 							{
-								__item = PostsLikesResponseUsers.ReadFromReader(ref reader);
+								__item = PostsReactionsResponseUsers.ReadFromReader(ref reader);
 							}
 							else
 							{
@@ -570,25 +626,25 @@ public static class PostsApiTypes
 					reader.Skip();
 				}
 			}
-			return new PostsLikesResponse(v0, v1);
+			return new PostsReactionsResponse(v0, v1);
 		}
 	}
 
-public sealed record PostsLikesResponseUsers(
+public sealed record PostsReactionsResponseUsers(
 	[property: JsonPropertyName("user_id")] long UserId,
 	[property: JsonPropertyName("username")] string Username
 )
 {
 
 	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static PostsLikesResponseUsers ReadFrom(ReadOnlyMemory<byte> json)
+	public static PostsReactionsResponseUsers ReadFrom(ReadOnlyMemory<byte> json)
 	{
 		var reader = new Utf8JsonReader(json.Span);
 		reader.Read(); // advance to StartObject
 		return ReadFromReader(ref reader);
 	}
 
-	internal static PostsLikesResponseUsers ReadFromReader(ref Utf8JsonReader reader)
+	internal static PostsReactionsResponseUsers ReadFromReader(ref Utf8JsonReader reader)
 	{
 		long v0 = default;
 		string v1 = null!;
@@ -612,50 +668,129 @@ public sealed record PostsLikesResponseUsers(
 				reader.Skip();
 			}
 		}
-		return new PostsLikesResponseUsers(v0, v1);
+		return new PostsReactionsResponseUsers(v0, v1);
 	}
 }
 
-	public sealed record PostsLikeResponse(
-		[property: JsonPropertyName("status")] string? Status,
-		[property: JsonPropertyName("message")] string? Message,
-		[property: JsonPropertyName("system_info")] Resp_SystemInfo? SystemInfo
+	public sealed record PostsReactParams
+	{
+		/// <summary>
+		/// Reaction ID.
+		/// </summary>
+		[JsonPropertyName("reaction_id")]
+		public required long? ReactionId { get; init; }
+
+		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
+		public void WriteTo(Utf8JsonWriter writer)
+		{
+			writer.WriteStartObject();
+			if (ReactionId is not null)
+			{
+				writer.WritePropertyName("reaction_id"u8);
+				writer.WriteNumberValue(ReactionId.Value);
+			}
+			writer.WriteEndObject();
+		}
+	}
+
+	public sealed record PostsReactResponse(
+		[property: JsonPropertyName("action")] string Action,
+		[property: JsonPropertyName("reaction_id")] long? ReactionId,
+		[property: JsonPropertyName("reactions")] Dictionary<string, long> Reactions,
+		[property: JsonPropertyName("reaction_users")] List<PostsReactResponseReactionUsers> ReactionUsers,
+		[property: JsonPropertyName("reaction_score")] long ReactionScore,
+		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
 	)
 	{
 
 		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-		public static PostsLikeResponse ReadFrom(ReadOnlyMemory<byte> json)
+		public static PostsReactResponse ReadFrom(ReadOnlyMemory<byte> json)
 		{
 			var reader = new Utf8JsonReader(json.Span);
 			reader.Read(); // advance to StartObject
 			return ReadFromReader(ref reader);
 		}
 
-		internal static PostsLikeResponse ReadFromReader(ref Utf8JsonReader reader)
+		internal static PostsReactResponse ReadFromReader(ref Utf8JsonReader reader)
 		{
-			string? v0 = default;
-			string? v1 = default;
-			Resp_SystemInfo? v2 = default;
+			string v0 = null!;
+			long? v1 = default;
+			Dictionary<string, long> v2 = null!;
+			List<PostsReactResponseReactionUsers> v3 = null!;
+			long v4 = default;
+			Resp_SystemInfo v5 = null!;
 			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 			{
 				if (reader.TokenType != JsonTokenType.PropertyName) continue;
 
-				if (reader.ValueTextEquals("status"u8))
+				if (reader.ValueTextEquals("action"u8))
 				{
 					reader.Read();
-					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 				}
-				else if (reader.ValueTextEquals("message"u8))
+				else if (reader.ValueTextEquals("reaction_id"u8))
 				{
 					reader.Read();
-					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader);
+				}
+				else if (reader.ValueTextEquals("reactions"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						var __dict = new Dictionary<string, long>();
+						while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+						{
+							if (reader.TokenType != JsonTokenType.PropertyName) continue;
+							var __key = reader.GetString()!;
+							reader.Read();
+							var __val = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+							__dict[__key] = __val;
+						}
+						v2 = __dict;
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else if (reader.ValueTextEquals("reaction_users"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartArray)
+					{
+						var __lst = new List<PostsReactResponseReactionUsers>();
+						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+						{
+							PostsReactResponseReactionUsers __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = PostsReactResponseReactionUsers.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
+							__lst.Add(__item);
+						}
+						v3 = __lst;
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else if (reader.ValueTextEquals("reaction_score"u8))
+				{
+					reader.Read();
+					v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
 				else if (reader.ValueTextEquals("system_info"u8))
 				{
 					reader.Read();
 					if (reader.TokenType == JsonTokenType.StartObject)
 					{
-						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
+						v5 = Resp_SystemInfo.ReadFromReader(ref reader);
 					}
 					else
 					{
@@ -668,65 +803,65 @@ public sealed record PostsLikesResponseUsers(
 					reader.Skip();
 				}
 			}
-			return new PostsLikeResponse(v0, v1, v2);
+			return new PostsReactResponse(v0, v1, v2, v3, v4, v5);
 		}
 	}
 
-	public sealed record PostsUnlikeResponse(
-		[property: JsonPropertyName("status")] string? Status,
-		[property: JsonPropertyName("message")] string? Message,
-		[property: JsonPropertyName("system_info")] Resp_SystemInfo? SystemInfo
-	)
+public sealed record PostsReactResponseReactionUsers(
+	[property: JsonPropertyName("user_id")] long UserId,
+	[property: JsonPropertyName("username")] string Username,
+	[property: JsonPropertyName("reaction_id")] long ReactionId,
+	[property: JsonPropertyName("quantity")] long Quantity
+)
+{
+
+	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+	public static PostsReactResponseReactionUsers ReadFrom(ReadOnlyMemory<byte> json)
 	{
-
-		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-		public static PostsUnlikeResponse ReadFrom(ReadOnlyMemory<byte> json)
-		{
-			var reader = new Utf8JsonReader(json.Span);
-			reader.Read(); // advance to StartObject
-			return ReadFromReader(ref reader);
-		}
-
-		internal static PostsUnlikeResponse ReadFromReader(ref Utf8JsonReader reader)
-		{
-			string? v0 = default;
-			string? v1 = default;
-			Resp_SystemInfo? v2 = default;
-			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-			{
-				if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-				if (reader.ValueTextEquals("status"u8))
-				{
-					reader.Read();
-					v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
-				}
-				else if (reader.ValueTextEquals("message"u8))
-				{
-					reader.Read();
-					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
-				}
-				else if (reader.ValueTextEquals("system_info"u8))
-				{
-					reader.Read();
-					if (reader.TokenType == JsonTokenType.StartObject)
-					{
-						v2 = Resp_SystemInfo.ReadFromReader(ref reader);
-					}
-					else
-					{
-						reader.Skip();
-					}
-				}
-				else
-				{
-					reader.Read();
-					reader.Skip();
-				}
-			}
-			return new PostsUnlikeResponse(v0, v1, v2);
-		}
+		var reader = new Utf8JsonReader(json.Span);
+		reader.Read(); // advance to StartObject
+		return ReadFromReader(ref reader);
 	}
+
+	internal static PostsReactResponseReactionUsers ReadFromReader(ref Utf8JsonReader reader)
+	{
+		long v0 = default;
+		string v1 = null!;
+		long v2 = default;
+		long v3 = default;
+		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+		{
+			if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+			if (reader.ValueTextEquals("user_id"u8))
+			{
+				reader.Read();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("username"u8))
+			{
+				reader.Read();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("reaction_id"u8))
+			{
+				reader.Read();
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("quantity"u8))
+			{
+				reader.Read();
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else
+			{
+				reader.Read();
+				reader.Skip();
+			}
+		}
+		return new PostsReactResponseReactionUsers(v0, v1, v2, v3);
+	}
+}
 
 	public sealed record PostsReportReasonsResponse(
 		[property: JsonPropertyName("reasons")] List<string> Reasons,
@@ -1014,7 +1149,7 @@ public sealed record PostsLikesResponseUsers(
 	}
 
 	public sealed record PostsCommentsCreateResponse(
-		[property: JsonPropertyName("comment")] PostsCommentsCreateResponseComment Comment,
+		[property: JsonPropertyName("comments")] List<Resp_PostCommentModel> Comments,
 		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
 	)
 	{
@@ -1029,18 +1164,32 @@ public sealed record PostsLikesResponseUsers(
 
 		internal static PostsCommentsCreateResponse ReadFromReader(ref Utf8JsonReader reader)
 		{
-			PostsCommentsCreateResponseComment v0 = null!;
+			List<Resp_PostCommentModel> v0 = null!;
 			Resp_SystemInfo v1 = null!;
 			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 			{
 				if (reader.TokenType != JsonTokenType.PropertyName) continue;
 
-				if (reader.ValueTextEquals("comment"u8))
+				if (reader.ValueTextEquals("comments"u8))
 				{
 					reader.Read();
-					if (reader.TokenType == JsonTokenType.StartObject)
+					if (reader.TokenType == JsonTokenType.StartArray)
 					{
-						v0 = PostsCommentsCreateResponseComment.ReadFromReader(ref reader);
+						var __lst = new List<Resp_PostCommentModel>();
+						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+						{
+							Resp_PostCommentModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = Resp_PostCommentModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
+							__lst.Add(__item);
+						}
+						v0 = __lst;
 					}
 					else
 					{
@@ -1068,314 +1217,6 @@ public sealed record PostsLikesResponseUsers(
 			return new PostsCommentsCreateResponse(v0, v1);
 		}
 	}
-
-public sealed record PostsCommentsCreateResponseCommentLinks(
-	[property: JsonPropertyName("permalink")] string Permalink,
-	[property: JsonPropertyName("detail")] string Detail,
-	[property: JsonPropertyName("post")] string Post,
-	[property: JsonPropertyName("thread")] string Thread,
-	[property: JsonPropertyName("poster")] string Poster,
-	[property: JsonPropertyName("likes")] string Likes,
-	[property: JsonPropertyName("report")] string Report,
-	[property: JsonPropertyName("poster_avatar")] string PosterAvatar
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static PostsCommentsCreateResponseCommentLinks ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static PostsCommentsCreateResponseCommentLinks ReadFromReader(ref Utf8JsonReader reader)
-	{
-		string v0 = null!;
-		string v1 = null!;
-		string v2 = null!;
-		string v3 = null!;
-		string v4 = null!;
-		string v5 = null!;
-		string v6 = null!;
-		string v7 = null!;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("permalink"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("detail"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post"u8))
-			{
-				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("thread"u8))
-			{
-				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("poster"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("likes"u8))
-			{
-				reader.Read();
-				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("report"u8))
-			{
-				reader.Read();
-				v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("poster_avatar"u8))
-			{
-				reader.Read();
-				v7 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new PostsCommentsCreateResponseCommentLinks(v0, v1, v2, v3, v4, v5, v6, v7);
-	}
-}
-
-public sealed record PostsCommentsCreateResponseCommentPermissions(
-	[property: JsonPropertyName("view")] bool View,
-	[property: JsonPropertyName("edit")] bool Edit,
-	[property: JsonPropertyName("delete")] bool Delete,
-	[property: JsonPropertyName("reply")] bool Reply,
-	[property: JsonPropertyName("like")] bool Like,
-	[property: JsonPropertyName("report")] bool Report
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static PostsCommentsCreateResponseCommentPermissions ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static PostsCommentsCreateResponseCommentPermissions ReadFromReader(ref Utf8JsonReader reader)
-	{
-		bool v0 = default;
-		bool v1 = default;
-		bool v2 = default;
-		bool v3 = default;
-		bool v4 = default;
-		bool v5 = default;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("view"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("edit"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("delete"u8))
-			{
-				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("reply"u8))
-			{
-				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("like"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("report"u8))
-			{
-				reader.Read();
-				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new PostsCommentsCreateResponseCommentPermissions(v0, v1, v2, v3, v4, v5);
-	}
-}
-
-public sealed record PostsCommentsCreateResponseComment(
-	[property: JsonPropertyName("post_comment_id")] long PostCommentId,
-	[property: JsonPropertyName("post_id")] long PostId,
-	[property: JsonPropertyName("thread_id")] long ThreadId,
-	[property: JsonPropertyName("poster_user_id")] long PosterUserId,
-	[property: JsonPropertyName("poster_username")] string PosterUsername,
-	[property: JsonPropertyName("poster_username_html")] string PosterUsernameHtml,
-	[property: JsonPropertyName("post_comment_body")] string PostCommentBody,
-	[property: JsonPropertyName("post_comment_body_html")] string PostCommentBodyHtml,
-	[property: JsonPropertyName("post_comment_body_plain_text")] string PostCommentBodyPlainText,
-	[property: JsonPropertyName("post_comment_like_count")] long PostCommentLikeCount,
-	[property: JsonPropertyName("user_is_ignored")] bool UserIsIgnored,
-	[property: JsonPropertyName("post_comment_is_published")] bool PostCommentIsPublished,
-	[property: JsonPropertyName("post_comment_is_deleted")] bool PostCommentIsDeleted,
-	[property: JsonPropertyName("post_comment_update_date")] long PostCommentUpdateDate,
-	[property: JsonPropertyName("links")] PostsCommentsCreateResponseCommentLinks Links,
-	[property: JsonPropertyName("permissions")] PostsCommentsCreateResponseCommentPermissions Permissions
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static PostsCommentsCreateResponseComment ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static PostsCommentsCreateResponseComment ReadFromReader(ref Utf8JsonReader reader)
-	{
-		long v0 = default;
-		long v1 = default;
-		long v2 = default;
-		long v3 = default;
-		string v4 = null!;
-		string v5 = null!;
-		string v6 = null!;
-		string v7 = null!;
-		string v8 = null!;
-		long v9 = default;
-		bool v10 = default;
-		bool v11 = default;
-		bool v12 = default;
-		long v13 = default;
-		PostsCommentsCreateResponseCommentLinks v14 = null!;
-		PostsCommentsCreateResponseCommentPermissions v15 = null!;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("post_comment_id"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("post_id"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("thread_id"u8))
-			{
-				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("poster_user_id"u8))
-			{
-				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("poster_username"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("poster_username_html"u8))
-			{
-				reader.Read();
-				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post_comment_body"u8))
-			{
-				reader.Read();
-				v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post_comment_body_html"u8))
-			{
-				reader.Read();
-				v7 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post_comment_body_plain_text"u8))
-			{
-				reader.Read();
-				v8 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post_comment_like_count"u8))
-			{
-				reader.Read();
-				v9 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("user_is_ignored"u8))
-			{
-				reader.Read();
-				v10 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("post_comment_is_published"u8))
-			{
-				reader.Read();
-				v11 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("post_comment_is_deleted"u8))
-			{
-				reader.Read();
-				v12 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("post_comment_update_date"u8))
-			{
-				reader.Read();
-				v13 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("links"u8))
-			{
-				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartObject)
-				{
-					v14 = PostsCommentsCreateResponseCommentLinks.ReadFromReader(ref reader);
-				}
-				else
-				{
-					reader.Skip();
-				}
-			}
-			else if (reader.ValueTextEquals("permissions"u8))
-			{
-				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartObject)
-				{
-					v15 = PostsCommentsCreateResponseCommentPermissions.ReadFromReader(ref reader);
-				}
-				else
-				{
-					reader.Skip();
-				}
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new PostsCommentsCreateResponseComment(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-	}
-}
 
 	public sealed record PostsCommentsEditBody
 	{
@@ -1413,7 +1254,7 @@ public sealed record PostsCommentsCreateResponseComment(
 	}
 
 	public sealed record PostsCommentsEditResponse(
-		[property: JsonPropertyName("comment")] PostsCommentsEditResponseComment Comment,
+		[property: JsonPropertyName("comments")] List<Resp_PostCommentModel> Comments,
 		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
 	)
 	{
@@ -1428,18 +1269,32 @@ public sealed record PostsCommentsCreateResponseComment(
 
 		internal static PostsCommentsEditResponse ReadFromReader(ref Utf8JsonReader reader)
 		{
-			PostsCommentsEditResponseComment v0 = null!;
+			List<Resp_PostCommentModel> v0 = null!;
 			Resp_SystemInfo v1 = null!;
 			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 			{
 				if (reader.TokenType != JsonTokenType.PropertyName) continue;
 
-				if (reader.ValueTextEquals("comment"u8))
+				if (reader.ValueTextEquals("comments"u8))
 				{
 					reader.Read();
-					if (reader.TokenType == JsonTokenType.StartObject)
+					if (reader.TokenType == JsonTokenType.StartArray)
 					{
-						v0 = PostsCommentsEditResponseComment.ReadFromReader(ref reader);
+						var __lst = new List<Resp_PostCommentModel>();
+						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+						{
+							Resp_PostCommentModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = Resp_PostCommentModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
+							__lst.Add(__item);
+						}
+						v0 = __lst;
 					}
 					else
 					{
@@ -1467,314 +1322,6 @@ public sealed record PostsCommentsCreateResponseComment(
 			return new PostsCommentsEditResponse(v0, v1);
 		}
 	}
-
-public sealed record PostsCommentsEditResponseCommentLinks(
-	[property: JsonPropertyName("permalink")] string Permalink,
-	[property: JsonPropertyName("detail")] string Detail,
-	[property: JsonPropertyName("post")] string Post,
-	[property: JsonPropertyName("thread")] string Thread,
-	[property: JsonPropertyName("poster")] string Poster,
-	[property: JsonPropertyName("likes")] string Likes,
-	[property: JsonPropertyName("report")] string Report,
-	[property: JsonPropertyName("poster_avatar")] string PosterAvatar
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static PostsCommentsEditResponseCommentLinks ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static PostsCommentsEditResponseCommentLinks ReadFromReader(ref Utf8JsonReader reader)
-	{
-		string v0 = null!;
-		string v1 = null!;
-		string v2 = null!;
-		string v3 = null!;
-		string v4 = null!;
-		string v5 = null!;
-		string v6 = null!;
-		string v7 = null!;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("permalink"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("detail"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post"u8))
-			{
-				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("thread"u8))
-			{
-				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("poster"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("likes"u8))
-			{
-				reader.Read();
-				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("report"u8))
-			{
-				reader.Read();
-				v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("poster_avatar"u8))
-			{
-				reader.Read();
-				v7 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new PostsCommentsEditResponseCommentLinks(v0, v1, v2, v3, v4, v5, v6, v7);
-	}
-}
-
-public sealed record PostsCommentsEditResponseCommentPermissions(
-	[property: JsonPropertyName("view")] bool View,
-	[property: JsonPropertyName("edit")] bool Edit,
-	[property: JsonPropertyName("delete")] bool Delete,
-	[property: JsonPropertyName("reply")] bool Reply,
-	[property: JsonPropertyName("like")] bool Like,
-	[property: JsonPropertyName("report")] bool Report
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static PostsCommentsEditResponseCommentPermissions ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static PostsCommentsEditResponseCommentPermissions ReadFromReader(ref Utf8JsonReader reader)
-	{
-		bool v0 = default;
-		bool v1 = default;
-		bool v2 = default;
-		bool v3 = default;
-		bool v4 = default;
-		bool v5 = default;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("view"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("edit"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("delete"u8))
-			{
-				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("reply"u8))
-			{
-				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("like"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("report"u8))
-			{
-				reader.Read();
-				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new PostsCommentsEditResponseCommentPermissions(v0, v1, v2, v3, v4, v5);
-	}
-}
-
-public sealed record PostsCommentsEditResponseComment(
-	[property: JsonPropertyName("post_comment_id")] long PostCommentId,
-	[property: JsonPropertyName("post_id")] long PostId,
-	[property: JsonPropertyName("thread_id")] long ThreadId,
-	[property: JsonPropertyName("poster_user_id")] long PosterUserId,
-	[property: JsonPropertyName("poster_username")] string PosterUsername,
-	[property: JsonPropertyName("poster_username_html")] string PosterUsernameHtml,
-	[property: JsonPropertyName("post_comment_body")] string PostCommentBody,
-	[property: JsonPropertyName("post_comment_body_html")] string PostCommentBodyHtml,
-	[property: JsonPropertyName("post_comment_body_plain_text")] string PostCommentBodyPlainText,
-	[property: JsonPropertyName("post_comment_like_count")] long PostCommentLikeCount,
-	[property: JsonPropertyName("user_is_ignored")] bool UserIsIgnored,
-	[property: JsonPropertyName("post_comment_is_published")] bool PostCommentIsPublished,
-	[property: JsonPropertyName("post_comment_is_deleted")] bool PostCommentIsDeleted,
-	[property: JsonPropertyName("post_comment_update_date")] long PostCommentUpdateDate,
-	[property: JsonPropertyName("links")] PostsCommentsEditResponseCommentLinks Links,
-	[property: JsonPropertyName("permissions")] PostsCommentsEditResponseCommentPermissions Permissions
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static PostsCommentsEditResponseComment ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static PostsCommentsEditResponseComment ReadFromReader(ref Utf8JsonReader reader)
-	{
-		long v0 = default;
-		long v1 = default;
-		long v2 = default;
-		long v3 = default;
-		string v4 = null!;
-		string v5 = null!;
-		string v6 = null!;
-		string v7 = null!;
-		string v8 = null!;
-		long v9 = default;
-		bool v10 = default;
-		bool v11 = default;
-		bool v12 = default;
-		long v13 = default;
-		PostsCommentsEditResponseCommentLinks v14 = null!;
-		PostsCommentsEditResponseCommentPermissions v15 = null!;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("post_comment_id"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("post_id"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("thread_id"u8))
-			{
-				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("poster_user_id"u8))
-			{
-				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("poster_username"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("poster_username_html"u8))
-			{
-				reader.Read();
-				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post_comment_body"u8))
-			{
-				reader.Read();
-				v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post_comment_body_html"u8))
-			{
-				reader.Read();
-				v7 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post_comment_body_plain_text"u8))
-			{
-				reader.Read();
-				v8 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("post_comment_like_count"u8))
-			{
-				reader.Read();
-				v9 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("user_is_ignored"u8))
-			{
-				reader.Read();
-				v10 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("post_comment_is_published"u8))
-			{
-				reader.Read();
-				v11 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("post_comment_is_deleted"u8))
-			{
-				reader.Read();
-				v12 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("post_comment_update_date"u8))
-			{
-				reader.Read();
-				v13 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("links"u8))
-			{
-				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartObject)
-				{
-					v14 = PostsCommentsEditResponseCommentLinks.ReadFromReader(ref reader);
-				}
-				else
-				{
-					reader.Skip();
-				}
-			}
-			else if (reader.ValueTextEquals("permissions"u8))
-			{
-				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartObject)
-				{
-					v15 = PostsCommentsEditResponseCommentPermissions.ReadFromReader(ref reader);
-				}
-				else
-				{
-					reader.Skip();
-				}
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new PostsCommentsEditResponseComment(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-	}
-}
 
 	public sealed record PostsCommentsDeleteBody
 	{

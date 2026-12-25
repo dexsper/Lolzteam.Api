@@ -34,7 +34,7 @@ public static class ChatboxApiTypes
 	public sealed record ChatboxIndexResponse(
 		[property: JsonPropertyName("rooms")] List<ChatboxIndexResponseRooms> Rooms,
 		[property: JsonPropertyName("ban")] JsonElement Ban,
-		[property: JsonPropertyName("ignore")] List<ChatboxIndexResponseIgnore> Ignore,
+		[property: JsonPropertyName("ignore")] List<Resp_UserModel> Ignore,
 		[property: JsonPropertyName("permissions")] ChatboxIndexResponsePermissions Permissions,
 		[property: JsonPropertyName("commands")] List<string> Commands,
 		[property: JsonPropertyName("roomsOnline")] ChatboxIndexResponseRoomsOnline RoomsOnline,
@@ -54,7 +54,7 @@ public static class ChatboxApiTypes
 		{
 			List<ChatboxIndexResponseRooms> v0 = null!;
 			JsonElement v1 = default;
-			List<ChatboxIndexResponseIgnore> v2 = null!;
+			List<Resp_UserModel> v2 = null!;
 			ChatboxIndexResponsePermissions v3 = null!;
 			List<string> v4 = null!;
 			ChatboxIndexResponseRoomsOnline v5 = null!;
@@ -99,13 +99,13 @@ public static class ChatboxApiTypes
 					reader.Read();
 					if (reader.TokenType == JsonTokenType.StartArray)
 					{
-						var __lst = new List<ChatboxIndexResponseIgnore>();
+						var __lst = new List<Resp_UserModel>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							ChatboxIndexResponseIgnore __item = null!;
+							Resp_UserModel __item = null!;
 							if (reader.TokenType == JsonTokenType.StartObject)
 							{
-								__item = ChatboxIndexResponseIgnore.ReadFromReader(ref reader);
+								__item = Resp_UserModel.ReadFromReader(ref reader);
 							}
 							else
 							{
@@ -251,586 +251,6 @@ public sealed record ChatboxIndexResponseRooms(
 			}
 		}
 		return new ChatboxIndexResponseRooms(v0, v1, v2, v3, v4, v5);
-	}
-}
-
-public sealed record ChatboxIndexResponseIgnoreCustomFields(
-	[property: JsonPropertyName("_4")] JsonElement _4,
-	[property: JsonPropertyName("scamURL")] JsonElement ScamURL,
-	[property: JsonPropertyName("favoritePorn")] JsonElement FavoritePorn,
-	[property: JsonPropertyName("favoriteVape")] JsonElement FavoriteVape,
-	[property: JsonPropertyName("favoriteAnime")] JsonElement FavoriteAnime,
-	[property: JsonPropertyName("lztLikesZeroing")] JsonElement LztLikesZeroing,
-	[property: JsonPropertyName("lztLikesIncreasing")] JsonElement LztLikesIncreasing,
-	[property: JsonPropertyName("lztSympathyZeroing")] JsonElement LztSympathyZeroing,
-	[property: JsonPropertyName("lztSympathyIncreasing")] JsonElement LztSympathyIncreasing,
-	[property: JsonPropertyName("telegram")] JsonElement Telegram,
-	[property: JsonPropertyName("vk")] JsonElement Vk,
-	[property: JsonPropertyName("discord")] JsonElement Discord,
-	[property: JsonPropertyName("steam")] JsonElement Steam,
-	[property: JsonPropertyName("matrix")] JsonElement Matrix,
-	[property: JsonPropertyName("jabber")] JsonElement Jabber,
-	[property: JsonPropertyName("github")] JsonElement Github
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static ChatboxIndexResponseIgnoreCustomFields ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static ChatboxIndexResponseIgnoreCustomFields ReadFromReader(ref Utf8JsonReader reader)
-	{
-		JsonElement v0 = default;
-		JsonElement v1 = default;
-		JsonElement v2 = default;
-		JsonElement v3 = default;
-		JsonElement v4 = default;
-		JsonElement v5 = default;
-		JsonElement v6 = default;
-		JsonElement v7 = default;
-		JsonElement v8 = default;
-		JsonElement v9 = default;
-		JsonElement v10 = default;
-		JsonElement v11 = default;
-		JsonElement v12 = default;
-		JsonElement v13 = default;
-		JsonElement v14 = default;
-		JsonElement v15 = default;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("_4"u8))
-			{
-				reader.Read();
-				v0 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("scamURL"u8))
-			{
-				reader.Read();
-				v1 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("favoritePorn"u8))
-			{
-				reader.Read();
-				v2 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("favoriteVape"u8))
-			{
-				reader.Read();
-				v3 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("favoriteAnime"u8))
-			{
-				reader.Read();
-				v4 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("lztLikesZeroing"u8))
-			{
-				reader.Read();
-				v5 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("lztLikesIncreasing"u8))
-			{
-				reader.Read();
-				v6 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("lztSympathyZeroing"u8))
-			{
-				reader.Read();
-				v7 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("lztSympathyIncreasing"u8))
-			{
-				reader.Read();
-				v8 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("telegram"u8))
-			{
-				reader.Read();
-				v9 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("vk"u8))
-			{
-				reader.Read();
-				v10 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("discord"u8))
-			{
-				reader.Read();
-				v11 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("steam"u8))
-			{
-				reader.Read();
-				v12 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("matrix"u8))
-			{
-				reader.Read();
-				v13 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("jabber"u8))
-			{
-				reader.Read();
-				v14 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("github"u8))
-			{
-				reader.Read();
-				v15 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new ChatboxIndexResponseIgnoreCustomFields(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15);
-	}
-}
-
-public sealed record ChatboxIndexResponseIgnoreRenderedAvatars(
-	[property: JsonPropertyName("l")] string L,
-	[property: JsonPropertyName("m")] string M,
-	[property: JsonPropertyName("s")] string S
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static ChatboxIndexResponseIgnoreRenderedAvatars ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static ChatboxIndexResponseIgnoreRenderedAvatars ReadFromReader(ref Utf8JsonReader reader)
-	{
-		string v0 = null!;
-		string v1 = null!;
-		string v2 = null!;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("l"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("m"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("s"u8))
-			{
-				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new ChatboxIndexResponseIgnoreRenderedAvatars(v0, v1, v2);
-	}
-}
-
-public sealed record ChatboxIndexResponseIgnoreRendered(
-	[property: JsonPropertyName("username")] string Username,
-	[property: JsonPropertyName("avatars")] ChatboxIndexResponseIgnoreRenderedAvatars Avatars,
-	[property: JsonPropertyName("backgrounds")] List<JsonElement> Backgrounds,
-	[property: JsonPropertyName("link")] string Link,
-	[property: JsonPropertyName("status")] string Status
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static ChatboxIndexResponseIgnoreRendered ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static ChatboxIndexResponseIgnoreRendered ReadFromReader(ref Utf8JsonReader reader)
-	{
-		string v0 = null!;
-		ChatboxIndexResponseIgnoreRenderedAvatars v1 = null!;
-		List<JsonElement> v2 = null!;
-		string v3 = null!;
-		string v4 = null!;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("username"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("avatars"u8))
-			{
-				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartObject)
-				{
-					v1 = ChatboxIndexResponseIgnoreRenderedAvatars.ReadFromReader(ref reader);
-				}
-				else
-				{
-					reader.Skip();
-				}
-			}
-			else if (reader.ValueTextEquals("backgrounds"u8))
-			{
-				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartArray)
-				{
-					var __lst = new List<JsonElement>();
-					while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
-					{
-						var __item = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-						__lst.Add(__item);
-					}
-					v2 = __lst;
-				}
-				else
-				{
-					reader.Skip();
-				}
-			}
-			else if (reader.ValueTextEquals("link"u8))
-			{
-				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("status"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new ChatboxIndexResponseIgnoreRendered(v0, v1, v2, v3, v4);
-	}
-}
-
-public sealed record ChatboxIndexResponseIgnore(
-	[property: JsonPropertyName("can_edit")] bool CanEdit,
-	[property: JsonPropertyName("can_follow")] bool CanFollow,
-	[property: JsonPropertyName("can_ignore")] bool CanIgnore,
-	[property: JsonPropertyName("can_post_profile")] bool CanPostProfile,
-	[property: JsonPropertyName("can_view_profile")] bool CanViewProfile,
-	[property: JsonPropertyName("can_view_profile_posts")] bool CanViewProfilePosts,
-	[property: JsonPropertyName("can_warn")] bool CanWarn,
-	[property: JsonPropertyName("contest_count")] long ContestCount,
-	[property: JsonPropertyName("conv_auto_reply_message")] string ConvAutoReplyMessage,
-	[property: JsonPropertyName("conv_welcome_message")] string ConvWelcomeMessage,
-	[property: JsonPropertyName("convertedDeposit")] long ConvertedDeposit,
-	[property: JsonPropertyName("custom_fields")] ChatboxIndexResponseIgnoreCustomFields CustomFields,
-	[property: JsonPropertyName("deposit")] long Deposit,
-	[property: JsonPropertyName("display_banner_id")] long DisplayBannerId,
-	[property: JsonPropertyName("display_icon_group_id")] long DisplayIconGroupId,
-	[property: JsonPropertyName("gender")] string Gender,
-	[property: JsonPropertyName("homepage")] string Homepage,
-	[property: JsonPropertyName("is_admin")] bool IsAdmin,
-	[property: JsonPropertyName("is_banned")] bool IsBanned,
-	[property: JsonPropertyName("is_followed")] bool IsFollowed,
-	[property: JsonPropertyName("is_ignored")] bool IsIgnored,
-	[property: JsonPropertyName("is_moderator")] bool IsModerator,
-	[property: JsonPropertyName("is_staff")] bool IsStaff,
-	[property: JsonPropertyName("last_activity")] long LastActivity,
-	[property: JsonPropertyName("like2_count")] long Like2Count,
-	[property: JsonPropertyName("like_count")] long LikeCount,
-	[property: JsonPropertyName("location")] string Location,
-	[property: JsonPropertyName("message_count")] long MessageCount,
-	[property: JsonPropertyName("occupation")] string Occupation,
-	[property: JsonPropertyName("register_date")] long RegisterDate,
-	[property: JsonPropertyName("rendered")] ChatboxIndexResponseIgnoreRendered Rendered,
-	[property: JsonPropertyName("short_link")] JsonElement ShortLink,
-	[property: JsonPropertyName("trophy_points")] long TrophyPoints,
-	[property: JsonPropertyName("user_id")] long UserId,
-	[property: JsonPropertyName("user_title")] string UserTitle,
-	[property: JsonPropertyName("username")] string Username,
-	[property: JsonPropertyName("view_url")] string ViewUrl,
-	[property: JsonPropertyName("warning_points")] long WarningPoints
-)
-{
-
-	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static ChatboxIndexResponseIgnore ReadFrom(ReadOnlyMemory<byte> json)
-	{
-		var reader = new Utf8JsonReader(json.Span);
-		reader.Read(); // advance to StartObject
-		return ReadFromReader(ref reader);
-	}
-
-	internal static ChatboxIndexResponseIgnore ReadFromReader(ref Utf8JsonReader reader)
-	{
-		bool v0 = default;
-		bool v1 = default;
-		bool v2 = default;
-		bool v3 = default;
-		bool v4 = default;
-		bool v5 = default;
-		bool v6 = default;
-		long v7 = default;
-		string v8 = null!;
-		string v9 = null!;
-		long v10 = default;
-		ChatboxIndexResponseIgnoreCustomFields v11 = null!;
-		long v12 = default;
-		long v13 = default;
-		long v14 = default;
-		string v15 = null!;
-		string v16 = null!;
-		bool v17 = default;
-		bool v18 = default;
-		bool v19 = default;
-		bool v20 = default;
-		bool v21 = default;
-		bool v22 = default;
-		long v23 = default;
-		long v24 = default;
-		long v25 = default;
-		string v26 = null!;
-		long v27 = default;
-		string v28 = null!;
-		long v29 = default;
-		ChatboxIndexResponseIgnoreRendered v30 = null!;
-		JsonElement v31 = default;
-		long v32 = default;
-		long v33 = default;
-		string v34 = null!;
-		string v35 = null!;
-		string v36 = null!;
-		long v37 = default;
-		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
-		{
-			if (reader.TokenType != JsonTokenType.PropertyName) continue;
-
-			if (reader.ValueTextEquals("can_edit"u8))
-			{
-				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("can_follow"u8))
-			{
-				reader.Read();
-				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("can_ignore"u8))
-			{
-				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("can_post_profile"u8))
-			{
-				reader.Read();
-				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("can_view_profile"u8))
-			{
-				reader.Read();
-				v4 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("can_view_profile_posts"u8))
-			{
-				reader.Read();
-				v5 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("can_warn"u8))
-			{
-				reader.Read();
-				v6 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("contest_count"u8))
-			{
-				reader.Read();
-				v7 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("conv_auto_reply_message"u8))
-			{
-				reader.Read();
-				v8 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("conv_welcome_message"u8))
-			{
-				reader.Read();
-				v9 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("convertedDeposit"u8))
-			{
-				reader.Read();
-				v10 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("custom_fields"u8))
-			{
-				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartObject)
-				{
-					v11 = ChatboxIndexResponseIgnoreCustomFields.ReadFromReader(ref reader);
-				}
-				else
-				{
-					reader.Skip();
-				}
-			}
-			else if (reader.ValueTextEquals("deposit"u8))
-			{
-				reader.Read();
-				v12 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("display_banner_id"u8))
-			{
-				reader.Read();
-				v13 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("display_icon_group_id"u8))
-			{
-				reader.Read();
-				v14 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("gender"u8))
-			{
-				reader.Read();
-				v15 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("homepage"u8))
-			{
-				reader.Read();
-				v16 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("is_admin"u8))
-			{
-				reader.Read();
-				v17 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("is_banned"u8))
-			{
-				reader.Read();
-				v18 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("is_followed"u8))
-			{
-				reader.Read();
-				v19 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("is_ignored"u8))
-			{
-				reader.Read();
-				v20 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("is_moderator"u8))
-			{
-				reader.Read();
-				v21 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("is_staff"u8))
-			{
-				reader.Read();
-				v22 = Lolzteam.Api.Runtime.JsonScalarReader.ReadBoolean(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("last_activity"u8))
-			{
-				reader.Read();
-				v23 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("like2_count"u8))
-			{
-				reader.Read();
-				v24 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("like_count"u8))
-			{
-				reader.Read();
-				v25 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("location"u8))
-			{
-				reader.Read();
-				v26 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("message_count"u8))
-			{
-				reader.Read();
-				v27 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("occupation"u8))
-			{
-				reader.Read();
-				v28 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("register_date"u8))
-			{
-				reader.Read();
-				v29 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("rendered"u8))
-			{
-				reader.Read();
-				if (reader.TokenType == JsonTokenType.StartObject)
-				{
-					v30 = ChatboxIndexResponseIgnoreRendered.ReadFromReader(ref reader);
-				}
-				else
-				{
-					reader.Skip();
-				}
-			}
-			else if (reader.ValueTextEquals("short_link"u8))
-			{
-				reader.Read();
-				v31 = JsonDocument.ParseValue(ref reader).RootElement.Clone();
-			}
-			else if (reader.ValueTextEquals("trophy_points"u8))
-			{
-				reader.Read();
-				v32 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("user_id"u8))
-			{
-				reader.Read();
-				v33 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else if (reader.ValueTextEquals("user_title"u8))
-			{
-				reader.Read();
-				v34 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("username"u8))
-			{
-				reader.Read();
-				v35 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("view_url"u8))
-			{
-				reader.Read();
-				v36 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
-			}
-			else if (reader.ValueTextEquals("warning_points"u8))
-			{
-				reader.Read();
-				v37 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
-			}
-			else
-			{
-				reader.Read();
-				reader.Skip();
-			}
-		}
-		return new ChatboxIndexResponseIgnore(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37);
 	}
 }
 
@@ -1159,11 +579,6 @@ public sealed record ChatboxIndexResponseRoomsOnline(
 	public sealed record ChatboxEditMessageBody
 	{
 		/// <summary>
-		/// Message id.
-		/// </summary>
-		[JsonPropertyName("message_id")]
-		public required long? MessageId { get; init; }
-		/// <summary>
 		/// New content of the chat message.
 		/// </summary>
 		[JsonPropertyName("message")]
@@ -1173,11 +588,6 @@ public sealed record ChatboxIndexResponseRoomsOnline(
 		public void WriteTo(Utf8JsonWriter writer)
 		{
 			writer.WriteStartObject();
-			if (MessageId is not null)
-			{
-				writer.WritePropertyName("message_id"u8);
-				writer.WriteNumberValue(MessageId.Value);
-			}
 			writer.WritePropertyName("message"u8);
 			writer.WriteStringValue(Message);
 			writer.WriteEndObject();
@@ -1237,27 +647,6 @@ public sealed record ChatboxIndexResponseRoomsOnline(
 				}
 			}
 			return new ChatboxEditMessageResponse(v0, v1);
-		}
-	}
-
-	public sealed record ChatboxDeleteMessageBody
-	{
-		/// <summary>
-		/// Message id.
-		/// </summary>
-		[JsonPropertyName("message_id")]
-		public required long? MessageId { get; init; }
-
-		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
-		public void WriteTo(Utf8JsonWriter writer)
-		{
-			writer.WriteStartObject();
-			if (MessageId is not null)
-			{
-				writer.WritePropertyName("message_id"u8);
-				writer.WriteNumberValue(MessageId.Value);
-			}
-			writer.WriteEndObject();
 		}
 	}
 
@@ -1769,27 +1158,6 @@ public sealed record ChatboxOnlineResponseUsers(
 	}
 }
 
-	public sealed record ChatboxReportReasonsParams
-	{
-		/// <summary>
-		/// Message id.
-		/// </summary>
-		[JsonPropertyName("message_id")]
-		public required long? MessageId { get; init; }
-
-		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
-		public void WriteTo(Utf8JsonWriter writer)
-		{
-			writer.WriteStartObject();
-			if (MessageId is not null)
-			{
-				writer.WritePropertyName("message_id"u8);
-				writer.WriteNumberValue(MessageId.Value);
-			}
-			writer.WriteEndObject();
-		}
-	}
-
 	public sealed record ChatboxReportReasonsResponse(
 		[property: JsonPropertyName("reasons")] List<string> Reasons,
 		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
@@ -1855,11 +1223,6 @@ public sealed record ChatboxOnlineResponseUsers(
 	public sealed record ChatboxReportBody
 	{
 		/// <summary>
-		/// Message id.
-		/// </summary>
-		[JsonPropertyName("message_id")]
-		public required long? MessageId { get; init; }
-		/// <summary>
 		/// Report reason.
 		/// </summary>
 		[JsonPropertyName("reason")]
@@ -1869,11 +1232,6 @@ public sealed record ChatboxOnlineResponseUsers(
 		public void WriteTo(Utf8JsonWriter writer)
 		{
 			writer.WriteStartObject();
-			if (MessageId is not null)
-			{
-				writer.WritePropertyName("message_id"u8);
-				writer.WriteNumberValue(MessageId.Value);
-			}
 			writer.WritePropertyName("reason"u8);
 			writer.WriteStringValue(Reason);
 			writer.WriteEndObject();

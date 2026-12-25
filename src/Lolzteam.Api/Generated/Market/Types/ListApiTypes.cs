@@ -23,10 +23,10 @@ public static class ListApiTypes
 		[JsonPropertyName("category_id")]
 		public CategoryId? CategoryId { get; init; }
 		/// <summary>
-		/// The number of the page to display results from.
+		/// Next page cursor.
 		/// </summary>
-		[JsonPropertyName("page")]
-		public long? Page { get; init; }
+		[JsonPropertyName("after")]
+		public string? After { get; init; }
 		/// <summary>
 		/// Account status.
 		/// </summary>
@@ -157,10 +157,10 @@ public static class ListApiTypes
 				writer.WritePropertyName("category_id"u8);
 				writer.WriteNumberValue((long)CategoryId.Value);
 			}
-			if (Page is not null)
+			if (After is not null)
 			{
-				writer.WritePropertyName("page"u8);
-				writer.WriteNumberValue(Page.Value);
+				writer.WritePropertyName("after"u8);
+				writer.WriteStringValue(After);
 			}
 			if (Show is not null)
 			{
@@ -674,10 +674,10 @@ public sealed record ListUserResponseUser(
 		[JsonPropertyName("category_id")]
 		public CategoryId? CategoryId { get; init; }
 		/// <summary>
-		/// The number of the page to display results from.
+		/// Next page cursor.
 		/// </summary>
-		[JsonPropertyName("page")]
-		public long? Page { get; init; }
+		[JsonPropertyName("after")]
+		public string? After { get; init; }
 		/// <summary>
 		/// Account status.
 		/// </summary>
@@ -753,10 +753,10 @@ public sealed record ListUserResponseUser(
 				writer.WritePropertyName("category_id"u8);
 				writer.WriteNumberValue((long)CategoryId.Value);
 			}
-			if (Page is not null)
+			if (After is not null)
 			{
-				writer.WritePropertyName("page"u8);
-				writer.WriteNumberValue(Page.Value);
+				writer.WritePropertyName("after"u8);
+				writer.WriteStringValue(After);
 			}
 			if (Show is not null)
 			{
@@ -1921,11 +1921,6 @@ public sealed record ListStatesResponseUserItemStates(
 		[JsonPropertyName("category_id")]
 		public CategoryId? CategoryId { get; init; }
 		/// <summary>
-		/// The number of the page to display results from.
-		/// </summary>
-		[JsonPropertyName("page")]
-		public long? Page { get; init; }
-		/// <summary>
 		/// Account status.
 		/// </summary>
 		[JsonPropertyName("show")]
@@ -2054,11 +2049,6 @@ public sealed record ListStatesResponseUserItemStates(
 			{
 				writer.WritePropertyName("category_id"u8);
 				writer.WriteNumberValue((long)CategoryId.Value);
-			}
-			if (Page is not null)
-			{
-				writer.WritePropertyName("page"u8);
-				writer.WriteNumberValue(Page.Value);
 			}
 			if (Show is not null)
 			{
@@ -2189,10 +2179,10 @@ public sealed record ListStatesResponseUserItemStates(
 	public sealed record ListFavoritesParams
 	{
 		/// <summary>
-		/// The number of the page to display results from.
+		/// Next page cursor.
 		/// </summary>
-		[JsonPropertyName("page")]
-		public long? Page { get; init; }
+		[JsonPropertyName("after")]
+		public string? After { get; init; }
 		/// <summary>
 		/// Account status.
 		/// </summary>
@@ -2253,10 +2243,10 @@ public sealed record ListStatesResponseUserItemStates(
 		public void WriteTo(Utf8JsonWriter writer)
 		{
 			writer.WriteStartObject();
-			if (Page is not null)
+			if (After is not null)
 			{
-				writer.WritePropertyName("page"u8);
-				writer.WriteNumberValue(Page.Value);
+				writer.WritePropertyName("after"u8);
+				writer.WriteStringValue(After);
 			}
 			if (Show is not null)
 			{
@@ -2470,10 +2460,10 @@ public sealed record ListStatesResponseUserItemStates(
 	public sealed record ListViewedParams
 	{
 		/// <summary>
-		/// The number of the page to display results from.
+		/// Next page cursor.
 		/// </summary>
-		[JsonPropertyName("page")]
-		public long? Page { get; init; }
+		[JsonPropertyName("after")]
+		public string? After { get; init; }
 		/// <summary>
 		/// Account status.
 		/// </summary>
@@ -2534,10 +2524,10 @@ public sealed record ListStatesResponseUserItemStates(
 		public void WriteTo(Utf8JsonWriter writer)
 		{
 			writer.WriteStartObject();
-			if (Page is not null)
+			if (After is not null)
 			{
-				writer.WritePropertyName("page"u8);
-				writer.WriteNumberValue(Page.Value);
+				writer.WritePropertyName("after"u8);
+				writer.WriteStringValue(After);
 			}
 			if (Show is not null)
 			{

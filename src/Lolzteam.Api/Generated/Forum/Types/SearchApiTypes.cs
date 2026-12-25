@@ -422,7 +422,8 @@ public sealed record SearchAllResponseLinks(
 public sealed record SearchThreadsResponseLinks(
 	[property: JsonPropertyName("pages")] long Pages,
 	[property: JsonPropertyName("page")] long Page,
-	[property: JsonPropertyName("next")] string Next
+	[property: JsonPropertyName("next")] string? Next,
+	[property: JsonPropertyName("before")] long Before
 )
 {
 
@@ -438,7 +439,8 @@ public sealed record SearchThreadsResponseLinks(
 	{
 		long v0 = default;
 		long v1 = default;
-		string v2 = null!;
+		string? v2 = default;
+		long v3 = default;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
 			if (reader.TokenType != JsonTokenType.PropertyName) continue;
@@ -456,7 +458,12 @@ public sealed record SearchThreadsResponseLinks(
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+			}
+			else if (reader.ValueTextEquals("before"u8))
+			{
+				reader.Read();
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else
 			{
@@ -464,7 +471,7 @@ public sealed record SearchThreadsResponseLinks(
 				reader.Skip();
 			}
 		}
-		return new SearchThreadsResponseLinks(v0, v1, v2);
+		return new SearchThreadsResponseLinks(v0, v1, v2, v3);
 	}
 }
 
@@ -642,7 +649,8 @@ public sealed record SearchThreadsResponseLinks(
 public sealed record SearchPostsResponseLinks(
 	[property: JsonPropertyName("pages")] long Pages,
 	[property: JsonPropertyName("page")] long Page,
-	[property: JsonPropertyName("next")] string Next
+	[property: JsonPropertyName("next")] string? Next,
+	[property: JsonPropertyName("before")] long Before
 )
 {
 
@@ -658,7 +666,8 @@ public sealed record SearchPostsResponseLinks(
 	{
 		long v0 = default;
 		long v1 = default;
-		string v2 = null!;
+		string? v2 = default;
+		long v3 = default;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
 			if (reader.TokenType != JsonTokenType.PropertyName) continue;
@@ -676,7 +685,12 @@ public sealed record SearchPostsResponseLinks(
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+			}
+			else if (reader.ValueTextEquals("before"u8))
+			{
+				reader.Read();
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else
 			{
@@ -684,7 +698,7 @@ public sealed record SearchPostsResponseLinks(
 				reader.Skip();
 			}
 		}
-		return new SearchPostsResponseLinks(v0, v1, v2);
+		return new SearchPostsResponseLinks(v0, v1, v2, v3);
 	}
 }
 
@@ -926,7 +940,8 @@ public sealed record SearchPostsResponseLinks(
 public sealed record SearchProfilePostsResponseLinks(
 	[property: JsonPropertyName("pages")] long Pages,
 	[property: JsonPropertyName("page")] long Page,
-	[property: JsonPropertyName("next")] string Next
+	[property: JsonPropertyName("next")] string? Next,
+	[property: JsonPropertyName("before")] long Before
 )
 {
 
@@ -942,7 +957,8 @@ public sealed record SearchProfilePostsResponseLinks(
 	{
 		long v0 = default;
 		long v1 = default;
-		string v2 = null!;
+		string? v2 = default;
+		long v3 = default;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
 			if (reader.TokenType != JsonTokenType.PropertyName) continue;
@@ -960,7 +976,12 @@ public sealed record SearchProfilePostsResponseLinks(
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+			}
+			else if (reader.ValueTextEquals("before"u8))
+			{
+				reader.Read();
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else
 			{
@@ -968,7 +989,7 @@ public sealed record SearchProfilePostsResponseLinks(
 				reader.Skip();
 			}
 		}
-		return new SearchProfilePostsResponseLinks(v0, v1, v2);
+		return new SearchProfilePostsResponseLinks(v0, v1, v2, v3);
 	}
 }
 
@@ -1114,7 +1135,8 @@ public sealed record SearchProfilePostsResponseLinks(
 public sealed record SearchTaggedResponseLinks(
 	[property: JsonPropertyName("pages")] long Pages,
 	[property: JsonPropertyName("page")] long Page,
-	[property: JsonPropertyName("next")] string Next
+	[property: JsonPropertyName("next")] string? Next,
+	[property: JsonPropertyName("before")] long Before
 )
 {
 
@@ -1130,7 +1152,8 @@ public sealed record SearchTaggedResponseLinks(
 	{
 		long v0 = default;
 		long v1 = default;
-		string v2 = null!;
+		string? v2 = default;
+		long v3 = default;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
 			if (reader.TokenType != JsonTokenType.PropertyName) continue;
@@ -1148,7 +1171,12 @@ public sealed record SearchTaggedResponseLinks(
 			else if (reader.ValueTextEquals("next"u8))
 			{
 				reader.Read();
-				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader);
+			}
+			else if (reader.ValueTextEquals("before"u8))
+			{
+				reader.Read();
+				v3 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 			}
 			else
 			{
@@ -1156,7 +1184,7 @@ public sealed record SearchTaggedResponseLinks(
 				reader.Skip();
 			}
 		}
-		return new SearchTaggedResponseLinks(v0, v1, v2);
+		return new SearchTaggedResponseLinks(v0, v1, v2, v3);
 	}
 }
 
@@ -1192,9 +1220,10 @@ public sealed record SearchTaggedResponseLinks(
 	}
 
 	public sealed record SearchResultsResponse(
-		[property: JsonPropertyName("data")] List<Resp_ThreadModel> Data,
+		[property: JsonPropertyName("data")] List<JsonElement> Data,
 		[property: JsonPropertyName("data_total")] long DataTotal,
-		[property: JsonPropertyName("search_tags")] SearchResultsResponseSearchTags SearchTags,
+		[property: JsonPropertyName("users")] List<Resp_UserModel>? Users,
+		[property: JsonPropertyName("links")] SearchResultsResponseLinks? Links,
 		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
 	)
 	{
@@ -1209,10 +1238,11 @@ public sealed record SearchTaggedResponseLinks(
 
 		internal static SearchResultsResponse ReadFromReader(ref Utf8JsonReader reader)
 		{
-			List<Resp_ThreadModel> v0 = null!;
+			List<JsonElement> v0 = null!;
 			long v1 = default;
-			SearchResultsResponseSearchTags v2 = null!;
-			Resp_SystemInfo v3 = null!;
+			List<Resp_UserModel>? v2 = default;
+			SearchResultsResponseLinks? v3 = default;
+			Resp_SystemInfo v4 = null!;
 			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 			{
 				if (reader.TokenType != JsonTokenType.PropertyName) continue;
@@ -1222,18 +1252,10 @@ public sealed record SearchTaggedResponseLinks(
 					reader.Read();
 					if (reader.TokenType == JsonTokenType.StartArray)
 					{
-						var __lst = new List<Resp_ThreadModel>();
+						var __lst = new List<JsonElement>();
 						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
 						{
-							Resp_ThreadModel __item = null!;
-							if (reader.TokenType == JsonTokenType.StartObject)
-							{
-								__item = Resp_ThreadModel.ReadFromReader(ref reader);
-							}
-							else
-							{
-								reader.Skip();
-							}
+							var __item = JsonDocument.ParseValue(ref reader).RootElement.Clone();
 							__lst.Add(__item);
 						}
 						v0 = __lst;
@@ -1248,12 +1270,38 @@ public sealed record SearchTaggedResponseLinks(
 					reader.Read();
 					v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
 				}
-				else if (reader.ValueTextEquals("search_tags"u8))
+				else if (reader.ValueTextEquals("users"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartArray)
+					{
+						var __lst = new List<Resp_UserModel>();
+						while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+						{
+							Resp_UserModel __item = null!;
+							if (reader.TokenType == JsonTokenType.StartObject)
+							{
+								__item = Resp_UserModel.ReadFromReader(ref reader);
+							}
+							else
+							{
+								reader.Skip();
+							}
+							__lst.Add(__item);
+						}
+						v2 = __lst;
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else if (reader.ValueTextEquals("links"u8))
 				{
 					reader.Read();
 					if (reader.TokenType == JsonTokenType.StartObject)
 					{
-						v2 = SearchResultsResponseSearchTags.ReadFromReader(ref reader);
+						v3 = SearchResultsResponseLinks.ReadFromReader(ref reader);
 					}
 					else
 					{
@@ -1265,7 +1313,7 @@ public sealed record SearchTaggedResponseLinks(
 					reader.Read();
 					if (reader.TokenType == JsonTokenType.StartObject)
 					{
-						v3 = Resp_SystemInfo.ReadFromReader(ref reader);
+						v4 = Resp_SystemInfo.ReadFromReader(ref reader);
 					}
 					else
 					{
@@ -1278,34 +1326,48 @@ public sealed record SearchTaggedResponseLinks(
 					reader.Skip();
 				}
 			}
-			return new SearchResultsResponse(v0, v1, v2, v3);
+			return new SearchResultsResponse(v0, v1, v2, v3, v4);
 		}
 	}
 
-public sealed record SearchResultsResponseSearchTags(
-	[property: JsonPropertyName("160179")] string _160179
+public sealed record SearchResultsResponseLinks(
+	[property: JsonPropertyName("pages")] long Pages,
+	[property: JsonPropertyName("page")] long Page,
+	[property: JsonPropertyName("next")] string Next
 )
 {
 
 	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
-	public static SearchResultsResponseSearchTags ReadFrom(ReadOnlyMemory<byte> json)
+	public static SearchResultsResponseLinks ReadFrom(ReadOnlyMemory<byte> json)
 	{
 		var reader = new Utf8JsonReader(json.Span);
 		reader.Read(); // advance to StartObject
 		return ReadFromReader(ref reader);
 	}
 
-	internal static SearchResultsResponseSearchTags ReadFromReader(ref Utf8JsonReader reader)
+	internal static SearchResultsResponseLinks ReadFromReader(ref Utf8JsonReader reader)
 	{
-		string v0 = null!;
+		long v0 = default;
+		long v1 = default;
+		string v2 = null!;
 		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
 		{
 			if (reader.TokenType != JsonTokenType.PropertyName) continue;
 
-			if (reader.ValueTextEquals("160179"u8))
+			if (reader.ValueTextEquals("pages"u8))
 			{
 				reader.Read();
-				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("page"u8))
+			{
+				reader.Read();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("next"u8))
+			{
+				reader.Read();
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
 			}
 			else
 			{
@@ -1313,7 +1375,7 @@ public sealed record SearchResultsResponseSearchTags(
 				reader.Skip();
 			}
 		}
-		return new SearchResultsResponseSearchTags(v0);
+		return new SearchResultsResponseLinks(v0, v1, v2);
 	}
 }
 

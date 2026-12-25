@@ -247,7 +247,7 @@ public sealed class SerializationTests
     {
         var @params = new CategoryApiTypes.CategorySteamParams
         {
-            Page = 2,
+            After = "eyJ2IjoyfQ==",
             Pmin = 10.5,
             Title = "nice account",
             OrderBy = OrderBy.PriceToUp,
@@ -256,7 +256,7 @@ public sealed class SerializationTests
 
         var element = JsonElementWriter.Build(@params.WriteTo);
 
-        element.GetProperty("page").GetInt64().Should().Be(2);
+        element.GetProperty("after").GetString().Should().Be("eyJ2IjoyfQ==");
         element.GetProperty("pmin").GetDouble().Should().Be(10.5);
         element.GetProperty("title").GetString().Should().Be("nice account");
         element.GetProperty("order_by").GetString().Should().Be("price_to_up");
@@ -270,11 +270,11 @@ public sealed class SerializationTests
     [Fact]
     public void Generated_query_params_WriteTo_omits_unset_optional_properties()
     {
-        var @params = new CategoryApiTypes.CategorySteamParams { Page = 1 };
+        var @params = new CategoryApiTypes.CategorySteamParams { Pmin = 1 };
 
         var element = JsonElementWriter.Build(@params.WriteTo);
 
-        element.GetProperty("page").GetInt64().Should().Be(1);
+        element.GetProperty("pmin").GetDouble().Should().Be(1);
         element.TryGetProperty("title", out _).Should().BeFalse();
         element.TryGetProperty("order_by", out _).Should().BeFalse();
         element.TryGetProperty("tag_id[]", out _).Should().BeFalse();

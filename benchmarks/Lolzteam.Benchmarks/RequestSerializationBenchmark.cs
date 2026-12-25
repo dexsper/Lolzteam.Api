@@ -17,7 +17,7 @@ public class RequestSerializationBenchmark
     {
         UserId = 12345,
         CategoryId = CategoryId.V1,
-        Page = 2,
+        After = "eyJ2IjoyfQ==",
         Show = Show.Active,
         Title = "test account",
         Pmin = 10.5,

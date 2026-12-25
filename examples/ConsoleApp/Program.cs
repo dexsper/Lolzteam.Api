@@ -10,8 +10,8 @@ var config = new ClientConfig
 using var forum = new ForumClient(config);
 
 var thread = await forum.Threads.GetAsync(12345);
-Console.WriteLine(thread.Thread.ThreadTitle);
+Console.WriteLine(thread.Thread.Title);
 
 var list = await forum.Threads.ListAsync(new() { ForumId = 7 });
 foreach (var t in list.Threads)
-    Console.WriteLine($"{t.ThreadId}: {t.ThreadTitle}");
+    Console.WriteLine($"{t.ThreadId}: {t.Title}");

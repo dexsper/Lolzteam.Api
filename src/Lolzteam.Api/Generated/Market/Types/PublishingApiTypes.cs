@@ -60,9 +60,14 @@ public static class PublishingApiTypes
 		[JsonPropertyName("proxy_id")]
 		public long? ProxyId { get; init; }
 		/// <summary>
+		/// Proxy line format ip:port:user:pass (prioritize over proxy_id parameter).
+		/// </summary>
+		[JsonPropertyName("proxy")]
+		public string? Proxy { get; init; }
+		/// <summary>
 		/// Set this parameter to <b>true</b> so that the Market will take a random proxy from its pool for each of your requests.
 		/// Otherwise, if this parameter is set to <b>false</b> or not set, the Market will take a specific proxy from its pool, which is predefined for each item.
-		/// &gt; This parameter only works with proxies from the Market pool. If you want to use your own proxies, use the proxy_id or extra[proxy] parameter.
+		/// &gt; This parameter only works with proxies from the Market pool. If you want to use your own proxies, use the proxy_id or proxy parameter.
 		/// </summary>
 		[JsonPropertyName("random_proxy")]
 		public bool? RandomProxy { get; init; }
@@ -168,6 +173,11 @@ public static class PublishingApiTypes
 			{
 				writer.WritePropertyName("proxy_id"u8);
 				writer.WriteNumberValue(ProxyId.Value);
+			}
+			if (Proxy is not null)
+			{
+				writer.WritePropertyName("proxy"u8);
+				writer.WriteStringValue(Proxy);
 			}
 			if (RandomProxy is not null)
 			{
@@ -401,9 +411,14 @@ public static class PublishingApiTypes
 		[JsonPropertyName("proxy_id")]
 		public long? ProxyId { get; init; }
 		/// <summary>
+		/// Proxy line format ip:port:user:pass (prioritize over proxy_id parameter).
+		/// </summary>
+		[JsonPropertyName("proxy")]
+		public string? Proxy { get; init; }
+		/// <summary>
 		/// Set this parameter to <b>true</b> so that the Market will take a random proxy from its pool for each of your requests.
 		/// Otherwise, if this parameter is set to <b>false</b> or not set, the Market will take a specific proxy from its pool, which is predefined for each item.
-		/// &gt; This parameter only works with proxies from the Market pool. If you want to use your own proxies, use the proxy_id or extra[proxy] parameter.
+		/// &gt; This parameter only works with proxies from the Market pool. If you want to use your own proxies, use the proxy_id or proxy parameter.
 		/// </summary>
 		[JsonPropertyName("random_proxy")]
 		public bool? RandomProxy { get; init; }
@@ -503,6 +518,11 @@ public static class PublishingApiTypes
 				writer.WritePropertyName("proxy_id"u8);
 				writer.WriteNumberValue(ProxyId.Value);
 			}
+			if (Proxy is not null)
+			{
+				writer.WritePropertyName("proxy"u8);
+				writer.WriteStringValue(Proxy);
+			}
 			if (RandomProxy is not null)
 			{
 				writer.WritePropertyName("random_proxy"u8);
@@ -580,7 +600,7 @@ public static class PublishingApiTypes
 		/// <summary>
 		/// Set this parameter to <b>true</b> so that the Market will take a random proxy from its pool for each of your requests.
 		/// Otherwise, if this parameter is set to <b>false</b> or not set, the Market will take a specific proxy from its pool, which is predefined for each item.
-		/// &gt; This parameter only works with proxies from the Market pool. If you want to use your own proxies, use the proxy_id or extra[proxy] parameter.
+		/// &gt; This parameter only works with proxies from the Market pool. If you want to use your own proxies, use the proxy_id or proxy parameter.
 		/// </summary>
 		[JsonPropertyName("random_proxy")]
 		public bool? RandomProxy { get; init; }
@@ -2194,5 +2214,340 @@ public sealed record PublishingCheckResponseItem(
 			return new PublishingExternalResponse(v0, v1, v2);
 		}
 	}
+
+	public sealed record PublishingGetTempMailResponse(
+		[property: JsonPropertyName("item")] PublishingGetTempMailResponseItem Item
+	)
+	{
+
+		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+		public static PublishingGetTempMailResponse ReadFrom(ReadOnlyMemory<byte> json)
+		{
+			var reader = new Utf8JsonReader(json.Span);
+			reader.Read(); // advance to StartObject
+			return ReadFromReader(ref reader);
+		}
+
+		internal static PublishingGetTempMailResponse ReadFromReader(ref Utf8JsonReader reader)
+		{
+			PublishingGetTempMailResponseItem v0 = null!;
+			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+			{
+				if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+				if (reader.ValueTextEquals("item"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = PublishingGetTempMailResponseItem.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else
+				{
+					reader.Read();
+					reader.Skip();
+				}
+			}
+			return new PublishingGetTempMailResponse(v0);
+		}
+	}
+
+public sealed record PublishingGetTempMailResponseItemTempEmailData(
+	[property: JsonPropertyName("login")] string Login,
+	[property: JsonPropertyName("password")] string Password,
+	[property: JsonPropertyName("recovery_email")] string RecoveryEmail
+)
+{
+
+	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+	public static PublishingGetTempMailResponseItemTempEmailData ReadFrom(ReadOnlyMemory<byte> json)
+	{
+		var reader = new Utf8JsonReader(json.Span);
+		reader.Read(); // advance to StartObject
+		return ReadFromReader(ref reader);
+	}
+
+	internal static PublishingGetTempMailResponseItemTempEmailData ReadFromReader(ref Utf8JsonReader reader)
+	{
+		string v0 = null!;
+		string v1 = null!;
+		string v2 = null!;
+		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+		{
+			if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+			if (reader.ValueTextEquals("login"u8))
+			{
+				reader.Read();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("password"u8))
+			{
+				reader.Read();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("recovery_email"u8))
+			{
+				reader.Read();
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else
+			{
+				reader.Read();
+				reader.Skip();
+			}
+		}
+		return new PublishingGetTempMailResponseItemTempEmailData(v0, v1, v2);
+	}
+}
+
+public sealed record PublishingGetTempMailResponseItem(
+	[property: JsonPropertyName("item_id")] long ItemId,
+	[property: JsonPropertyName("item_state")] string ItemState,
+	[property: JsonPropertyName("tempEmailData")] PublishingGetTempMailResponseItemTempEmailData TempEmailData
+)
+{
+
+	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+	public static PublishingGetTempMailResponseItem ReadFrom(ReadOnlyMemory<byte> json)
+	{
+		var reader = new Utf8JsonReader(json.Span);
+		reader.Read(); // advance to StartObject
+		return ReadFromReader(ref reader);
+	}
+
+	internal static PublishingGetTempMailResponseItem ReadFromReader(ref Utf8JsonReader reader)
+	{
+		long v0 = default;
+		string v1 = null!;
+		PublishingGetTempMailResponseItemTempEmailData v2 = null!;
+		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+		{
+			if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+			if (reader.ValueTextEquals("item_id"u8))
+			{
+				reader.Read();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("item_state"u8))
+			{
+				reader.Read();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("tempEmailData"u8))
+			{
+				reader.Read();
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = PublishingGetTempMailResponseItemTempEmailData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
+			}
+			else
+			{
+				reader.Read();
+				reader.Skip();
+			}
+		}
+		return new PublishingGetTempMailResponseItem(v0, v1, v2);
+	}
+}
+
+	public sealed record PublishingBuyoutTempMailBody
+	{
+		/// <summary>
+		/// Required for the first purchase. Pass <c>true</c> to confirm charging the service cost and deleting the listing.
+		/// </summary>
+		[JsonPropertyName("confirm_purchase")]
+		public bool? ConfirmPurchase { get; init; }
+		/// <summary>
+		/// Which balance to charge. Defaults to the main balance. To use another balance, pass its ID.
+		/// </summary>
+		[JsonPropertyName("balance_id")]
+		public long? BalanceId { get; init; }
+		/// <summary>
+		/// Secret answer.
+		/// </summary>
+		[JsonPropertyName("secret_answer")]
+		public string? SecretAnswer { get; init; }
+
+		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
+		public void WriteTo(Utf8JsonWriter writer)
+		{
+			writer.WriteStartObject();
+			if (ConfirmPurchase is not null)
+			{
+				writer.WritePropertyName("confirm_purchase"u8);
+				writer.WriteBooleanValue(ConfirmPurchase.Value);
+			}
+			if (BalanceId is not null)
+			{
+				writer.WritePropertyName("balance_id"u8);
+				writer.WriteNumberValue(BalanceId.Value);
+			}
+			if (SecretAnswer is not null)
+			{
+				writer.WritePropertyName("secret_answer"u8);
+				writer.WriteStringValue(SecretAnswer);
+			}
+			writer.WriteEndObject();
+		}
+	}
+
+	public sealed record PublishingBuyoutTempMailResponse(
+		[property: JsonPropertyName("item")] PublishingBuyoutTempMailResponseItem Item
+	)
+	{
+
+		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+		public static PublishingBuyoutTempMailResponse ReadFrom(ReadOnlyMemory<byte> json)
+		{
+			var reader = new Utf8JsonReader(json.Span);
+			reader.Read(); // advance to StartObject
+			return ReadFromReader(ref reader);
+		}
+
+		internal static PublishingBuyoutTempMailResponse ReadFromReader(ref Utf8JsonReader reader)
+		{
+			PublishingBuyoutTempMailResponseItem v0 = null!;
+			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+			{
+				if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+				if (reader.ValueTextEquals("item"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = PublishingBuyoutTempMailResponseItem.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else
+				{
+					reader.Read();
+					reader.Skip();
+				}
+			}
+			return new PublishingBuyoutTempMailResponse(v0);
+		}
+	}
+
+public sealed record PublishingBuyoutTempMailResponseItemTempEmailData(
+	[property: JsonPropertyName("login")] string Login,
+	[property: JsonPropertyName("password")] string Password,
+	[property: JsonPropertyName("recovery_email")] string RecoveryEmail
+)
+{
+
+	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+	public static PublishingBuyoutTempMailResponseItemTempEmailData ReadFrom(ReadOnlyMemory<byte> json)
+	{
+		var reader = new Utf8JsonReader(json.Span);
+		reader.Read(); // advance to StartObject
+		return ReadFromReader(ref reader);
+	}
+
+	internal static PublishingBuyoutTempMailResponseItemTempEmailData ReadFromReader(ref Utf8JsonReader reader)
+	{
+		string v0 = null!;
+		string v1 = null!;
+		string v2 = null!;
+		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+		{
+			if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+			if (reader.ValueTextEquals("login"u8))
+			{
+				reader.Read();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("password"u8))
+			{
+				reader.Read();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("recovery_email"u8))
+			{
+				reader.Read();
+				v2 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else
+			{
+				reader.Read();
+				reader.Skip();
+			}
+		}
+		return new PublishingBuyoutTempMailResponseItemTempEmailData(v0, v1, v2);
+	}
+}
+
+public sealed record PublishingBuyoutTempMailResponseItem(
+	[property: JsonPropertyName("item_id")] long ItemId,
+	[property: JsonPropertyName("item_state")] string ItemState,
+	[property: JsonPropertyName("tempEmailData")] PublishingBuyoutTempMailResponseItemTempEmailData TempEmailData
+)
+{
+
+	/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+	public static PublishingBuyoutTempMailResponseItem ReadFrom(ReadOnlyMemory<byte> json)
+	{
+		var reader = new Utf8JsonReader(json.Span);
+		reader.Read(); // advance to StartObject
+		return ReadFromReader(ref reader);
+	}
+
+	internal static PublishingBuyoutTempMailResponseItem ReadFromReader(ref Utf8JsonReader reader)
+	{
+		long v0 = default;
+		string v1 = null!;
+		PublishingBuyoutTempMailResponseItemTempEmailData v2 = null!;
+		while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+		{
+			if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+			if (reader.ValueTextEquals("item_id"u8))
+			{
+				reader.Read();
+				v0 = Lolzteam.Api.Runtime.JsonScalarReader.ReadInt64(ref reader).GetValueOrDefault();
+			}
+			else if (reader.ValueTextEquals("item_state"u8))
+			{
+				reader.Read();
+				v1 = Lolzteam.Api.Runtime.JsonScalarReader.ReadString(ref reader)!;
+			}
+			else if (reader.ValueTextEquals("tempEmailData"u8))
+			{
+				reader.Read();
+				if (reader.TokenType == JsonTokenType.StartObject)
+				{
+					v2 = PublishingBuyoutTempMailResponseItemTempEmailData.ReadFromReader(ref reader);
+				}
+				else
+				{
+					reader.Skip();
+				}
+			}
+			else
+			{
+				reader.Read();
+				reader.Skip();
+			}
+		}
+		return new PublishingBuyoutTempMailResponseItem(v0, v1, v2);
+	}
+}
 
 }

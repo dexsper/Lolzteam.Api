@@ -16,6 +16,8 @@ public interface IMarketClient : System.IDisposable
 	CategoryApi Category { get; }
 	/// <summary>CustomDiscounts API operations.</summary>
 	CustomDiscountsApi CustomDiscounts { get; }
+	/// <summary>Feedback API operations.</summary>
+	FeedbackApi Feedback { get; }
 	/// <summary>Imap API operations.</summary>
 	ImapApi Imap { get; }
 	/// <summary>List API operations.</summary>

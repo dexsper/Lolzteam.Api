@@ -423,6 +423,83 @@ public static class PaymentsApiTypes
 		}
 	}
 
+	public sealed record PaymentsInvoiceRefundBody
+	{
+		/// <summary>
+		/// Invoice ID.
+		/// </summary>
+		[JsonPropertyName("invoice_id")]
+		public required long? InvoiceId { get; init; }
+
+		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
+		public void WriteTo(Utf8JsonWriter writer)
+		{
+			writer.WriteStartObject();
+			if (InvoiceId is not null)
+			{
+				writer.WritePropertyName("invoice_id"u8);
+				writer.WriteNumberValue(InvoiceId.Value);
+			}
+			writer.WriteEndObject();
+		}
+	}
+
+	public sealed record PaymentsInvoiceRefundResponse(
+		[property: JsonPropertyName("invoice")] InvoiceModel Invoice,
+		[property: JsonPropertyName("system_info")] Resp_SystemInfo SystemInfo
+	)
+	{
+
+		/// <summary>Deserialize from raw UTF-8 JSON bytes — no JsonDocument, no reflection.</summary>
+		public static PaymentsInvoiceRefundResponse ReadFrom(ReadOnlyMemory<byte> json)
+		{
+			var reader = new Utf8JsonReader(json.Span);
+			reader.Read(); // advance to StartObject
+			return ReadFromReader(ref reader);
+		}
+
+		internal static PaymentsInvoiceRefundResponse ReadFromReader(ref Utf8JsonReader reader)
+		{
+			InvoiceModel v0 = null!;
+			Resp_SystemInfo v1 = null!;
+			while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+			{
+				if (reader.TokenType != JsonTokenType.PropertyName) continue;
+
+				if (reader.ValueTextEquals("invoice"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v0 = InvoiceModel.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else if (reader.ValueTextEquals("system_info"u8))
+				{
+					reader.Read();
+					if (reader.TokenType == JsonTokenType.StartObject)
+					{
+						v1 = Resp_SystemInfo.ReadFromReader(ref reader);
+					}
+					else
+					{
+						reader.Skip();
+					}
+				}
+				else
+				{
+					reader.Read();
+					reader.Skip();
+				}
+			}
+			return new PaymentsInvoiceRefundResponse(v0, v1);
+		}
+	}
+
 	public sealed record PaymentsCurrencyResponse(
 		[property: JsonPropertyName("currencyList")] PaymentsCurrencyResponseCurrencyList CurrencyList,
 		[property: JsonPropertyName("lastUpdate")] long LastUpdate,

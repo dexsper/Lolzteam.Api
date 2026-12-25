@@ -91,23 +91,14 @@ public sealed class DictionaryDeserializationTests
     }
 
     [Fact]
-    public void Resp_ThreadModel_deserializes_thread_tags_dictionary()
+    public void Resp_ThreadModel_deserializes_title_and_tags()
     {
-        var json = """{"thread_tags":{"159103":"tag-one","159104":"tag-two"}}""";
+        var json = """{"thread_id":7,"title":"Hello","tags":["tag-one","tag-two"]}""";
         var result = Resp_ThreadModel.ReadFrom(Utf8(json));
 
-        result.ThreadTags.Should().HaveCount(2);
-        result.ThreadTags["159103"].Should().Be("tag-one");
-        result.ThreadTags["159104"].Should().Be("tag-two");
-    }
-
-    [Fact]
-    public void Resp_ThreadModel_deserializes_empty_thread_tags()
-    {
-        var json = """{"thread_tags":{}}""";
-        var result = Resp_ThreadModel.ReadFrom(Utf8(json));
-
-        result.ThreadTags.Should().NotBeNull().And.BeEmpty();
+        result.ThreadId.Should().Be(7);
+        result.Title.Should().Be("Hello");
+        result.Tags.Should().Equal("tag-one", "tag-two");
     }
 
     private static ReadOnlyMemory<byte> Utf8(string json) => Encoding.UTF8.GetBytes(json).AsMemory();

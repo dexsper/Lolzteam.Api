@@ -217,17 +217,17 @@ public sealed class CategoryApi
 	/// <summary>
 	/// Displays a list of accounts in a specific category according to your parameters.
 	/// </summary>
-	public async Task<CategoryApiTypes.CategoryFortniteResponse> FortniteAsync(CategoryApiTypes.CategoryFortniteParams? @params = null, CancellationToken cancellationToken = default)
+	public async Task<CategoryApiTypes.CategorySteamTokenResponse> SteamTokenAsync(CategoryApiTypes.CategorySteamTokenParams? @params = null, CancellationToken cancellationToken = default)
 	{
 		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
 		var __opts = new RequestOptions
 		{
 			Method = "GET",
-			Path = "/fortnite",
+			Path = "/steam-token",
 			Query = __query,
 			IsSearch = true,
 		};
-		return await _http.RequestAsync(__opts, CategoryApiTypes.CategoryFortniteResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+		return await _http.RequestAsync(__opts, CategoryApiTypes.CategorySteamTokenResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>
@@ -324,22 +324,6 @@ public sealed class CategoryApi
 			IsSearch = true,
 		};
 		return await _http.RequestAsync(__opts, CategoryApiTypes.CategoryWotResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
-	}
-
-	/// <summary>
-	/// Displays a list of accounts in a specific category according to your parameters.
-	/// </summary>
-	public async Task<CategoryApiTypes.CategoryWotBlitzResponse> WotBlitzAsync(CategoryApiTypes.CategoryWotBlitzParams? @params = null, CancellationToken cancellationToken = default)
-	{
-		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
-		var __opts = new RequestOptions
-		{
-			Method = "GET",
-			Path = "/wot-blitz",
-			Query = __query,
-			IsSearch = true,
-		};
-		return await _http.RequestAsync(__opts, CategoryApiTypes.CategoryWotBlitzResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>
@@ -599,6 +583,38 @@ public sealed class CategoryApi
 	}
 
 	/// <summary>
+	/// Displays a list of accounts in a specific category according to your parameters.
+	/// </summary>
+	public async Task<CategoryApiTypes.CategoryPsnResponse> PsnAsync(CategoryApiTypes.CategoryPsnParams? @params = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "GET",
+			Path = "/psn",
+			Query = __query,
+			IsSearch = true,
+		};
+		return await _http.RequestAsync(__opts, CategoryApiTypes.CategoryPsnResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Displays a list of accounts in a specific category according to your parameters.
+	/// </summary>
+	public async Task<CategoryApiTypes.CategoryCapCutResponse> CapCutAsync(CategoryApiTypes.CategoryCapCutParams? @params = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "GET",
+			Path = "/capcut",
+			Query = __query,
+			IsSearch = true,
+		};
+		return await _http.RequestAsync(__opts, CategoryApiTypes.CategoryCapCutResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
 	/// Display category list.
 	/// </summary>
 	public async Task<CategoryApiTypes.CategoryListResponse> ListAsync(CategoryApiTypes.CategoryListParams? @params = null, CancellationToken cancellationToken = default)
@@ -684,13 +700,13 @@ public sealed class CustomDiscountsApi
 	/// <summary>
 	/// Edit an existing custom discount.
 	/// </summary>
-	public async Task<CustomDiscountsApiTypes.CustomDiscountsEditResponse> EditAsync(CustomDiscountsApiTypes.CustomDiscountsEditBody body, CancellationToken cancellationToken = default)
+	public async Task<CustomDiscountsApiTypes.CustomDiscountsEditResponse> EditAsync(long DiscountId, CustomDiscountsApiTypes.CustomDiscountsEditBody? body = null, CancellationToken cancellationToken = default)
 	{
-		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
+		JsonElement? __body = body is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo) : null;
 		var __opts = new RequestOptions
 		{
 			Method = "PUT",
-			Path = "/custom-discounts",
+			Path = $"/custom-discounts/{DiscountId}",
 			Body = __body,
 			BodyEncoding = BodyEncoding.Json,
 		};
@@ -700,17 +716,238 @@ public sealed class CustomDiscountsApi
 	/// <summary>
 	/// Delete an existing custom discount.
 	/// </summary>
-	public async Task<CustomDiscountsApiTypes.CustomDiscountsDeleteResponse> DeleteAsync(CustomDiscountsApiTypes.CustomDiscountsDeleteBody body, CancellationToken cancellationToken = default)
+	public async Task<CustomDiscountsApiTypes.CustomDiscountsDeleteResponse> DeleteAsync(long DiscountId, CancellationToken cancellationToken = default)
+	{
+		var __opts = new RequestOptions
+		{
+			Method = "DELETE",
+			Path = $"/custom-discounts/{DiscountId}",
+		};
+		return await _http.RequestAsync(__opts, CustomDiscountsApiTypes.CustomDiscountsDeleteResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+}
+
+public sealed class FeedbackApi
+{
+	private readonly LolzteamHttpClient _http;
+
+	public FeedbackApi(LolzteamHttpClient http)
+	{
+		_http = http;
+	}
+
+	/// <summary>
+	/// Returns a list of feedback left for the seller (newest first).
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackListResponse> ListAsync(FeedbackApiTypes.FeedbackListParams? @params = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "GET",
+			Path = "/feedback",
+			Query = __query,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackListResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Leaves feedback for the purchased item.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackCreateResponse> CreateAsync(FeedbackApiTypes.FeedbackCreateBody body, CancellationToken cancellationToken = default)
 	{
 		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
 		var __opts = new RequestOptions
 		{
-			Method = "DELETE",
-			Path = "/custom-discounts",
+			Method = "POST",
+			Path = "/feedback",
 			Body = __body,
 			BodyEncoding = BodyEncoding.Json,
 		};
-		return await _http.RequestAsync(__opts, CustomDiscountsApiTypes.CustomDiscountsDeleteResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackCreateResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Returns the feedback with its last comment.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackGetResponse> GetAsync(long FeedbackId, FeedbackApiTypes.FeedbackGetParams? @params = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "GET",
+			Path = $"/feedback/{FeedbackId}",
+			Query = __query,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackGetResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Edits the feedback.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackEditResponse> EditAsync(long FeedbackId, FeedbackApiTypes.FeedbackEditBody? body = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __body = body is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "PUT",
+			Path = $"/feedback/{FeedbackId}",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackEditResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Deletes the feedback.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackDeleteResponse> DeleteAsync(long FeedbackId, FeedbackApiTypes.FeedbackDeleteBody? body = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __body = body is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "DELETE",
+			Path = $"/feedback/{FeedbackId}",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackDeleteResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Restores the deleted feedback.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackRestoreResponse> RestoreAsync(long FeedbackId, CancellationToken cancellationToken = default)
+	{
+		var __opts = new RequestOptions
+		{
+			Method = "POST",
+			Path = $"/feedback/{FeedbackId}/restore-deleted",
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackRestoreResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Reports the feedback to moderators.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackReportResponse> ReportAsync(long FeedbackId, FeedbackApiTypes.FeedbackReportBody body, CancellationToken cancellationToken = default)
+	{
+		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
+		var __opts = new RequestOptions
+		{
+			Method = "POST",
+			Path = $"/feedback/{FeedbackId}/report",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackReportResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Returns comments of the feedback sorted from the oldest to the newest.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackCommentsListResponse> CommentsListAsync(long FeedbackId, FeedbackApiTypes.FeedbackCommentsListParams? @params = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "GET",
+			Path = $"/feedback/{FeedbackId}/comments",
+			Query = __query,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackCommentsListResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Replies to the feedback.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackCommentsCreateResponse> CommentsCreateAsync(long FeedbackId, FeedbackApiTypes.FeedbackCommentsCreateBody? body = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __body = body is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "POST",
+			Path = $"/feedback/{FeedbackId}/comments",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackCommentsCreateResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Returns a specified comment of the feedback.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackCommentsGetResponse> CommentsGetAsync(long FeedbackId, long CommentId, FeedbackApiTypes.FeedbackCommentsGetParams? @params = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "GET",
+			Path = $"/feedback/{FeedbackId}/comments/{CommentId}",
+			Query = __query,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackCommentsGetResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Edits the comment.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackCommentsEditResponse> CommentsEditAsync(long FeedbackId, long CommentId, FeedbackApiTypes.FeedbackCommentsEditBody? body = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __body = body is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "PUT",
+			Path = $"/feedback/{FeedbackId}/comments/{CommentId}",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackCommentsEditResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Deletes the comment.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackCommentsDeleteResponse> CommentsDeleteAsync(long FeedbackId, long CommentId, FeedbackApiTypes.FeedbackCommentsDeleteBody? body = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __body = body is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "DELETE",
+			Path = $"/feedback/{FeedbackId}/comments/{CommentId}",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackCommentsDeleteResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Restores the deleted comment.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackCommentsRestoreResponse> CommentsRestoreAsync(long FeedbackId, long CommentId, CancellationToken cancellationToken = default)
+	{
+		var __opts = new RequestOptions
+		{
+			Method = "POST",
+			Path = $"/feedback/{FeedbackId}/comments/{CommentId}/restore",
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackCommentsRestoreResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Reports the comment to moderators.
+	/// </summary>
+	public async Task<FeedbackApiTypes.FeedbackCommentsReportResponse> CommentsReportAsync(long FeedbackId, long CommentId, FeedbackApiTypes.FeedbackCommentsReportBody body, CancellationToken cancellationToken = default)
+	{
+		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
+		var __opts = new RequestOptions
+		{
+			Method = "POST",
+			Path = $"/feedback/{FeedbackId}/comments/{CommentId}/report",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, FeedbackApiTypes.FeedbackCommentsReportResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
 }
 
@@ -1242,6 +1479,37 @@ public sealed class ManagingApi
 	}
 
 	/// <summary>
+	/// Returns discount requests. Both pending and approved requests are included.
+	/// </summary>
+	public async Task<ManagingApiTypes.ManagingDiscountListResponse> DiscountListAsync(ManagingApiTypes.ManagingDiscountListParams? @params = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __query = @params is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(@params.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "GET",
+			Path = "/discounts",
+			Query = __query,
+		};
+		return await _http.RequestAsync(__opts, ManagingApiTypes.ManagingDiscountListResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Approve/Reject a discount request.
+	/// </summary>
+	public async Task<ManagingApiTypes.ManagingDiscountReviewResponse> DiscountReviewAsync(long ItemId, ManagingApiTypes.ManagingDiscountReviewBody body, CancellationToken cancellationToken = default)
+	{
+		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
+		var __opts = new RequestOptions
+		{
+			Method = "PUT",
+			Path = $"/{ItemId}/discount",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, ManagingApiTypes.ManagingDiscountReviewResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
 	/// Gets confirmation code or link.
 	/// <para/>
 	/// &gt; ❗️ If you receive a "retry_request" error, you should repeat the same request (up to a maximum of 100 times)
@@ -1682,6 +1950,27 @@ public sealed class PaymentsApi
 	}
 
 	/// <summary>
+	/// Refunds a paid invoice..
+	/// <para/>
+	/// Required scopes:
+	/// <list type="bullet">
+	/// <item><description><b>invoice</b></description></item>
+	/// </list>
+	/// </summary>
+	public async Task<PaymentsApiTypes.PaymentsInvoiceRefundResponse> InvoiceRefundAsync(PaymentsApiTypes.PaymentsInvoiceRefundBody body, CancellationToken cancellationToken = default)
+	{
+		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
+		var __opts = new RequestOptions
+		{
+			Method = "POST",
+			Path = "/invoice/refund",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, PaymentsApiTypes.PaymentsInvoiceRefundResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
 	/// Get currency list.
 	/// </summary>
 	public async Task<PaymentsApiTypes.PaymentsCurrencyResponse> CurrencyAsync(CancellationToken cancellationToken = default)
@@ -2049,6 +2338,36 @@ public sealed class PublishingApi
 		};
 		return await _http.RequestAsync(__opts, PublishingApiTypes.PublishingExternalResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
 	}
+
+	/// <summary>
+	/// Allows you to retrieve the password for a previously bought out temporary email.
+	/// </summary>
+	public async Task<PublishingApiTypes.PublishingGetTempMailResponse> GetTempMailAsync(long ItemId, CancellationToken cancellationToken = default)
+	{
+		var __opts = new RequestOptions
+		{
+			Method = "GET",
+			Path = $"/{ItemId}/get-temp-email-password",
+		};
+		return await _http.RequestAsync(__opts, PublishingApiTypes.PublishingGetTempMailResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Allows you to retrieve the password for a temporary email account associated with an item in the <c>awaiting</c> state. Upon a successful operation, the item status changes to <c>deleted</c>.
+	/// &gt; 📘 <b>Cost: 100₽</b>
+	/// </summary>
+	public async Task<PublishingApiTypes.PublishingBuyoutTempMailResponse> BuyoutTempMailAsync(long ItemId, PublishingApiTypes.PublishingBuyoutTempMailBody? body = null, CancellationToken cancellationToken = default)
+	{
+		JsonElement? __body = body is not null ? Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo) : null;
+		var __opts = new RequestOptions
+		{
+			Method = "POST",
+			Path = $"/{ItemId}/get-temp-email-password",
+			Body = __body,
+			BodyEncoding = BodyEncoding.Json,
+		};
+		return await _http.RequestAsync(__opts, PublishingApiTypes.PublishingBuyoutTempMailResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
+	}
 }
 
 public sealed class PurchasingApi
@@ -2128,22 +2447,6 @@ public sealed class PurchasingApi
 	}
 
 	/// <summary>
-	/// Approve/Decline a discount request.
-	/// </summary>
-	public async Task<PurchasingApiTypes.PurchasingDiscountReviewResponse> DiscountReviewAsync(long ItemId, PurchasingApiTypes.PurchasingDiscountReviewBody body, CancellationToken cancellationToken = default)
-	{
-		var __body = Lolzteam.Api.Runtime.JsonElementWriter.Build(body.WriteTo);
-		var __opts = new RequestOptions
-		{
-			Method = "PUT",
-			Path = $"/{ItemId}/discount",
-			Body = __body,
-			BodyEncoding = BodyEncoding.Json,
-		};
-		return await _http.RequestAsync(__opts, PurchasingApiTypes.PurchasingDiscountReviewResponse.ReadFrom, cancellationToken).ConfigureAwait(false);
-	}
-
-	/// <summary>
 	/// Cancel a requested discount for the specified item.
 	/// </summary>
 	public async Task<PurchasingApiTypes.PurchasingDiscountCancelResponse> DiscountCancelAsync(long ItemId, CancellationToken cancellationToken = default)
@@ -2164,6 +2467,7 @@ public sealed class MarketClient : IMarketClient
 	public CartApi Cart { get; }
 	public CategoryApi Category { get; }
 	public CustomDiscountsApi CustomDiscounts { get; }
+	public FeedbackApi Feedback { get; }
 	public ImapApi Imap { get; }
 	public ListApi List { get; }
 	public ManagingApi Managing { get; }
@@ -2191,6 +2495,7 @@ public sealed class MarketClient : IMarketClient
 		Cart = new CartApi(_http);
 		Category = new CategoryApi(_http);
 		CustomDiscounts = new CustomDiscountsApi(_http);
+		Feedback = new FeedbackApi(_http);
 		Imap = new ImapApi(_http);
 		List = new ListApi(_http);
 		Managing = new ManagingApi(_http);
@@ -2210,6 +2515,7 @@ public sealed class MarketClient : IMarketClient
 		Cart = new CartApi(_http);
 		Category = new CategoryApi(_http);
 		CustomDiscounts = new CustomDiscountsApi(_http);
+		Feedback = new FeedbackApi(_http);
 		Imap = new ImapApi(_http);
 		List = new ListApi(_http);
 		Managing = new ManagingApi(_http);

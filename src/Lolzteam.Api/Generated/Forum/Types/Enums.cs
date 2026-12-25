@@ -456,33 +456,6 @@ internal static class LengthOptionExtensions
 	}
 }
 
-[JsonConverter(typeof(Lolzteam.Api.Runtime.StringEnumConverter<LikeType>))]
-public enum LikeType
-{
-	/// <summary>
-	/// Sympathies
-	/// </summary>
-	[Lolzteam.Api.Runtime.EnumValue("like")] Like,
-	/// <summary>
-	/// Likes
-	/// </summary>
-	[Lolzteam.Api.Runtime.EnumValue("like2")] Like2,
-}
-
-/// <summary>Zero-reflection JSON string mapping for <see cref="LikeType"/>.</summary>
-internal static class LikeTypeExtensions
-{
-	public static string ToJsonValue(this LikeType value)
-	{
-		return value switch
-		{
-			LikeType.Like => "like",
-			LikeType.Like2 => "like2",
-			_ => value.ToString(),
-		};
-	}
-}
-
 [JsonConverter(typeof(Lolzteam.Api.Runtime.StringEnumConverter<MessageState>))]
 public enum MessageState
 {

@@ -218,11 +218,6 @@ public static class CustomDiscountsApiTypes
 	public sealed record CustomDiscountsEditBody
 	{
 		/// <summary>
-		/// ID of the discount to edit.
-		/// </summary>
-		[JsonPropertyName("discount_id")]
-		public required long? DiscountId { get; init; }
-		/// <summary>
 		/// Discount percent to apply.
 		/// </summary>
 		[JsonPropertyName("discount_percent")]
@@ -242,11 +237,6 @@ public static class CustomDiscountsApiTypes
 		public void WriteTo(Utf8JsonWriter writer)
 		{
 			writer.WriteStartObject();
-			if (DiscountId is not null)
-			{
-				writer.WritePropertyName("discount_id"u8);
-				writer.WriteNumberValue(DiscountId.Value);
-			}
 			if (DiscountPercent is not null)
 			{
 				writer.WritePropertyName("discount_percent"u8);
@@ -340,27 +330,6 @@ public static class CustomDiscountsApiTypes
 				}
 			}
 			return new CustomDiscountsEditResponse(v0, v1, v2);
-		}
-	}
-
-	public sealed record CustomDiscountsDeleteBody
-	{
-		/// <summary>
-		/// ID of the discount to delete.
-		/// </summary>
-		[JsonPropertyName("discount_id")]
-		public required long? DiscountId { get; init; }
-
-		/// <summary>Serialize directly via Utf8JsonWriter, no JsonSerializer, no reflection.</summary>
-		public void WriteTo(Utf8JsonWriter writer)
-		{
-			writer.WriteStartObject();
-			if (DiscountId is not null)
-			{
-				writer.WritePropertyName("discount_id"u8);
-				writer.WriteNumberValue(DiscountId.Value);
-			}
-			writer.WriteEndObject();
 		}
 	}
 
